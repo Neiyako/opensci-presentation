@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OpenSci Presentation：面向科研、工程与产品的 AI 原生演示设计系统。21 个技能、3 套真实案例、可离线运行的演示引擎。"
+    />
+    <meta name="theme-color" content="#f1ead9" />
+    <meta property="og:title" content="OpenSci Presentation — 演示不是模板的复读" />
+    <meta
+      property="og:description"
+      content="一套把内容分析、叙事、艺术指导、排版、动效与前端实现连成可验证流水线的开源演示系统。"
+    />
+    <title>OpenSci Presentation — 演示不是模板的复读</title>
+  </head>
+  <body>
+    <a class="skip" href="#cases">跳到案例</a>
+
+    <header class="masthead" id="masthead">
+      <div class="masthead__in">
+        <a class="wordmark" href="#top" aria-label="OpenSci Presentation 首页">
+          <span class="wordmark__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1" />
+              <path d="M20 1.5v37M1.5 20h37" stroke="currentColor" stroke-width="0.8" />
+              <circle cx="20" cy="20" r="6.5" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="20" cy="20" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="wordmark__text">
+            <span class="wordmark__name">OpenSci</span>
+            <span class="wordmark__sub">PRESENTATION</span>
+          </span>
+        </a>
+
+        <nav class="masthead__nav" aria-label="页面目录">
+          <a href="#cases" data-nav="cases">案例</a>
+          <a href="#system" data-nav="system">系统</a>
+          <a href="#skills" data-nav="skills">技能</a>
+          <a href="#evidence" data-nav="evidence">证据</a>
+          <a href="#start" data-nav="start">开始</a>
+        </nav>
+
+        <div class="masthead__meta">
+          <span class="mono">ISSUE 01 · 2026</span>
+          <a class="masthead__cta" href="examples/scientific/">打开案例 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="masthead__progress" aria-hidden="true"><span id="read-progress"></span></div>
+    </header>
+
+    <main id="top">
+      <!-- ============================================================ HERO -->
+      <section class="hero">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="hero__halftone" aria-hidden="true"></div>
+
+        <div class="hero__in">
+          <div class="hero__copy">
+            <p class="eyebrow">
+              <span class="eyebrow__rule" aria-hidden="true"></span>
+              ART DIRECTION SYSTEM FOR RESEARCH · ENGINEERING · PRODUCT
+            </p>
+
+            <h1 class="hero__title">
+              演示不是<br />
+              <span class="hero__title-line"
+                ><span class="hero__title-italic">模板</span>的复读。</span
+              >
+            </h1>
+
+            <p class="hero__lede">
+              OpenSci Presentation 是一套开源的 AI 原生演示系统。它先问「这一页为什么存在」，
+              再决定它长什么样——内容分析、叙事、艺术指导、排版、动效与前端实现，被连成一条
+              可以逐项验证的流水线。
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--ink" href="examples/scientific/">
+                打开科研案例<span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--ghost" href="#system">浏览系统</a>
+            </div>
+
+            <dl class="hero__facts">
+              <div><dt>案例</dt><dd>3 套完整演示</dd></div>
+              <div><dt>技能</dt><dd>21 个，按需加载</dd></div>
+              <div><dt>运行时</dt><dd>离线 · 1600×900</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+            </dl>
+
+            <p class="hero__hand" aria-hidden="true">
+              先论证，<br />再排版。
+              <svg viewBox="0 0 120 34" fill="none" aria-hidden="true">
+                <path
+                  d="M2 26c22-16 52-21 84-15 10 2 20 5 31 9m0 0-11-6m11 6-9 7"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </p>
+          </div>
+
+          <div class="hero__stage" id="hero-stage">
+            <figure class="stack stack--back" data-depth="0.4">
+              <img
+                src="./assets/previews/robotics-cover.webp"
+                alt="ORCA-1 机器人案例封面"
+                width="1200"
+                height="675"
+              />
+              <figcaption class="mono">B / ENGINEERING</figcaption>
+            </figure>
+
+            <figure class="stack stack--mid" data-depth="0.7">
+              <img
+                src="./assets/previews/product-cover.webp"
+                alt="Aperture 产品案例封面"
+                width="1200"
+                height="675"
+              />
+              <figcaption class="mono">C / PRODUCT</figcaption>
+            </figure>
+
+            <figure class="stack stack--front" data-depth="1">
+              <img
+                src="./assets/previews/scientific-cover.webp"
+                alt="河口微塑料科研案例封面"
+                width="1200"
+                height="675"
+              />
+              <figcaption>
+                <span class="mono">A / RESEARCH</span>
+                <span class="stack__badge">真实构建</span>
+              </figcaption>
+            </figure>
+
+            <span class="stamp stamp--hero" aria-hidden="true">
+              <span>逐页截图</span>
+              <span>NO TEMPLATE</span>
+              <span>2026 · 12</span>
+            </span>
+
+            <span class="hero__crosshair hero__crosshair--a" aria-hidden="true"></span>
+            <span class="hero__crosshair hero__crosshair--b" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="hero__foot">
+          <span class="mono">SCROLL / 向下阅读</span>
+          <span class="hero__foot-line" aria-hidden="true"></span>
+          <span class="mono">OPEN SCIENCE · OPEN SOURCE</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= SPEC STRIP -->
+      <section class="spec" aria-label="系统规模">
+        <ul class="spec__list">
+          <li><strong>30</strong><span>版式模式</span></li>
+          <li><strong>20</strong><span>配色体系</span></li>
+          <li><strong>15</strong><span>多语言字体配对</span></li>
+          <li><strong>20</strong><span>图表案例</span></li>
+          <li><strong>25</strong><span>动效模式</span></li>
+          <li><strong>25</strong><span>交互模式</span></li>
+          <li><strong>12</strong><span>图示结构</span></li>
+          <li><strong>10</strong><span>3D 场景</span></li>
+          <li><strong>15</strong><span>视觉风格</span></li>
+        </ul>
+        <p class="spec__note">
+          <span class="mono">REFERENCE LIBRARY</span>
+          所有条目都在 <code>references/</code> 中按需读取，不常驻上下文。
+        </p>
+      </section>
+
+      <!-- ============================================================ CASES -->
+      <section class="cases" id="cases">
+        <header class="section-head">
+          <span class="section-head__num mono">01 / CASES</span>
+          <h2 class="section-head__title">三套案例，<em class="keep">三种世界观</em></h2>
+          <p class="section-head__desc">
+            同一套引擎，不做同一套皮肤。每套案例都从内容自身的材料出发：论文的图版与样带、
+            机器人的测试台与容差表、产品的定价页与用户的手。
+          </p>
+        </header>
+
+        <!-- A -->
+        <article class="plate plate--scientific" data-plate="scientific">
+          <div class="plate__copy">
+            <p class="plate__index mono">PLATE 01 / RESEARCH</p>
+            <h3 class="plate__title">潮汐边缘的<br />微塑料</h3>
+            <p class="plate__kicker">河口微塑料垂向迁移 · 科研汇报</p>
+            <p class="plate__body">
+              以海洋学期刊的图版语言为骨架，用字段标签、样带剖面与误差棒组织证据。
+              关键数字不靠放大装饰，而靠坐标、区间与来源脚注获得分量。
+            </p>
+            <ul class="plate__points">
+              <li><span class="mono">01</span> 误差棒与对数轴，区间可读</li>
+              <li><span class="mono">02</span> 联动的多面板图与残差诊断</li>
+              <li><span class="mono">03</span> 合成数据全程标注，不冒充结论</li>
+            </ul>
+            <div class="plate__actions">
+              <a class="btn btn--field" href="examples/scientific/">查看案例<span aria-hidden="true">↗</span></a>
+              <span class="plate__dir mono">examples/scientific</span>
+            </div>
+          </div>
+
+          <div class="plate__visual">
+            <div class="plate__frame">
+              <img
+                class="plate__img is-active"
+                data-view="0"
+                src="./assets/previews/scientific-cover.webp"
+                alt="科研案例封面：潮汐边缘的微塑料"
+                width="1200"
+                height="675"
+              />
+              <img
+                class="plate__img"
+                data-view="1"
+                src="./assets/previews/scientific-data.webp"
+                alt="科研案例数据图版"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="2"
+                src="./assets/previews/scientific-mechanism.webp"
+                alt="科研案例机制解释页"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <span class="plate__corner" aria-hidden="true"></span>
+              <span class="plate__scale mono" aria-hidden="true">1600 × 900 / LIVE</span>
+            </div>
+            <div class="plate__tabs" role="group" aria-label="切换科研案例预览">
+              <button type="button" data-view="0" aria-pressed="true">封面</button>
+              <button type="button" data-view="1" aria-pressed="false">证据图版</button>
+              <button type="button" data-view="2" aria-pressed="false">机制</button>
+            </div>
+            <p class="plate__caption mono">
+              FIG. A — <span data-caption>封面 · 潮汐边缘的微塑料</span>
+            </p>
+          </div>
+        </article>
+
+        <!-- B -->
+        <article class="plate plate--robotics" data-plate="robotics">
+          <div class="plate__visual">
+            <div class="plate__frame">
+              <img
+                class="plate__img is-active"
+                data-view="0"
+                src="./assets/previews/robotics-cover.webp"
+                alt="机器人案例封面：ORCA-1 自主巡检机器人"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="1"
+                src="./assets/previews/robotics-hardware.webp"
+                alt="机器人硬件爆炸图"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="2"
+                src="./assets/previews/robotics-perception.webp"
+                alt="机器人感知管线"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <span class="plate__corner" aria-hidden="true"></span>
+              <span class="plate__scale mono" aria-hidden="true">THREE.JS / 3D</span>
+            </div>
+            <div class="plate__tabs" role="group" aria-label="切换机器人案例预览">
+              <button type="button" data-view="0" aria-pressed="true">封面</button>
+              <button type="button" data-view="1" aria-pressed="false">爆炸图</button>
+              <button type="button" data-view="2" aria-pressed="false">感知管线</button>
+            </div>
+            <p class="plate__caption mono">
+              FIG. B — <span data-caption>封面 · ORCA-1</span>
+            </p>
+          </div>
+
+          <div class="plate__copy">
+            <p class="plate__index mono">PLATE 02 / ENGINEERING</p>
+            <h3 class="plate__title">ORCA–1<br />巡检机器人</h3>
+            <p class="plate__kicker">工程答辩 · 系统设计评审</p>
+            <p class="plate__body">
+              控制室蓝本与电影级工程图的混合：深海军蓝的夜场与米色日场交替，
+              青色表示信号、琥珀色表示安全边界。三维部件可拆解，感知管线可逐级关闭对照。
+            </p>
+            <ul class="plate__points">
+              <li><span class="mono">01</span> 程序化三维车体 · 爆炸视图</li>
+              <li><span class="mono">02</span> 传感器视场、SLAM 栅格可交互</li>
+              <li><span class="mono">03</span> PID 滑杆改变超调，而非播放预录</li>
+            </ul>
+            <div class="plate__actions">
+              <a class="btn btn--field" href="examples/robotics/">查看案例<span aria-hidden="true">↗</span></a>
+              <span class="plate__dir mono">examples/robotics</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- C -->
+        <article class="plate plate--product" data-plate="product">
+          <div class="plate__copy">
+            <p class="plate__index mono">PLATE 03 / PRODUCT</p>
+            <h3 class="plate__title">Aperture<br />空间知识台</h3>
+            <p class="plate__kicker">产品叙事 · 原型路演</p>
+            <p class="plate__body">
+              暖黑、奶油纸、朱砂与鼠尾草绿。编辑衬线负责主张，Grotesk 负责界面，
+              等宽体负责证据，手写体只出现在边角注释。光圈既是产品隐喻，也是全篇的空间母题。
+            </p>
+            <ul class="plate__points">
+              <li><span class="mono">01</span> 知识图谱：筛选、搜索、关系回溯</li>
+              <li><span class="mono">02</span> READ / MAP / COMPOSE 三态演示</li>
+              <li><span class="mono">03</span> 定价切换与主观竞争图，假设明示</li>
+            </ul>
+            <div class="plate__actions">
+              <a class="btn btn--field" href="examples/product/">查看案例<span aria-hidden="true">↗</span></a>
+              <span class="plate__dir mono">examples/product</span>
+            </div>
+          </div>
+
+          <div class="plate__visual">
+            <div class="plate__frame">
+              <img
+                class="plate__img is-active"
+                data-view="0"
+                src="./assets/previews/product-cover.webp"
+                alt="产品案例封面：Aperture"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="1"
+                src="./assets/previews/product-insight.webp"
+                alt="产品案例知识图谱"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="2"
+                src="./assets/previews/product-product.webp"
+                alt="产品案例界面演示"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <span class="plate__corner" aria-hidden="true"></span>
+              <span class="plate__scale mono" aria-hidden="true">DEMO DATA / 演示数据</span>
+            </div>
+            <div class="plate__tabs" role="group" aria-label="切换产品案例预览">
+              <button type="button" data-view="0" aria-pressed="true">封面</button>
+              <button type="button" data-view="1" aria-pressed="false">洞察图谱</button>
+              <button type="button" data-view="2" aria-pressed="false">产品界面</button>
+            </div>
+            <p class="plate__caption mono">
+              FIG. C — <span data-caption>封面 · Aperture</span>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================== SYSTEM -->
+      <section class="system" id="system">
+        <div class="system__grid" aria-hidden="true"></div>
+        <div class="system__in">
+          <header class="section-head section-head--dark">
+            <span class="section-head__num mono">02 / SYSTEM</span>
+            <h2 class="section-head__title">先有判断，<em>再有样式</em></h2>
+            <p class="section-head__desc">
+              设计系统不是一组组件，而是一组可被检验的决定。字号、色场、形状与动效，
+              每一条都要能回答「它为什么在这里」。
+            </p>
+          </header>
+
+          <div class="system__columns">
+            <div class="system__type">
+              <p class="system__label mono">TYPE VOICES / 字体声部</p>
+              <p class="voice voice--display">论证</p>
+              <p class="voice voice--serif">A claim, set in serif.</p>
+              <p class="voice voice--grotesk">INTERFACE / GROTESK</p>
+              <p class="voice voice--mono">meas 03 · 95% CI · p &lt; 0.01</p>
+              <p class="voice voice--comic">这里可以有一句人话。</p>
+              <p class="voice voice--hand">先看误差棒，再看结论。</p>
+              <p class="system__scale mono">
+                196 / 148 / 108 / 62 / 26 / 21 / 14 / 9 px<br />
+                不是 32 / 24 / 16 的三级复读
+              </p>
+            </div>
+
+            <div class="system__fields">
+              <p class="system__label mono">COLOR FIELDS / 色场</p>
+              <div class="swatches">
+                <span class="swatch swatch--paper"><i></i><b class="mono">PAPER</b></span>
+                <span class="swatch swatch--ink"><i></i><b class="mono">INK</b></span>
+                <span class="swatch swatch--teal"><i></i><b class="mono">TEAL</b></span>
+                <span class="swatch swatch--vermillion"><i></i><b class="mono">VERMILION</b></span>
+                <span class="swatch swatch--ochre"><i></i><b class="mono">OCHRE</b></span>
+                <span class="swatch swatch--sage"><i></i><b class="mono">SAGE</b></span>
+              </div>
+              <p class="system__note">
+                先决定大面积的场，再谈强调色。没有色场的页面，只是一张白纸上的卡片。
+              </p>
+
+              <p class="system__label mono system__label--mt">SHAPE &amp; MATERIAL / 形状</p>
+              <div class="shapes" aria-hidden="true">
+                <span class="shape shape--cut">切角</span>
+                <span class="shape shape--tag">标签</span>
+                <span class="shape shape--tape">胶带</span>
+                <span class="shape shape--rule">规则线</span>
+                <span class="shape shape--stamp">印章</span>
+                <span class="shape shape--circle">场</span>
+              </div>
+              <p class="system__note">
+                矩形、圆角、胶囊不是唯一解。容器可以切角、可以像票据、可以只是两条线。
+              </p>
+            </div>
+
+            <div class="system__rules">
+              <p class="system__label mono">RULES / 规则</p>
+              <ol class="rules-list">
+                <li>
+                  <span class="mono">R1</span>
+                  <p><strong>内容先于形式。</strong>每个视觉决定都对应一个论点、证据或节奏，而不是「好看」。</p>
+                </li>
+                <li>
+                  <span class="mono">R2</span>
+                  <p><strong>反模板测试。</strong>去掉 logo 和标题，陌生人还能认出这是哪个领域吗？</p>
+                </li>
+                <li>
+                  <span class="mono">R3</span>
+                  <p><strong>形式不逾矩。</strong>可以怪一次、两次，但每次都要有理由；其余部分保持克制。</p>
+                </li>
+                <li>
+                  <span class="mono">R4</span>
+                  <p><strong>证据可追溯。</strong>数据标注来源；合成数据明示；未完成的部分写「未完成」。</p>
+                </li>
+                <li>
+                  <span class="mono">R5</span>
+                  <p><strong>先能读，再谈动。</strong>动效只表达变化；减少动态时，结论仍然完整。</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== SKILLS -->
+      <section class="skills" id="skills">
+        <header class="section-head">
+          <span class="section-head__num mono">03 / SKILLS</span>
+          <h2 class="section-head__title"><span class="keep">一条流水线，</span><em class="keep">二十一个技能</em></h2>
+          <p class="section-head__desc">
+            技能按任务触发，而不是一次性塞进上下文。主技能负责编排与验收；
+            子技能各自回答一个具体问题。点开即可阅读原始 Markdown。
+          </p>
+        </header>
+
+        <div class="skills__layout">
+          <ol class="skills__list">
+            <li class="skill skill--main">
+              <a href="./SKILL.md">
+                <span class="skill__num mono">00</span>
+                <span class="skill__name">opensci-presentation<em>主技能 · 编排与验收</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/presentation-director/SKILL.md">
+                <span class="skill__num mono">01</span>
+                <span class="skill__name">presentation-director<em>流程、证据台账、发布门禁</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/content-analysis/SKILL.md">
+                <span class="skill__num mono">02</span>
+                <span class="skill__name">content-analysis<em>主张、证据、张力、删减</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/storytelling/SKILL.md">
+                <span class="skill__num mono">03</span>
+                <span class="skill__name">storytelling<em>三种叙事弧、节拍、开场与收束</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/art-direction/SKILL.md">
+                <span class="skill__num mono">04</span>
+                <span class="skill__name">art-direction<em>概念、字体声部、色场、反模板测试</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/design-language/SKILL.md">
+                <span class="skill__num mono">05</span>
+                <span class="skill__name">design-language<em>tokens、组件、材质与状态</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/typography/SKILL.md">
+                <span class="skill__num mono">06</span>
+                <span class="skill__name">typography<em>字号跳变、声部分配、CJK 排版</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/color-design/SKILL.md">
+                <span class="skill__num mono">07</span>
+                <span class="skill__name">color-design<em>色场、语义色、对比度</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/layout-engine/SKILL.md">
+                <span class="skill__num mono">08</span>
+                <span class="skill__name">layout-engine<em>30 种版式、密度、焦点与边缘检查</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/scientific-visualization/SKILL.md">
+                <span class="skill__num mono">09</span>
+                <span class="skill__name">scientific-visualization<em>图表选择、统计诚实性</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/diagram-engineering/SKILL.md">
+                <span class="skill__num mono">10</span>
+                <span class="skill__name">diagram-engineering<em>架构、流程、控制环、装配</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/three-dimensional/SKILL.md">
+                <span class="skill__num mono">11</span>
+                <span class="skill__name">three-dimensional<em>3D 场景、镜头、标签、降级</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/infographic-design/SKILL.md">
+                <span class="skill__num mono">12</span>
+                <span class="skill__name">infographic-design<em>大数字、信息图、编辑式图表</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/visual-assets/SKILL.md">
+                <span class="skill__num mono">13</span>
+                <span class="skill__name">visual-assets<em>图片、纹理、图标与许可</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/motion-design/SKILL.md">
+                <span class="skill__num mono">14</span>
+                <span class="skill__name">motion-design<em>转场语法、揭示节奏、降级路径</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/interaction-design/SKILL.md">
+                <span class="skill__num mono">15</span>
+                <span class="skill__name">interaction-design<em>筛选、滑杆、节点探索与恢复</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/presentation-navigation/SKILL.md">
+                <span class="skill__num mono">16</span>
+                <span class="skill__name">presentation-navigation<em>演讲导航、讲者视图、计时</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/frontend-engineering/SKILL.md">
+                <span class="skill__num mono">17</span>
+                <span class="skill__name">frontend-engineering<em>固定画布、生命周期、离线构建</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/accessibility/SKILL.md">
+                <span class="skill__num mono">18</span>
+                <span class="skill__name">accessibility<em>键盘、对比度、减少动态</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/visual-qa/SKILL.md">
+                <span class="skill__num mono">19</span>
+                <span class="skill__name">visual-qa<em>截图、溢出、交互与证据判定</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/deployment-delivery/SKILL.md">
+                <span class="skill__num mono">20</span>
+                <span class="skill__name">deployment-delivery<em>静态发布、离线包、PDF 导出</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ol>
+
+          <aside class="skills__aside">
+            <p class="skills__aside-label mono">PROGRESSIVE DISCLOSURE</p>
+            <p>
+              主技能只保留路由与硬规则。当任务命中某个领域，才读取对应
+              <code>SKILL.md</code> 与所需参考条目——这样上下文不会被 200 页目录占满。
+            </p>
+            <pre class="code-block"><code>skills/
+  presentation-director/
+  content-analysis/
+  art-direction/
+  …
+references/
+  layout-patterns/
+  color-palettes/
+  visual-styles/</code></pre>
+            <p class="skills__aside-note">
+              技能格式兼容 Claude Agent Skills：根目录 <code>SKILL.md</code> +
+              <code>skills/&lt;name&gt;/SKILL.md</code>。
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ========================================================= EVIDENCE -->
+      <section class="evidence" id="evidence">
+        <div class="evidence__in">
+          <header class="section-head section-head--light">
+            <span class="section-head__num mono">04 / EVIDENCE</span>
+            <h2 class="section-head__title"><span class="keep">好看不是判据，</span><em class="keep">可见才是</em></h2>
+            <p class="section-head__desc">
+              三套案例都在真实浏览器中逐页截图、检查控制台与网络、检测溢出与遮挡，
+              并用脚本验证每一个关键交互。下面是最近一次验收记录。
+            </p>
+          </header>
+
+          <div class="evidence__grid">
+            <div class="metric">
+              <strong>33</strong>
+              <span>张幻灯片逐页截图</span>
+            </div>
+            <div class="metric">
+              <strong>0</strong>
+              <span>阻塞性 console error</span>
+            </div>
+            <div class="metric">
+              <strong>0</strong>
+              <span>失败的本地位图/字体请求</span>
+            </div>
+            <div class="metric">
+              <strong>12</strong>
+              <span>项交互断言通过</span>
+            </div>
+          </div>
+
+          <div class="evidence__table">
+            <div class="evidence__row evidence__row--head mono">
+              <span>检查项</span><span>方法</span><span>结果</span>
+            </div>
+            <div class="evidence__row">
+              <span>视觉溢出 / 遮挡</span>
+              <span>1600×900 画布边界检测 + 逐页人工复核</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>控制台 / 资源</span>
+              <span>Playwright 监听 console 与 requestfailed</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>交互可用性</span>
+              <span>图谱筛选、滑杆、开关、步骤、定价切换</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>减少动态</span>
+              <span>prefers-reduced-motion: reduce 下取最终态</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>离线构建</span>
+              <span>本地字体与资源打包，静态服务器直开</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>真实数据</span>
+              <span>科研与产品案例使用合成/演示数据并明确标注</span>
+              <span class="verdict verdict--conditional">LABELED</span>
+            </div>
+          </div>
+
+          <p class="evidence__foot mono">
+            RECORDED 2026-12 · qa/report.json · 证据文件随仓库提供，可复跑
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================ START -->
+      <section class="start" id="start">
+        <div class="start__in">
+          <header class="section-head">
+            <span class="section-head__num mono">05 / START</span>
+            <h2 class="section-head__title">把它变成<em>你的</em>演示</h2>
+            <p class="section-head__desc">
+              克隆、安装、运行。没有账号，没有云端依赖；构建产物可以直接拷进 U 盘。
+            </p>
+          </header>
+
+          <div class="start__columns">
+            <div class="start__steps">
+              <ol>
+                <li>
+                  <span class="mono">01</span>
+                  <div>
+                    <h3>安装依赖</h3>
+                    <pre class="code-block"><code>npm install</code></pre>
+                  </div>
+                </li>
+                <li>
+                  <span class="mono">02</span>
+                  <div>
+                    <h3>启动开发服务器</h3>
+                    <pre class="code-block"><code>npm run dev</code></pre>
+                    <p>打开 <code>http://127.0.0.1:5173</code>，首页即案例索引。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="mono">03</span>
+                  <div>
+                    <h3>检查与验收</h3>
+                    <pre class="code-block"><code>npm run check   # 类型 + 项目结构
+npm run qa      # Playwright 截图与交互
+npm run build   # 静态构建到 dist/</code></pre>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <aside class="start__aside">
+              <div class="start__card">
+                <p class="mono">INSTALL AS SKILL</p>
+                <p>把技能安装到本机 Claude 技能目录：</p>
+                <div class="copy-row">
+                  <code id="install-cmd">npm run install:skills</code>
+                  <button class="copy-btn" type="button" data-copy="#install-cmd">复制</button>
+                </div>
+                <p class="start__card-note">
+                  也可以只复制 <code>SKILL.md</code> 与 <code>skills/</code> 到任意支持 Agent Skills 的环境。
+                </p>
+              </div>
+
+              <div class="start__card start__card--alt">
+                <p class="mono">DOCUMENTATION</p>
+                <ul class="doc-links">
+                  <li><a href="./docs/zh-CN/install.md">安装与部署</a><span class="mono">01</span></li>
+                  <li><a href="./docs/zh-CN/usage.md">使用指南</a><span class="mono">02</span></li>
+                  <li><a href="./docs/zh-CN/skills-index.md">技能索引</a><span class="mono">03</span></li>
+                  <li><a href="./docs/zh-CN/architecture.md">架构说明</a><span class="mono">04</span></li>
+                  <li><a href="./docs/zh-CN/qa-results.md">验收记录</a><span class="mono">05</span></li>
+                  <li><a href="./docs/zh-CN/attributions.md">许可与致谢</a><span class="mono">06</span></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__in">
+        <div class="footer__brand">
+          <span class="footer__mark" aria-hidden="true">◎</span>
+          <p class="footer__statement">
+            为开放科学、工程与诚实的产品叙事<br />
+            做一套不靠模板说话的演示系统。
+          </p>
+        </div>
+        <div class="footer__cols">
+          <div>
+            <p class="mono">CASES</p>
+            <a href="examples/scientific/">A · 科研</a>
+            <a href="examples/robotics/">B · 工程</a>
+            <a href="examples/product/">C · 产品</a>
+          </div>
+          <div>
+            <p class="mono">SYSTEM</p>
+            <a href="./SKILL.md">主技能</a>
+            <a href="./skills/">子技能</a>
+            <a href="./references/README.md">参考库</a>
+          </div>
+          <div>
+            <p class="mono">PROJECT</p>
+            <a href="./README.md">README</a>
+            <a href="./CONTRIBUTING.md">贡献指南</a>
+            <a href="./LICENSE">MIT License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__base">
+        <span class="mono">OPENSCI PRESENTATION · 2026 · MIT</span>
+        <span class="mono">NO FABRICATED DATA · SYNTHETIC CONTENT LABELED</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/landing/main.ts"></script>
+  </body>
+</html>

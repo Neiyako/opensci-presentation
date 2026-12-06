@@ -1,0 +1,528 @@
+/* Materials & shapes — textures, cut paper, tape, stamps, labels.
+   These are production assets made from CSS/SVG; no external imagery or
+   network requests are required. Mix them, but keep each deck's palette. */
+
+/* Textures ------------------------------------------------------------------ */
+
+.tex-paper {
+  background-color: var(--paper, #f2ecdd);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.5), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(120, 90, 50, 0.08), transparent 46%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(60, 45, 25, 0.018) 0,
+      rgba(60, 45, 25, 0.018) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+.tex-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 26px 26px, 26px 26px;
+}
+
+.tex-blueprint {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(rgba(95, 212, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 212, 232, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+.tex-dots {
+  background-image: radial-gradient(
+    circle,
+    var(--dot-color, rgba(18, 26, 23, 0.2)) 1px,
+    transparent 1.3px
+  );
+  background-size: 9px 9px;
+}
+
+.tex-halftone {
+  background-image: radial-gradient(
+    circle,
+    var(--halftone-color, rgba(18, 26, 23, 0.55)) 2.2px,
+    transparent 2.8px
+  );
+  background-size: 9px 9px;
+}
+
+.tex-scan {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.tex-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--stripe-a, rgba(18, 26, 23, 0.9)) 0,
+    var(--stripe-a, rgba(18, 26, 23, 0.9)) 16px,
+    var(--stripe-b, rgba(216, 239, 106, 0.95)) 16px,
+    var(--stripe-b, rgba(216, 239, 106, 0.95)) 32px
+  );
+}
+
+.tex-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+  background-size: 180px 180px;
+}
+
+.tex-lines {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(18, 26, 23, 0.1) 0,
+    rgba(18, 26, 23, 0.1) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+}
+
+.tex-fiber {
+  background-image:
+    repeating-linear-gradient(
+      78deg,
+      rgba(255, 255, 255, 0.08) 0,
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -62deg,
+      rgba(0, 0, 0, 0.035) 0,
+      rgba(0, 0, 0, 0.035) 1px,
+      transparent 1px,
+      transparent 11px
+    );
+}
+
+/* Field fills --------------------------------------------------------------- */
+
+.bg-paper { background-color: var(--paper); }
+.bg-paper-2 { background-color: var(--paper-2); }
+.bg-ink { background-color: var(--ink); }
+.bg-field-1 { background-color: var(--field-1); }
+.bg-field-2 { background-color: var(--field-2); }
+.bg-field-3 { background-color: var(--field-3); }
+.bg-field-4 { background-color: var(--field-4); }
+.bg-field-5 { background-color: var(--field-5); }
+.on-field { color: var(--on-field); }
+.on-ink { color: var(--paper); }
+
+/* Shapes -------------------------------------------------------------------- */
+
+.shape-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-md)) 0,
+    100% var(--cut-md),
+    100% 100%,
+    var(--cut-sm) 100%,
+    0 calc(100% - var(--cut-sm))
+  );
+}
+
+.shape-cut-tr {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-lg)) 0,
+    100% var(--cut-lg),
+    100% 100%,
+    0 100%
+  );
+}
+
+.shape-cut-bl {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--cut-lg) 100%,
+    0 calc(100% - var(--cut-lg))
+  );
+}
+
+.shape-notch {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut-md)),
+    calc(100% - var(--cut-md)) 100%,
+    0 100%
+  );
+}
+
+.shape-ticket {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(50% - var(--cut-sm)),
+    calc(100% - var(--cut-sm)) 50%,
+    100% calc(50% + var(--cut-sm)),
+    100% 100%,
+    0 100%,
+    0 calc(50% + var(--cut-sm)),
+    var(--cut-sm) 50%,
+    0 calc(50% - var(--cut-sm))
+  );
+}
+
+.shape-tag {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-md)) 0,
+    100% 50%,
+    calc(100% - var(--cut-md)) 100%,
+    0 100%
+  );
+}
+
+.shape-tag-left {
+  clip-path: polygon(
+    var(--cut-md) 0,
+    100% 0,
+    100% 100%,
+    var(--cut-md) 100%,
+    0 50%
+  );
+}
+
+.shape-chevron {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-md)) 0,
+    100% 50%,
+    calc(100% - var(--cut-md)) 100%,
+    0 100%,
+    var(--cut-md) 50%
+  );
+}
+
+.shape-arch {
+  border-radius: 180px 180px 0 0;
+}
+
+.shape-arch-sm {
+  border-radius: 40px 40px 0 0;
+}
+
+.shape-blob {
+  border-radius: 62% 38% 55% 45% / 48% 55% 45% 52%;
+}
+
+.shape-pill {
+  border-radius: 999px;
+}
+
+.shape-torn {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 12px),
+    96% calc(100% - 3px),
+    92% calc(100% - 14px),
+    87% calc(100% - 5px),
+    83% calc(100% - 14px),
+    78% calc(100% - 4px),
+    73% calc(100% - 15px),
+    68% calc(100% - 6px),
+    62% calc(100% - 14px),
+    57% calc(100% - 3px),
+    51% calc(100% - 12px),
+    46% calc(100% - 5px),
+    40% calc(100% - 15px),
+    35% calc(100% - 6px),
+    29% calc(100% - 13px),
+    24% calc(100% - 3px),
+    18% calc(100% - 12px),
+    12% calc(100% - 5px),
+    7% calc(100% - 14px),
+    0 calc(100% - 4px)
+  );
+}
+
+.shape-torn-top {
+  clip-path: polygon(
+    0 14px,
+    6% 4px,
+    12% 13px,
+    18% 5px,
+    24% 14px,
+    30% 4px,
+    36% 12px,
+    42% 5px,
+    48% 14px,
+    54% 4px,
+    60% 13px,
+    66% 5px,
+    72% 12px,
+    78% 4px,
+    84% 14px,
+    90% 5px,
+    96% 12px,
+    100% 4px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Tape ---------------------------------------------------------------------- */
+
+.tape {
+  display: inline-block;
+  width: 108px;
+  height: 26px;
+  background: rgba(242, 236, 221, 0.58);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  clip-path: polygon(
+    0 8%,
+    4% 0,
+    9% 10%,
+    15% 2%,
+    22% 11%,
+    29% 0,
+    36% 9%,
+    44% 2%,
+    52% 11%,
+    60% 0,
+    68% 9%,
+    76% 2%,
+    84% 10%,
+    92% 0,
+    100% 8%,
+    100% 92%,
+    92% 100%,
+    84% 90%,
+    76% 98%,
+    68% 91%,
+    60% 100%,
+    52% 89%,
+    44% 98%,
+    36% 91%,
+    29% 100%,
+    22% 89%,
+    15% 98%,
+    9% 90%,
+    4% 100%,
+    0 92%
+  );
+  transform: rotate(-3deg);
+  opacity: 0.9;
+}
+
+.tape--dark {
+  background: rgba(18, 26, 23, 0.7);
+  border-color: rgba(242, 236, 221, 0.16);
+}
+
+.tape--warm {
+  background: rgba(217, 164, 65, 0.62);
+}
+
+.tape--wide {
+  width: 150px;
+  height: 32px;
+}
+
+.tape--flat {
+  transform: rotate(0deg);
+}
+
+/* Stamp --------------------------------------------------------------------- */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border: 2px solid currentColor;
+  color: var(--accent-3, #8b2f2b);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  opacity: 0.85;
+  box-shadow: inset 0 0 0 3px var(--paper, #f2ecdd);
+}
+
+.stamp--round {
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  border-radius: 50%;
+  text-align: center;
+  transform: rotate(-9deg);
+  box-shadow: none;
+  border-style: double;
+  border-width: 3px;
+}
+
+.stamp--chartreuse {
+  color: var(--ink, #121a17);
+  background: var(--field-4, #d8ef6a);
+  border-color: var(--ink, #121a17);
+  box-shadow: none;
+}
+
+.stamp--paper {
+  color: var(--paper, #f2ecdd);
+  border-color: var(--paper, #f2ecdd);
+  box-shadow: none;
+}
+
+/* Labels & marks ------------------------------------------------------------ */
+
+.tag-cut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 10px;
+  background: var(--accent, #0d5c50);
+  color: var(--paper, #f2ecdd);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+}
+
+.tag-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marker-block {
+  background: var(--highlight, #d8ef6a);
+  color: var(--ink, #121a17);
+  padding: 0.04em 0.18em;
+  box-decoration-break: clone;
+}
+
+.circle-orbit {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.circle-orbit::before,
+.circle-orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.45;
+}
+
+.circle-orbit::before {
+  inset: 12px;
+}
+
+.circle-orbit::after {
+  inset: -14px;
+  border-style: dashed;
+}
+
+.frame-offset {
+  box-shadow: var(--shadow-hard);
+}
+
+.frame-offset-sm {
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.frame-double {
+  outline: 1px solid currentColor;
+  outline-offset: 6px;
+}
+
+.hand-box {
+  border: 1.5px solid currentColor;
+  border-radius: 48% 52% 46% 54% / 52% 46% 54% 48%;
+  transform: rotate(-1.5deg);
+}
+
+.hand-rule {
+  height: 2px;
+  background: currentColor;
+  clip-path: polygon(
+    0 45%,
+    4% 10%,
+    9% 55%,
+    14% 20%,
+    20% 60%,
+    26% 15%,
+    32% 55%,
+    38% 25%,
+    45% 60%,
+    52% 10%,
+    59% 55%,
+    66% 20%,
+    73% 60%,
+    80% 15%,
+    87% 55%,
+    93% 25%,
+    100% 50%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.perforated {
+  border-bottom: 2px dashed currentColor;
+  opacity: 0.75;
+}
+
+.tilt-l { transform: rotate(-1.8deg); }
+.tilt-r { transform: rotate(1.6deg); }
+.tilt-l-sm { transform: rotate(-0.9deg); }
+.tilt-r-sm { transform: rotate(0.8deg); }
+
+/* Layout helpers ------------------------------------------------------------ */
+
+.layer-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.span-full { grid-column: 1 / -1; }
+.self-end { align-self: end; }
+.self-start { align-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tape,
+  .stamp,
+  .hand-box,
+  .tilt-l,
+  .tilt-r,
+  .tilt-l-sm,
+  .tilt-r-sm {
+    transition: none;
+  }
+}

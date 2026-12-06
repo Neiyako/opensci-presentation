@@ -1,0 +1,144 @@
+/* Three deliberately different visual identities.
+   Each deck sets data-deck-theme on .deck; documents may override tokens further. */
+
+[data-deck-theme="scientific"] {
+  --bg: #f4f0e6;
+  --bg-2: #ebe4d3;
+  --panel: #faf7ef;
+  --fg: #151a18;
+  --fg-2: #3d4a44;
+  --fg-3: #6f7b73;
+  --accent: #0d5c50;
+  --accent-2: #a8641f;
+  --accent-3: #8b2f2b;
+  --rule: rgba(21, 26, 24, 0.2);
+  --rule-strong: rgba(21, 26, 24, 0.62);
+  --chart-rule: rgba(21, 26, 24, 0.24);
+  --chart-grid: rgba(21, 26, 24, 0.085);
+  --grid-line: rgba(21, 26, 24, 0.055);
+  --series-1: #0d5c50;
+  --series-2: #a8641f;
+  --series-3: #8b2f2b;
+  --series-4: #4f6b8a;
+  --series-5: #7a6a45;
+  --series-6: #2f7d74;
+
+  /* Extended field palette — used for full-bleed acts, not decoration */
+  --paper: #f2ecdd;
+  --paper-2: #e6dac0;
+  --ink: #121a17;
+  --field-1: #0d5c50;
+  --field-2: #b34a2f;
+  --field-3: #d9a441;
+  --field-4: #d8ef6a;
+  --field-5: #274b8f;
+  --pop: #ff6b4a;
+  --highlight: #d8ef6a;
+  --accent-4: #274b8f;
+  --accent-5: #d8ef6a;
+  --on-field: #f2ecdd;
+  --shadow-color: rgba(18, 26, 23, 0.24);
+
+  --font-display: var(--font-serif-display);
+  --font-display-alt: var(--font-times);
+  --font-voice: var(--font-serif-display);
+  --size-cover: 112px;
+  --size-h1: 72px;
+  --size-h2: 50px;
+  --size-data: 48px;
+  --track-display: -0.022em;
+}
+
+[data-deck-theme="robotics"] {
+  --bg: #050f18;
+  --bg-2: #081925;
+  --panel: #0b1d2a;
+  --fg: #dce9ed;
+  --fg-2: #93aab4;
+  --fg-3: #65818d;
+  --accent: #5fd4e8;
+  --accent-2: #ffb454;
+  --accent-3: #ff6459;
+  --rule: rgba(125, 180, 199, 0.24);
+  --rule-strong: rgba(125, 180, 199, 0.66);
+  --chart-rule: rgba(125, 180, 199, 0.3);
+  --chart-grid: rgba(125, 180, 199, 0.1);
+  --grid-line: rgba(125, 180, 199, 0.07);
+  --series-1: #5fd4e8;
+  --series-2: #ffb454;
+  --series-3: #ff6459;
+  --series-4: #7ee0b8;
+  --series-5: #6a9cff;
+  --series-6: #e8d06a;
+
+  --paper: #e8e2d0;
+  --paper-2: #d8d0b8;
+  --ink: #04121a;
+  --field-1: #0a3a46;
+  --field-2: #5fd4e8;
+  --field-3: #ffb454;
+  --field-4: #d8ef6a;
+  --field-5: #ff6459;
+  --pop: #d8ef6a;
+  --highlight: #d8ef6a;
+  --accent-4: #d8ef6a;
+  --accent-5: #b06bff;
+  --on-field: #eaf6f8;
+  --shadow-color: rgba(0, 0, 0, 0.48);
+
+  --font-display: var(--font-grotesk);
+  --font-display-alt: var(--font-condensed);
+  --font-voice: var(--font-mono);
+  --size-cover: 132px;
+  --size-h1: 66px;
+  --size-h2: 46px;
+  --size-data: 52px;
+  --track-display: -0.035em;
+}
+
+[data-deck-theme="product"] {
+  --bg: #0e0d0c;
+  --bg-2: #171512;
+  --panel: #1a1815;
+  --fg: #f2ece1;
+  --fg-2: #b2a898;
+  --fg-3: #7d7467;
+  --accent: #ff4b2b;
+  --accent-2: #d9c9a3;
+  --accent-3: #83b7a4;
+  --rule: rgba(242, 236, 225, 0.2);
+  --rule-strong: rgba(242, 236, 225, 0.7);
+  --chart-rule: rgba(242, 236, 225, 0.26);
+  --chart-grid: rgba(242, 236, 225, 0.09);
+  --grid-line: rgba(242, 236, 225, 0.06);
+  --series-1: #ff4b2b;
+  --series-2: #d9c9a3;
+  --series-3: #83b7a4;
+  --series-4: #e0a63a;
+  --series-5: #8b8f9a;
+  --series-6: #b86b5e;
+
+  --paper: #f2ece1;
+  --paper-2: #e4dccb;
+  --ink: #0e0d0c;
+  --field-1: #ff4b2b;
+  --field-2: #f2ece1;
+  --field-3: #83b7a4;
+  --field-4: #2b4bd8;
+  --field-5: #e8c96a;
+  --pop: #ff8a5c;
+  --highlight: #ffd9a0;
+  --accent-4: #2b4bd8;
+  --accent-5: #e8c96a;
+  --on-field: #f2ece1;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+
+  --font-display: var(--font-serif-display);
+  --font-display-alt: var(--font-editorial);
+  --font-voice: var(--font-serif-display);
+  --size-cover: 146px;
+  --size-h1: 78px;
+  --size-h2: 54px;
+  --size-data: 56px;
+  --track-display: -0.03em;
+}

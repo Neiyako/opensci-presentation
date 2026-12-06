@@ -1,0 +1,180 @@
+/* Composition primitives — skeletons, not templates.
+   Each layout answers a different information shape; combine with grid utilities. */
+
+.l-cover {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--col-gap);
+  height: 100%;
+}
+
+.l-cover__top { grid-column: 1 / 13; grid-row: 1; }
+.l-cover__title { grid-column: 1 / 11; grid-row: 2; align-self: center; }
+.l-cover__aside { grid-column: 10 / 13; grid-row: 2; align-self: end; }
+.l-cover__foot { grid-column: 1 / 13; grid-row: 3; }
+
+.l-editorial {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: var(--space-5);
+  align-content: start;
+  height: 100%;
+}
+
+.l-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 4.5vw, 72px);
+  height: 100%;
+  align-items: stretch;
+}
+
+.l-split--wide-left {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+}
+
+.l-split--wide-right {
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+}
+
+.l-figure {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  height: 100%;
+  min-height: 0;
+}
+
+.l-figure--head {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.l-statement {
+  display: grid;
+  align-content: center;
+  height: 100%;
+}
+
+.l-statement > * {
+  max-width: 1180px;
+}
+
+.l-center {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.l-chapter {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: var(--space-7);
+  height: 100%;
+}
+
+.l-chapter__num {
+  font-family: var(--font-display);
+  font-size: clamp(96px, 11vw, 190px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.l-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-5) var(--col-gap);
+  height: 100%;
+  min-height: 0;
+}
+
+.l-timeline {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  padding-top: 26px;
+}
+
+.l-timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.l-full {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.l-annotated {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+.l-scroll {
+  min-height: 0;
+  overflow: auto;
+  padding-right: 10px;
+}
+
+.l-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-5);
+  height: 100%;
+  min-height: 0;
+}
+
+.l-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  min-height: 0;
+}
+
+.l-aside-rule {
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--rule);
+}
+
+.l-aside-accent {
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--accent);
+}
+
+.l-band {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--col-gap);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.l-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}

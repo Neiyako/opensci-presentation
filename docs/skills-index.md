@@ -1,0 +1,80 @@
+# Skills Index
+
+OpenSci Presentation ships one main skill and 20 sub-skills. The main skill routes; sub-skills answer one question each. All are plain Markdown with YAML frontmatter, compatible with Claude Agent Skills and similar hosts.
+
+## Main
+
+| # | Skill | Use when | Produces |
+| --- | --- | --- | --- |
+| 00 | `opensci-presentation` | Any presentation task | Routing, hard rules, definition of done |
+
+## Direction and content
+
+| # | Skill | Use when | Produces |
+| --- | --- | --- | --- |
+| 01 | `presentation-director` | Starting or rescuing a whole deck | Plan, claim chain, phase sequencing, release gate |
+| 02 | `content-analysis` | Source material exists, no structure yet | Claim graph, evidence ledger, cuts |
+| 03 | `storytelling` | Evidence exists, narrative does not | Arc, slide beats, pacing, opening and close |
+| 04 | `art-direction` | The story is fixed, the look is not | Concept, type voices, color fields, shape language, anti-template test |
+| 05 | `design-language` | The look exists, consistency does not | Token layers, composition grammar, cross-slide audit |
+
+## Visual craft
+
+| # | Skill | Use when | Produces |
+| --- | --- | --- | --- |
+| 06 | `typography` | Choosing or auditing type | Multilingual stacks, scale, measure, fallback QA |
+| 07 | `color-design` | Choosing or auditing color | Semantic palette, contrast and color-vision checks |
+| 08 | `layout-engine` | Composing or fixing a slide | Composition, focal point, density, edge checks |
+| 09 | `scientific-visualization` | Data must be shown truthfully | Chart choice, statistics, multi-panel figures, sources |
+| 10 | `diagram-engineering` | Structure or process must be shown | Architecture, flow, control loop, assembly, timeline |
+| 11 | `three-dimensional` | Space or assembly must be understood | 3D scene, camera, labels, performance, fallback |
+| 12 | `infographic-design` | One claim needs an explanatory graphic | Big numbers, annotated diagrams, comparison panels |
+| 13 | `visual-assets` | The deck needs images, icons or textures | Sourced, licensed, optimized, offline assets |
+
+## Motion and interaction
+
+| # | Skill | Use when | Produces |
+| --- | --- | --- | --- |
+| 14 | `motion-design` | Static hierarchy works, change needs expression | Transition family, reveal grammar, reduced-motion path |
+| 15 | `interaction-design` | The audience should explore | Pattern, states, keyboard access, fallback |
+
+## Delivery
+
+| # | Skill | Use when | Produces |
+| --- | --- | --- | --- |
+| 16 | `presentation-navigation` | Designing the live talk | Keys, overview, notes, timer, presenter, recovery |
+| 17 | `frontend-engineering` | Building or debugging the runtime | Fixed canvas, lifecycle, disposal, offline build, budgets |
+| 18 | `accessibility` | Before delivery, or after adding interaction | Keyboard, focus, semantics, contrast, reduced motion |
+| 19 | `visual-qa` | Before claiming done | Screenshots, overflow/occlusion, console/network, verdict |
+| 20 | `deployment-delivery` | Running outside the dev machine | Static build, offline serving, single-file fallback, PDF, day-of checklist |
+
+## Reference library
+
+Skills load these on demand; they are not all read at once.
+
+| Path | Contents |
+| --- | --- |
+| `references/visual-styles/` | 15 style families with palettes, type, materials and motion |
+| `references/layout-patterns/` | 30 layout patterns + composition rules |
+| `references/color-palettes/` | 20 palettes with tonal scales and data-series colors |
+| `references/typography/` | 15 multilingual pairings + CJK typesetting |
+| `references/motion-patterns/` | 25 motion patterns + choreography |
+| `references/interaction-patterns/` | 25 interaction patterns |
+| `references/visualization/` | 20 chart cases, tool selection, scientific integrity |
+| `references/diagram-engineering/` | 12 diagram structures |
+| `references/3d/` | 10 3D scene patterns, budgets, fallbacks |
+| `references/design-principles/` | Narrative, hierarchy, rhythm, anti-template |
+| `references/qa/` | 100-point rubric and delivery checklist |
+| `references/frontend-engineering/` | Runtime architecture, performance/offline, accessibility |
+| `references/visual-assets/` | Sources, licenses, attribution |
+
+## Routing examples
+
+| Request | Route |
+| --- | --- |
+| “把这篇论文做成 10 分钟报告” | director → content-analysis → storytelling → art-direction → … |
+| “这页太空了” | layout-engine → color-design (field) → visual-assets if needed |
+| “图表看着不诚实” | scientific-visualization (integrity) → layout-engine |
+| “加一个能点的图谱” | interaction-design → image/diagram engineering → accessibility → visual-qa |
+| “答辩现场没网” | deployment-delivery → frontend-engineering (offline) → visual-qa |
+| “这套 deck 一股 AI 味” | art-direction (anti-template) → typography/color → design-language |

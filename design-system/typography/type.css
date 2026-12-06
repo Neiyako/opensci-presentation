@@ -1,0 +1,158 @@
+/* Typographic utilities — voices and scale jumps.
+   The system intentionally mixes editorial serif, grotesque, mono, comic,
+   handwriting and CJK kai so a deck can change voice between acts. */
+
+.t-mega,
+.t-poster,
+.t-display,
+.t-numeral {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  letter-spacing: var(--track-display, -0.04em);
+}
+
+.t-mega {
+  font-size: var(--type-mega);
+  line-height: var(--lh-mega);
+  letter-spacing: -0.065em;
+}
+
+.t-poster {
+  font-size: var(--type-poster);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+
+.t-display {
+  font-size: var(--type-display);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.t-numeral {
+  font-size: var(--type-numeral);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.t-quote {
+  font-family: var(--font-editorial);
+  font-size: var(--type-quote);
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--lh-quote);
+  letter-spacing: -0.025em;
+}
+
+.t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--type-eyebrow);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.t-micro {
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.t-body {
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+}
+
+.t-lede {
+  font-size: var(--size-lede);
+  line-height: 1.45;
+}
+
+.t-caption {
+  font-size: var(--size-caption);
+  line-height: 1.5;
+}
+
+.t-serif { font-family: var(--font-serif); }
+.t-editorial { font-family: var(--font-editorial); }
+.t-times { font-family: var(--font-times); }
+.t-serif-display { font-family: var(--font-serif-display); }
+.t-grotesk { font-family: var(--font-grotesk); }
+.t-condensed {
+  font-family: var(--font-condensed);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+.t-mono { font-family: var(--font-mono); }
+.t-comic { font-family: var(--font-comic); }
+.t-hand { font-family: var(--font-hand); }
+.t-kai { font-family: var(--font-kai); }
+
+.t-italic { font-style: italic; }
+.t-upper { text-transform: uppercase; letter-spacing: 0.12em; }
+.t-tight { line-height: 0.9; }
+.t-balance { text-wrap: balance; }
+.t-pretty { text-wrap: pretty; }
+
+.t-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px currentColor;
+  paint-order: stroke fill;
+}
+
+.t-outline--thick {
+  -webkit-text-stroke-width: 2.2px;
+}
+
+.t-outline--paper {
+  -webkit-text-stroke-color: var(--paper);
+}
+
+.t-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.t-marker {
+  background-image: linear-gradient(
+    transparent 56%,
+    var(--highlight) 56%,
+    var(--highlight) 94%,
+    transparent 94%
+  );
+  padding: 0 0.06em;
+}
+
+.t-marker--warm {
+  background-image: linear-gradient(
+    transparent 56%,
+    var(--field-3) 56%,
+    var(--field-3) 94%,
+    transparent 94%
+  );
+}
+
+.t-hand-underline {
+  text-decoration: underline wavy var(--accent-2);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+.t-strike {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--accent-3);
+}
+
+.t-shadow-hard {
+  text-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+.t-numeric {
+  font-variant-numeric: tabular-nums lining-nums;
+}

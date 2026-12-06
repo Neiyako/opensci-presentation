@@ -1,0 +1,72 @@
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/source-serif-4/index.css";
+@import "@fontsource-variable/newsreader/index.css";
+@import "@fontsource-variable/space-grotesk/index.css";
+@import "@fontsource-variable/archivo/index.css";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/caveat/index.css";
+@import "@fontsource/comic-neue/400.css";
+@import "@fontsource/comic-neue/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* All Latin families ship as local woff2 through Vite: no network is required
+   after build. CJK falls back to the platform's high-quality system faces;
+   the macOS installs used by this project also provide Xiaolai (handwriting),
+   Songti, STHeiti and Hiragino Sans GB. */
+
+:root {
+  --font-sans:
+    "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC",
+    "Noto Sans CJK SC", sans-serif;
+
+  --font-serif:
+    "Newsreader Variable", "Newsreader", "Source Serif 4 Variable",
+    "Times New Roman", "Songti SC", "STSong", "Source Han Serif SC",
+    "Noto Serif CJK SC", serif;
+
+  --font-serif-display:
+    "Fraunces Variable", "Fraunces", "Newsreader Variable",
+    "Times New Roman", "Songti SC", "Source Han Serif SC", serif;
+
+  --font-editorial:
+    "Newsreader Variable", "Newsreader", "Times New Roman", "Songti SC",
+    "STSong", serif;
+
+  --font-display: var(--font-serif-display);
+
+  --font-grotesk:
+    "Archivo Variable", "Archivo", "Space Grotesk Variable", "Space Grotesk",
+    "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+
+  --font-condensed:
+    "Archivo Variable", "Archivo", "Arial Narrow", "PingFang SC",
+    "Hiragino Sans GB", sans-serif;
+
+  --font-mono:
+    "IBM Plex Mono", "SFMono-Regular", "JetBrains Mono", Menlo, Consolas,
+    monospace;
+
+  /* Deliberately non-default voices for annotation, quotation and contrast.
+     Xiaolai and Chalkboard are system faces; Caveat and Comic Neue are bundled. */
+  --font-comic:
+    "Comic Neue", "Comic Sans MS", "Chalkboard SE", "Xiaolai",
+    "Yuanti SC", cursive;
+
+  --font-hand:
+    "Caveat Variable", "Caveat", "Xiaolai", "Hannotate SC",
+    "Chalkboard SE", "Kaiti SC", cursive;
+
+  --font-kai:
+    "Xiaolai", "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+
+  --font-times:
+    "Times New Roman", "Newsreader Variable", "Songti SC", "STSong", serif;
+
+  --font-label: var(--font-mono);
+  --font-math: "KaTeX_Main", "Times New Roman", var(--font-serif);
+
+  --font-feature-numeric: "tnum" 1, "lnum" 1;
+  --font-feature-ligature: "liga" 1, "dlig" 1;
+}

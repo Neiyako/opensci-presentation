@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-single/
+.vite/
+.DS_Store
+*.log
+playwright-report/
+test-results/
+qa/screenshots/
+qa/contact/
+qa/interaction/
+qa/landing/
+qa/report.json
+qa/interactions.json
+qa/verdict.json
+qa/inspect*.png

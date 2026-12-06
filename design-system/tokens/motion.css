@@ -1,0 +1,99 @@
+/* Motion primitives shared by slides. JS choreography lives in engine/src/motion.ts. */
+
+@keyframes opensci-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes opensci-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes opensci-dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes opensci-scan {
+  0% {
+    transform: translateY(-12%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(112%);
+    opacity: 0;
+  }
+}
+
+@keyframes opensci-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes opensci-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.anim-float {
+  animation: opensci-float 7s ease-in-out infinite;
+}
+
+.anim-pulse {
+  animation: opensci-pulse 2.8s ease-out infinite;
+}
+
+.anim-dash {
+  animation: opensci-dash 7s linear infinite;
+}
+
+.anim-scan {
+  animation: opensci-scan 4.8s ease-in-out infinite;
+}
+
+.anim-blink {
+  animation: opensci-blink 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-pulse,
+  .anim-dash,
+  .anim-scan,
+  .anim-blink,
+  .anim-marquee {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,84 @@
+# References Index
+
+Reference material is loaded **on demand**, not pasted into every skill. Loading all of this costs tens of thousands of tokens and dilutes the active instruction. Read the smallest file that answers the current decision, then return to the skill workflow.
+
+## How to load
+
+1. Start from the active skill's `references` list.
+2. Load one file at a time; stop when the decision is answerable.
+3. Prefer catalogs for selection, deep-dive files for execution.
+4. Never load a catalog "for completeness" before the content type is known.
+5. When a file conflicts with the user's explicit brief, the brief wins.
+
+## Motion
+
+| File | Load when | Cost |
+|---|---|---|
+| `motion-patterns/catalog.md` | choosing a transition/entrance; auditing repetitive animation | ~8 KB |
+| `motion-patterns/choreography.md` | sequencing a slide; timing, stagger, interruption, reduced motion | ~5 KB |
+
+## Interaction
+
+| File | Load when | Cost |
+|---|---|---|
+| `interaction-patterns/catalog.md` | designing deck controls, data interaction, 3D controls; accessibility states | ~10 KB |
+
+## Visualization
+
+| File | Load when | Cost |
+|---|---|---|
+| `visualization/catalog.md` | selecting a chart type; encoding and interaction rules | ~9 KB |
+| `visualization/scientific-integrity.md` | research/engineering data; claims, uncertainty, synthetic data | ~6 KB |
+| `visualization/tool-selection.md` | choosing ECharts/D3/Plotly/Vega/Three/etc.; bundle/license trade-offs | ~5 KB |
+
+## Diagrams
+
+| File | Load when | Cost |
+|---|---|---|
+| `diagram-engineering/catalog.md` | architecture/data flow/control/sequence/physical/circuit/assembly/roadmap diagrams | ~10 KB |
+
+## 3D
+
+| File | Load when | Cost |
+|---|---|---|
+| `3d/catalog.md` | any WebGL/Three.js slide; asset budget, lighting, fallback, cleanup | ~8 KB |
+
+## Frontend engineering
+
+| File | Load when | Cost |
+|---|---|---|
+| `frontend-engineering/runtime-architecture.md` | building/modifying the deck runtime; lifecycle, transitions, state, presenter, print | ~9 KB |
+| `frontend-engineering/performance-offline.md` | performance budgets, lazy loading, offline delivery, deployment | ~6 KB |
+| `frontend-engineering/accessibility.md` | keyboard, ARIA, contrast, reduced motion, screen readers | ~6 KB |
+
+## Assets
+
+| File | Load when | Cost |
+|---|---|---|
+| `visual-assets/sources-and-licenses.md` | sourcing photos/icons/fonts/models; attribution and licensing | ~6 KB |
+
+## QA
+
+| File | Load when | Cost |
+|---|---|---|
+| `qa/rubric.md` | scoring a deck; verdict definitions; two-round review | ~8 KB |
+| `qa/checklist.md` | running browser checks; Playwright snippets; evidence format | ~8 KB |
+
+## Design-language references (companion track)
+
+If present in this repository, load these for art direction, composition, palette, and type decisions:
+
+- `design-principles/` — hierarchy, contrast, rhythm, density, composition theory.
+- `visual-styles/` — 15 art-direction styles with use/avoid conditions.
+- `layout-patterns/` — 30 composition patterns with content fit and failure modes.
+- `color-palettes/` — 20 palettes with tokens, contrast, and chart colors.
+- `typography/` — multilingual stacks, pairings, display/body/data scales.
+
+Do not duplicate their content into a skill. Link to the specific file and section.
+
+## Conflict and freshness
+
+- License and version facts change; verify against the official source before shipping.
+- If a reference describes an API that no longer exists, fix the reference as part of the task.
+- Record gaps explicitly (`NOT_RUN`, "no reference yet") rather than inventing guidance.
+- This index is the source of truth for what exists; add new files here in the same change.

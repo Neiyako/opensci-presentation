@@ -1,6 +1,6 @@
 # 技能索引
 
-OpenSci Presentation 包含 1 个主技能与 20 个子技能。主技能负责路由；子技能各自回答一个具体问题。全部为带 YAML frontmatter 的 Markdown，兼容 Claude Agent Skills。
+OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责路由；子技能各自回答一个具体问题。全部为带 YAML frontmatter 的 Markdown，兼容 Claude Agent Skills。
 
 ## 主技能
 
@@ -17,6 +17,12 @@ OpenSci Presentation 包含 1 个主技能与 20 个子技能。主技能负责�
 | 03 | `storytelling` | 有证据、无叙事 | 叙事弧、节拍、节奏、开场与结尾 |
 | 04 | `art-direction` | 故事已定、视觉未定 | 概念、字体声部、色场、形状语言、反模板测试 |
 | 05 | `design-language` | 有视觉方向、缺一致性 | token 层、构图语法、跨页审计 |
+
+## 风格系统
+
+| # | 技能 | 何时使用 | 产出 |
+| --- | --- | --- | --- |
+| 21 | `style-atlas` | 用户点名风格、需要风格库，或各章节要换气质 | 脊柱/幕次选择、70/22/8 融合、轮换表、`data-style` 挂载点 |
 
 ## 视觉工艺
 
@@ -55,6 +61,7 @@ OpenSci Presentation 包含 1 个主技能与 20 个子技能。主技能负责�
 | 路径 | 内容 |
 | --- | --- |
 | `references/visual-styles/` | 15 种视觉风格：色板、字体、材质、动效 |
+| `references/style-atlas/` | 30 张风格配方（70/22/8 色板、英文提示词、融合对）、轮换手册、生成的 CSS、预览页与 30 张公版参考图 |
 | `references/layout-patterns/` | 30 种版式 + 构图规则 |
 | `references/color-palettes/` | 20 套配色、明度阶、数据系列色 |
 | `references/typography/` | 15 组多语言字体配对 + 中文排版 |
@@ -78,3 +85,4 @@ OpenSci Presentation 包含 1 个主技能与 20 个子技能。主技能负责�
 | 「加一个能点的图谱」 | interaction-design → diagram-engineering → accessibility → visual-qa |
 | 「答辩现场没网」 | deployment-delivery → frontend-engineering（离线）→ visual-qa |
 | 「这套 deck 一股 AI 味」 | art-direction（反模板）→ typography/color → design-language |
+| 「每一章换一种风格，但整体要统一」 | style-atlas（脊柱+幕次+转场）→ design-language（token）→ art-direction（反模板） |

@@ -60,7 +60,7 @@ This distinction is encoded in `scripts/qa.mjs`: raw scroll extents are reported
 
 ## Landing page
 
-- 21 skills listed; 9 specification figures; preview tabs switch.
+- 22 skills listed; 9 specification figures; preview tabs switch.
 - No horizontal overflow at 1600, 1280, 820 and 390 px.
 - 0 console errors; screenshots at desktop and mobile reviewed.
 

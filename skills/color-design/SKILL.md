@@ -32,7 +32,7 @@ Build color as information architecture: surface hierarchy, text contrast, seman
 1. Choose a harmony strategy from the content: monochromatic for restraint, analogous for continuity, complementary for tension, triadic for categorical variety, split-complementary for a dominant accent with two supporting hues. Write down why.
 2. Build a 9-step scale for each hue family (50, 100, 200, 300, 400, 500, 600, 700, 800, 900). Do not ship only 500-level colors. Use a perceptually even progression, not linear RGB interpolation.
 3. Assign semantic roles: canvas, raised surface, sunken surface, text-primary, text-secondary, text-muted, rule, accent-primary, accent-secondary, positive, warning, negative, focus. Components consume roles, never raw hex.
-4. Set the surface strategy. A light scientific deck might use warm paper `#F7F4EC` with ink `#1A1D1C`; a cinematic deck might use `#0B0E12` rather than pure black to preserve shadow detail. Pure black plus pure white is allowed only as a deliberate high-contrast statement.
+4. Set the surface strategy. A light scientific deck might use warm paper `#F7F4EC` with ink `#1A1D1C`; a cinematic deck might use `#0B0E12` rather than pure black to preserve shadow detail. Pure black plus pure white is allowed only as a deliberate high-contrast statement. When using a `style-atlas` recipe, treat its `70/22/8` colors as a field ratio — 70% ground, 22% ink/structure, 8% accent — not three equal swatches. If `accent/base` is below 3:1, use the accent as a fill with ink text, never as body text.
 5. Build the data-series palette. Use 6-8 categorical colors with similar perceptual weight, checked for deuteranopia and protanopia. Do not rely on red/green alone. For sequential data, use one hue with lightness and chroma progression; for diverging data, use two hues with a neutral midpoint.
 6. Check contrast for every text/background pairing and every chart label/background pairing. Body >= 4.5:1, large text >= 3:1, graphical objects >= 3:1. For thin lines and small annotations, target 4.5:1.
 7. Define chapter moods as token overrides, not as new palettes. A chapter may shift canvas temperature or accent hue while keeping value structure, text contrast, and data-series order.
@@ -42,7 +42,8 @@ Build color as information architecture: surface hierarchy, text contrast, seman
 
 ## Decision rules
 
-- Accent budget: one primary accent per slide, one secondary accent maximum, and semantic colors only for their meaning.
+- Accent budget: one primary accent per slide, one secondary accent maximum, and semantic colors only for their meaning. A style recipe's accent follows the same budget even when the recipe looks louder.
+- Style rotation keeps color semantics: a new chapter may swap the ground and accent hue, but chart series order, positive/negative meaning and focus color stay stable. Re-run contrast and grayscale checks after every rotation.
 - Do not use the same hue for decoration and for data if it creates ambiguity.
 - Saturation is a hierarchy tool. Large surfaces use lower chroma; small highlights may use higher chroma.
 - On projectors, avoid low-contrast mid-greys and thin light text on mid-tone backgrounds.
@@ -69,11 +70,14 @@ Build color as information architecture: surface hierarchy, text contrast, seman
 - Low-contrast grey captions on a mid-grey surface.
 - Using the alert color for decoration.
 - Random per-slide palettes that break chapter continuity.
+- Copying a style recipe's three hex values as equal areas; the 70/22/8 ratio is the system.
+- Using a low-contrast style accent for body text because it looks good as a swatch.
 - Copying a palette without checking projector contrast.
 
 ## Reference loading
 
 - `references/color-palettes/` for complete starting palettes and chart series sets.
+- `references/style-atlas/` for 70/22/8 style palettes and their measured ink/base and accent/base contrast.
 - `references/design-principles/` for contrast, hierarchy, and simultaneous contrast.
 - `design-system/colors/` for the live palette tokens and semantic mappings.
 - `references/visualization/` for chart-specific color rules.

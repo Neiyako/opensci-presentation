@@ -113,10 +113,10 @@ try {
   fail('skills/', 'directory missing');
 }
 
-if (skillDirs.length !== 20) {
-  fail('skills/', `expected 20 sub-skills, found ${skillDirs.length}`);
+if (skillDirs.length !== 21) {
+  fail('skills/', `expected 21 sub-skills, found ${skillDirs.length}`);
 } else {
-  ok('skills count', '20 sub-skills');
+  ok('skills count', '21 sub-skills');
 }
 
 for (const dir of skillDirs) {

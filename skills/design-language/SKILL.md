@@ -37,10 +37,11 @@ Convert a creative art-direction brief into constraints that every slide can exe
 3. Fix the canvas and grid contract. Default canvas is 1600x900. Use a 12-column grid with 96 px outer margins and 24 px gutters; dense scientific pages may use 8 columns and 64 px margins. Record exceptions explicitly.
 4. Define density modes instead of one global spacing scale: `quiet`, `standard`, `dense`. Each mode sets type sizes, leading, vertical rhythm, max text width, and allowed component count. Every slide declares one mode.
 5. Define the accent budget. One primary accent per slide, at most one secondary accent, and one alert/negative color reserved for meaning. Accent use must have a semantic role: data series, state, emphasis, or navigation. Never use accent as filler.
-6. Define the style-combination matrix. Limit a deck to two style families plus one accent language, for example Scientific Journal + Swiss Typography + cinematic transitions. Reject combinations that contradict structural rules (Brutalism + glassmorphism), not merely combinations that feel unusual.
-7. Draw a density-rhythm waveform across the deck. Mark each slide quiet, standard, or dense. Reject three consecutive slides with the same density or the same dominant composition. Chapter dividers and conclusions intentionally break the rhythm.
-8. Emit the token CSS and a one-page usage sheet. Validate contrast, font fallback, and token coverage before any page work starts.
-9. Audit three representative slides (opening, data-heavy, conclusion) against the grammar. Any value not sourced from a token is a defect unless listed as a documented exception.
+6. Define the style-combination matrix and a rotation schedule. Limit a slide to two style families plus one accent language, and one act to three. A deck may rotate 2–6 recipes from `references/style-atlas/` across chapters, but every rotation keeps the same grid origin, type roles, semantic color logic and interaction grammar. Reject combinations that contradict structural rules (Brutalism + glassmorphism), not merely combinations that feel unusual.
+7. Expose style recipes as an override layer, not a replacement for semantics. `style-atlas.css` supplies `--style-base`, `--style-ink`, `--style-accent`, support tokens and contrast values through `data-style`. Map them onto surface/text/accent roles; never let a style recipe redefine `positive`, `negative`, chart series order or focus.
+8. Draw a density-rhythm waveform across the deck. Mark each slide quiet, standard, or dense. Reject three consecutive slides with the same density or the same dominant composition. Chapter dividers and conclusions intentionally break the rhythm.
+9. Emit the token CSS and a one-page usage sheet. Validate contrast, font fallback, token coverage and style-recipe coverage before any page work starts.
+10. Audit three representative slides (opening, data-heavy, conclusion) against the grammar. Any value not sourced from a token is a defect unless listed as a documented exception.
 
 ## Decision rules
 
@@ -49,7 +50,8 @@ Convert a creative art-direction brief into constraints that every slide can exe
 - Spacing: 4 px base; only 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 are valid. Hairlines are 1 px at 1600-wide canvas.
 - Radii: choose one stance and keep it. Editorial/scientific decks usually use 0-4 px; product decks may use 12-24 px. Mixed radii require a component-level reason.
 - Shadows: at most two elevation levels, each with a named purpose. No decorative shadow stacks.
-- Chapter variation: a new chapter may change hue, image treatment, or density, but must keep the same type roles, grid origin, and interaction grammar.
+- Chapter variation: a new chapter may change hue, image treatment, density or style recipe, but must keep the same type roles, grid origin, semantic color logic and interaction grammar.
+- Style rotation: write the schedule as `slide range | style id | role (spine/act/accent) | density | hinge`. At most two styles on one slide, three in one act, 2–6 in one deck. A rotation without a named hinge is a crossfade, not a direction.
 - Dark/light: both modes share semantic tokens; do not invert raw colors mechanically.
 
 ## Quality bar
@@ -67,7 +69,9 @@ Convert a creative art-direction brief into constraints that every slide can exe
 - Per-slide bespoke tokens that make the deck "consistent" only in name.
 - Purple-blue gradient plus glass cards used as the default "AI" look.
 - Three consecutive slides with title plus three rounded cards.
-- Mixing three style families because each looked good in isolation.
+- Mixing three style families on one slide because each looked good in isolation.
+- Rotating a style recipe without keeping the grid, type roles or interaction grammar.
+- Using a style recipe to override semantic states or chart series order.
 - Using accent color on every element until nothing is emphasized.
 - Copying a reference deck's exact palette and layout while claiming a new identity.
 
@@ -75,10 +79,11 @@ Convert a creative art-direction brief into constraints that every slide can exe
 
 - `references/design-principles/` for hierarchy, contrast, rhythm, and Gestalt rules.
 - `references/visual-styles/` for the two chosen style families and their combination notes.
+- `references/style-atlas/` for 30 executable style recipes, fusion pairs and the rotation schedule format.
 - `references/color-palettes/` for a starting palette, then adapt it rather than shipping it unchanged.
 - `references/layout-patterns/` for the composition vocabulary the grammar must permit.
 - `design-system/tokens/` for the live token source of truth.
 
 ## Hand-off
 
-Return to `presentation-director`: token file paths, density-rhythm map, style-combination decision, and the three audit results. Pass the token contract to `layout-engine`, `typography`, `color-design`, and `frontend-engineering`; pass motion constraints to `motion-design`. Do not re-explain the art-direction concept in each sibling skill.
+Return to `presentation-director`: token file paths, density-rhythm map, style-combination and rotation decisions, and the three audit results. Pass the token contract to `layout-engine`, `typography`, `color-design`, and `frontend-engineering`; pass style ids and `data-style` hooks to `style-atlas` and `frontend-engineering`; pass motion constraints to `motion-design`. Do not re-explain the art-direction concept in each sibling skill.

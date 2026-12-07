@@ -69,7 +69,8 @@ Reference material is loaded **on demand**, not pasted into every skill. Loading
 If present in this repository, load these for art direction, composition, palette, and type decisions:
 
 - `design-principles/` — hierarchy, contrast, rhythm, density, composition theory.
-- `visual-styles/` — 15 art-direction styles with use/avoid conditions.
+- `visual-styles/` — 15 deep art-direction styles with use/avoid conditions.
+- `style-atlas/` — 30 compact style recipes with 70/22/8 palettes, English prompt words, fusion pairs, a rotation playbook, generated CSS and a visual preview. Load `catalog.md` to choose, `rotation-playbook.md` to sequence, `style-atlas.css` to implement.
 - `layout-patterns/` — 30 composition patterns with content fit and failure modes.
 - `color-palettes/` — 20 palettes with tokens, contrast, and chart colors.
 - `typography/` — multilingual stacks, pairings, display/body/data scales.

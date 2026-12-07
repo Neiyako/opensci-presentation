@@ -52,11 +52,11 @@ Choose one arc, not a list of topics:
 
 For each slide, write a beat with one job. If a slide has two jobs, split it or cut one. Mark density (`quiet / standard / dense`) and ensure no three consecutive slides share the same density and dominant composition.
 
-### 3. Direct (art-direction, design-language)
+### 3. Direct (art-direction, style-atlas, design-language)
 
 Choose a direction that comes from the content's world: a lab notebook, a control room, a gallery wall, a product launch, a patent drawing, a field site. Write 5–7 visual keywords and translate each into falsifiable rules. Reject directions that could be pasted onto any deck.
 
-Then freeze a small visual grammar: token layers, grid, type roles, accent budget, shape language, texture language, motion language. Two style families plus one accent language is the safe maximum.
+Then freeze a small visual grammar: token layers, grid, type roles, accent budget, shape language, texture language, motion language. Two style families plus one accent language is the safe maximum for one slide or act. If chapters should feel materially different, route to `style-atlas`: choose one spine for body/data pages, 2–4 act styles at hinges, and write the rotation schedule before layout. The rotation must keep one grid origin, one type-role set, one semantic color logic and one interaction grammar.
 
 ### 4. Compose (layout-engine, typography, color-design)
 

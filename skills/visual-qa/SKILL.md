@@ -51,13 +51,14 @@ A deck fails if any of these is true:
 1. Start the dev or preview server.
 2. Open `/?print=0` and wait for the first slide.
 3. For each slide: navigate, wait for layout, screenshot.
-4. Collect console messages and failed requests per slide.
-5. Run the overflow check.
-6. Run the interaction script.
-7. Run the reduced-motion pass.
-8. Run the print/PDF pass.
-9. Run the offline pass (after build).
-10. Review contact sheets; fix; repeat.
+4. For multi-style decks: capture every style act on a content slide, not only its cover; capture both ends of every hinge and confirm the style tokens did not break charts, focus rings or semantic colors.
+5. Collect console messages and failed requests per slide.
+6. Run the overflow check.
+7. Run the interaction script.
+8. Run the reduced-motion pass.
+9. Run the print/PDF pass.
+10. Run the offline pass (after build).
+11. Review contact sheets; fix; repeat.
 
 ## Overflow check
 
@@ -134,6 +135,7 @@ LIMITATIONS: list
 - If a fix changes layout, re-run the overflow check for that slide.
 - If a font is missing, fix the loading, not the screenshot.
 - Keep evidence paths reproducible.
+- For style rotations, verify the shared spine: grid origin, type roles, semantic color logic and interaction grammar must survive every act.
 
 ## Anti-patterns
 

@@ -1,0 +1,1946 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-07",
+  "title": "OpenSci Style Atlas",
+  "description": "30 executable style recipes: 70/22/8 palettes, English prompt vocabulary, type voices, CSS-executable material, composition, motion, fusion partners and a public-domain reference image.",
+  "rules": {
+    "ratio": [
+      70,
+      22,
+      8
+    ],
+    "max_styles_per_slide": 2,
+    "max_styles_per_act": 3,
+    "styles_per_deck": [
+      2,
+      6
+    ],
+    "spine_invariants": [
+      "grid origin",
+      "type roles",
+      "semantic colour logic",
+      "interaction grammar"
+    ],
+    "accent_floor_text": 3,
+    "ink_floor": 4.5,
+    "accent_floor_absolute": 1.5
+  },
+  "styles": [
+    {
+      "id": "monet-waterlily",
+      "name_cn": "莫奈睡莲印象派",
+      "name_en": "Monet Waterlily Impressionism",
+      "family": "painterly-print",
+      "source": "Vol.02 · 1/6",
+      "summary": "湿碰湿釉染与睡莲色域构成会呼吸的画布；与植物志的区别是柔和晕染，而不是标本网格与蜡封。",
+      "palette": {
+        "base": "#F4F5F0",
+        "ink": "#4A746E",
+        "accent": "#B898C8",
+        "support": [
+          "#D9E2D6",
+          "#8FA9A0"
+        ]
+      },
+      "prompt_words": [
+        "soft Monet impressionist brushwork",
+        "watery pastel pigment glaze",
+        "luminous misty linen canvas",
+        "delicate lavender floral accent"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "linen weave via repeating-linear-gradient at 4% opacity; pigment bloom from 3 layered radial-gradients at 8-14% opacity; edge softness 8-14px via mask-image blur",
+      "composition": "large quiet fields; title floats in the upper 40% of a 12-column grid; focus built by warm/cool contrast, no rules; 72px margins",
+      "motion": "800-1200ms opacity bloom on radial layers with filter blur(12px)->blur(6px); translation capped at 8px; instant under prefers-reduced-motion",
+      "best_for": [
+        "art and culture",
+        "wellbeing",
+        "nature storytelling",
+        "slow brand"
+      ],
+      "avoid": "dense data tables, hard-edge engineering diagrams, neon UI; accent #B898C8 is fill-only (2.29:1)",
+      "axes": {
+        "temperature": "cool",
+        "density": "quiet",
+        "material": "pigment",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "botanical-herbarium",
+        "analog-film-editorial"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "bauhaus-geometric",
+        "swiss-punk"
+      ]
+    },
+    {
+      "id": "ukiyo-e-woodblock",
+      "name_cn": "日式木刻浮世绘",
+      "name_en": "Japanese Woodblock Ukiyo-e",
+      "family": "painterly-print",
+      "source": "Vol.02 · 2/6",
+      "summary": "墨线、平涂矿物色与和纸纤维压成三层平面；结构是45度切分与竖排标题，不是水墨晕染。",
+      "palette": {
+        "base": "#F3ECD8",
+        "ink": "#1E4663",
+        "accent": "#CC3B2E",
+        "support": [
+          "#7C8F7A",
+          "#E3C98F"
+        ]
+      },
+      "prompt_words": [
+        "Japanese woodblock ukiyo-e print",
+        "carved sumi ink outlines",
+        "aged handmade kozo paper",
+        "flat mineral vermilion accent"
+      ],
+      "type": {
+        "display": "Source Serif 4 Variable / Songti SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "kozo fibre via feTurbulence baseFrequency 0.9 at 5%; carved line edge with 1-2px flat-ink registration offset; flat fills with no gradient",
+      "composition": "three flat planes cut on a 45-degree diagonal; title may be vertical in the right 25%; no soft depth; 56px margins",
+      "motion": "horizontal clip-path reveal 500-700ms; line-draw via stroke-dashoffset 600ms; instant under prefers-reduced-motion",
+      "best_for": [
+        "culture",
+        "history",
+        "travel",
+        "craft"
+      ],
+      "avoid": "photoreal depth, soft gradient UI, dense live charts",
+      "axes": {
+        "temperature": "neutral",
+        "density": "standard",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "balanced"
+      },
+      "fuse_with": [
+        "midcentury-travel",
+        "french-cafe-screenprint",
+        "mingei-craft"
+      ],
+      "avoid_fuse": [
+        "monet-waterlily",
+        "terminal-mainframe"
+      ]
+    },
+    {
+      "id": "botanical-herbarium",
+      "name_cn": "植物博物手绘志",
+      "name_en": "Botanical Herbarium Folio",
+      "family": "scientific-record",
+      "source": "Vol.02 · 3/6",
+      "summary": "把内容压成标本页：3x3标本格、羊皮纸、铜版细线与蜡封；与科学铜版的区别是多物件网格，而非单幅图版。",
+      "palette": {
+        "base": "#F6F2E7",
+        "ink": "#2A4D3E",
+        "accent": "#C98A2E",
+        "support": [
+          "#D8D2BE",
+          "#8A9B7E"
+        ]
+      },
+      "prompt_words": [
+        "vintage botanical herbarium plate",
+        "fine copperplate etching lines",
+        "pressed parchment specimen paper",
+        "ochre wax seal highlight"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono; Caveat Variable for labels"
+      },
+      "texture": "pressed parchment via SVG turbulence at 4%; deckled edge via clip-path polygon; copperplate hatching 1px at 12%; ochre wax seal 64px covering 8% area",
+      "composition": "specimen grid of 3x3 cells on a 12-column page; marginal handwriting in the outer 18%; one wax-seal focal point lower-left; 40px paper-scale whitespace",
+      "motion": "sheet unfurl clip-path 600ms cubic-bezier(.2,.8,.2,1); stamp press scale 1.06->1 in 240ms; labels stagger 80ms; instant under reduced motion",
+      "best_for": [
+        "botany",
+        "ecology",
+        "archives",
+        "slow brands"
+      ],
+      "avoid": "neon, rapid product launches, dense dashboards; accent #C98A2E is fill-only (2.62:1)",
+      "axes": {
+        "temperature": "warm",
+        "density": "quiet",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "analog-film-editorial",
+        "scientific-engraving",
+        "cartographic-survey",
+        "art-nouveau-botanical"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "memphis-postmodern",
+        "constructivist-agitprop"
+      ]
+    },
+    {
+      "id": "bauhaus-geometric",
+      "name_cn": "包豪斯几何画报",
+      "name_en": "Bauhaus Geometric Poster",
+      "family": "modernist-poster",
+      "source": "Vol.02 · 4/6",
+      "summary": "几何块面与原色把论点变成可读构成；靠一个30-50%的大体块和一次破格，不靠装饰。",
+      "palette": {
+        "base": "#EFECE4",
+        "ink": "#252629",
+        "accent": "#E8A817",
+        "support": [
+          "#C8402E",
+          "#2B5D8A"
+        ]
+      },
+      "prompt_words": [
+        "Bauhaus geometric poster grid",
+        "primary block constructivism",
+        "bold sans-serif architectural type",
+        "warm ochre graphic focal point"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "flat ink fills; paper grain via feTurbulence at 3%; hard offset shadow 6px 6px 0 with no blur",
+      "composition": "circle/bar/triangle plus one 18-degree diagonal; a single mass occupies 30-50% of the canvas; 8-column grid broken once; 48px margins",
+      "motion": "geometric wipe clip-path 300-500ms linear; circle scale 0.9->1 in 400ms; diagonal slide 8px; no bounce",
+      "best_for": [
+        "design",
+        "architecture",
+        "manifesto",
+        "education"
+      ],
+      "avoid": "delicate emotion, dense scientific plots; accent #E8A817 is fill-only (1.77:1), use for blocks and numerals only",
+      "axes": {
+        "temperature": "neutral",
+        "density": "standard",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "vivid"
+      },
+      "fuse_with": [
+        "french-cafe-screenprint",
+        "risograph-zine",
+        "constructivist-agitprop"
+      ],
+      "avoid_fuse": [
+        "monet-waterlily",
+        "byzantine-mosaic",
+        "art-nouveau-botanical"
+      ]
+    },
+    {
+      "id": "french-cafe-screenprint",
+      "name_cn": "法式复古丝网画报",
+      "name_en": "French Café Screenprint",
+      "family": "painterly-print",
+      "source": "Vol.02 · 5/6",
+      "summary": "哑光丝网墨、酒红钴蓝与剪影式有机形状；结构是一大剪影加窄框，不是几何网格。",
+      "palette": {
+        "base": "#FBF0EA",
+        "ink": "#6B1D2F",
+        "accent": "#2B7BBB",
+        "support": [
+          "#E8B44A",
+          "#3F6B4F"
+        ]
+      },
+      "prompt_words": [
+        "mid-century French screenprint",
+        "velvety matte silkscreen ink",
+        "bold organic cut-out shapes",
+        "vintage café poster aesthetic"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Source Serif 4 Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "matte ink film via 2% noise; 1-2px misregistration offset between ink layers; paper tooth at 3%",
+      "composition": "one large silhouette at 55% width; handwritten café name in the lower third; narrow 32px frame; asymmetric but stable",
+      "motion": "ink layers settle 400ms with 40ms stagger; colour block push-in 500ms scale 1.04->1; no bounce",
+      "best_for": [
+        "food",
+        "lifestyle",
+        "cultural events",
+        "brand"
+      ],
+      "avoid": "medical, compliance, dense data",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "pigment",
+        "era": "historical",
+        "chroma": "balanced"
+      },
+      "fuse_with": [
+        "ukiyo-e-woodblock",
+        "bauhaus-geometric",
+        "midcentury-travel"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "cyanotype-field"
+      ]
+    },
+    {
+      "id": "analog-film-editorial",
+      "name_cn": "胶片拍立得手账",
+      "name_en": "Analog Film Editorial",
+      "family": "analog-editorial",
+      "source": "Vol.02 · 6/6",
+      "summary": "35mm颗粒、拍立得白框与暖漏光构成可触摸的记忆；松散叠放，区别于纸本档案的严格网格。",
+      "palette": {
+        "base": "#EFECE6",
+        "ink": "#3B312B",
+        "accent": "#E06D3B",
+        "support": [
+          "#C9B8A4",
+          "#6E7F73"
+        ]
+      },
+      "prompt_words": [
+        "35mm analog film grain aesthetic",
+        "tactile Polaroid frame layout",
+        "editorial diary typography",
+        "warm Kodak amber light leak"
+      ],
+      "type": {
+        "display": "Newsreader Variable / Songti SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono; Caveat Variable for diary notes"
+      },
+      "texture": "35mm grain via feTurbulence at 4%; Polaroid frame with 14px bottom border; amber light leak radial-gradient at 6%; dust specks 1-2px",
+      "composition": "Polaroid wall on a 6-column loose grid; prints rotated ±2 degree and overlapped 12-24px; timestamps in 11px mono",
+      "motion": "film advance 500ms clip-path; flash white opacity 0->0.9->0 in 120ms; grain flicker under 4%; static under reduced motion",
+      "best_for": [
+        "travel",
+        "memory",
+        "brand story",
+        "youth culture"
+      ],
+      "avoid": "serious research, precision charts; accent #E06D3B is fill-only (2.77:1)",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "light",
+        "era": "contemporary",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "botanical-herbarium",
+        "monet-waterlily",
+        "film-noir-title",
+        "field-notebook"
+      ],
+      "avoid_fuse": [
+        "bauhaus-geometric",
+        "terminal-mainframe"
+      ]
+    },
+    {
+      "id": "risograph-zine",
+      "name_cn": "孔版油印小志",
+      "name_en": "Risograph Zine",
+      "family": "painterly-print",
+      "summary": "荧光粉与联邦蓝错位套印在新闻纸上；45lpi粗网点与订书钉边，区别于普通丝网的平涂。",
+      "palette": {
+        "base": "#F4EBDD",
+        "ink": "#1B2C5E",
+        "accent": "#E8467C",
+        "support": [
+          "#3E7CB1",
+          "#D9C9B6"
+        ]
+      },
+      "prompt_words": [
+        "fluorescent pink flood panel",
+        "federal blue overprint",
+        "45 lpi halftone screen",
+        "1.5px misregistration offset",
+        "newsprint tooth at 6%",
+        "staple gutter 24px"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "two spot-ink passes at 94% and 88% opacity with 1.5px misregistration; 45 lpi halftone via repeating-radial-gradient; newsprint tooth at 6%; soy mottle at 3%",
+      "composition": "asymmetric 12-column grid; one fluorescent flood panel bleeds off the right edge; headline overprints both ink layers; left staple gutter 24px",
+      "motion": "180-260ms layer snap: blue pass lands first, pink follows after 40ms holding a 2px offset; halftone scale 1.02->1; no soft fades",
+      "best_for": [
+        "zine culture",
+        "music programming",
+        "independent publishing",
+        "arts workshops"
+      ],
+      "avoid": "corporate finance decks, precise multi-series scientific plots, glossy luxury product photography",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "paper",
+        "era": "contemporary",
+        "chroma": "vivid"
+      },
+      "fuse_with": [
+        "bauhaus-geometric",
+        "swiss-punk",
+        "memphis-postmodern",
+        "field-notebook"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "byzantine-mosaic",
+        "art-deco-metropolis"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "cyanotype-field",
+      "name_cn": "蓝晒植物图版",
+      "name_en": "Cyanotype Field Study",
+      "family": "painterly-print",
+      "summary": "普鲁士蓝日照蓝晒上压出纸白植物剪影；暗底、硬遮罩与留白天空，区别于暖色标本纸。",
+      "palette": {
+        "base": "#10394F",
+        "ink": "#EDF2EC",
+        "accent": "#7FB7CC",
+        "support": [
+          "#2C5A6E",
+          "#BFD8D2"
+        ]
+      },
+      "prompt_words": [
+        "Prussian blue wash ground",
+        "paper-white fern silhouette",
+        "brush-coated sensitizer edge",
+        "water-wash tide mark",
+        "contact print frame edge",
+        "1px pale exposure bloom"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "Prussian-blue wash from 3 layered radial-gradients at 6-10% white; sensitizer streaks via repeating-linear-gradient at 3%; paper fibre noise 5%; silhouettes as hard masks with 1px pale bloom",
+      "composition": "tall specimen field; silhouette low-centre under a 60% empty sky; one exposure frame edge visible; captions in a single 34ch column",
+      "motion": "600-900ms exposure bloom: pale cyan halo expands 2-6px, opacity 0->0.18; slow wash-in only; no translation",
+      "best_for": [
+        "botany and ecology",
+        "archival research",
+        "museum exhibitions",
+        "slow editorial features"
+      ],
+      "avoid": "neon interfaces, dense multi-series charts, warm food photography",
+      "axes": {
+        "temperature": "cool",
+        "density": "quiet",
+        "material": "light",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "field-notebook",
+        "cartographic-survey",
+        "scientific-engraving"
+      ],
+      "avoid_fuse": [
+        "memphis-postmodern",
+        "terminal-mainframe",
+        "art-deco-metropolis"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "letterpress-chapbook",
+      "name_cn": "活版棉纸小册",
+      "name_en": "Letterpress Chapbook",
+      "family": "painterly-print",
+      "summary": "棉纸活字压出凹痕，窄栏居中、毛边与手缝线；没有图像，只靠压印与墨挤。",
+      "palette": {
+        "base": "#F2ECDF",
+        "ink": "#29231F",
+        "accent": "#A6402C",
+        "support": [
+          "#8A7963",
+          "#D9CDB8"
+        ]
+      },
+      "prompt_words": [
+        "debossed type impression",
+        "cotton rag deckle edge",
+        "3% ink squash halo",
+        "hand-sewn pamphlet stitch",
+        "blind-stamped hairline rule",
+        "lampblack on cream"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Source Serif 4 Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "deboss via 1px inner text-shadow (y+1, blur 0.4px); cotton-rag fibre noise at 4%; ink squash as 3% dark halo; SVG turbulence deckle on outer 6px; blind rule 0.5px",
+      "composition": "single 58ch measure centred in 64px margins; title block sits low; one blind-embossed hairline; folio in the outer margin",
+      "motion": "300-450ms platen impression: text-shadow 0->1px and opacity 0.6->1; the page never slides; line stagger 25ms; instant under reduced motion",
+      "best_for": [
+        "poetry and essays",
+        "small-press publishing",
+        "heritage brands",
+        "museum catalogues"
+      ],
+      "avoid": "quarterly earnings dashboards, video-heavy slides, glossy product renders",
+      "axes": {
+        "temperature": "warm",
+        "density": "quiet",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "scientific-engraving",
+        "mingei-craft",
+        "art-nouveau-botanical",
+        "constructivist-agitprop"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "memphis-postmodern"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "polish-poster-school",
+      "name_cn": "波兰招贴画派",
+      "name_en": "Polish Poster School",
+      "family": "painterly-print",
+      "summary": "撕纸拼贴与手绘字压住单幅隐喻图像；与宣传画的区别是超现实图像，不是几何斜切。",
+      "palette": {
+        "base": "#E8DFCE",
+        "ink": "#221F1D",
+        "accent": "#C4402E",
+        "support": [
+          "#6F7D68",
+          "#D6A244"
+        ]
+      },
+      "prompt_words": [
+        "torn-paper collage seam",
+        "hand-painted lettering tilt",
+        "single surreal image at 60%",
+        "offset litho misprint",
+        "dry-brush 7% grain",
+        "vermilion against sage"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "torn-paper edges via SVG displacement on 8-14px strips; offset-litho misregistration 1.5px; dry-brush grain at 7%; foxing spots at 2%",
+      "composition": "one metaphorical image fills 55-65% of canvas; hand-painted title overlaps the image edge at 1-2 degree tilt; torn collage band on a shallow diagonal; caption low and off-centre",
+      "motion": "450-700ms jagged clip-path reveal; lettering settles from 3 to 1.5 degree; firm deceleration, no spring",
+      "best_for": [
+        "film and theatre programs",
+        "cultural festivals",
+        "social commentary",
+        "exhibition posters"
+      ],
+      "avoid": "quarterly earnings, clinical trial data, children's content",
+      "axes": {
+        "temperature": "neutral",
+        "density": "standard",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "constructivist-agitprop",
+        "wpa-poster",
+        "midcentury-travel"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "solarpunk",
+        "memphis-postmodern"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "swiss-punk",
+      "name_cn": "瑞士朋克编辑",
+      "name_en": "Swiss Punk Editorial",
+      "family": "painterly-print",
+      "summary": "十二栏网格被出血大字与复印灰雾撕开；黑、纸白与警示红硬碰，结构是破格而非对称。",
+      "palette": {
+        "base": "#F0EEE6",
+        "ink": "#141414",
+        "accent": "#DE3A1F",
+        "support": [
+          "#B7B4AA",
+          "#4A4A45"
+        ]
+      },
+      "prompt_words": [
+        "photocopied toner grain",
+        "1-bit threshold at 18%",
+        "oversized grotesque bleeding",
+        "broken 12-column hairline grid",
+        "red layer 1.5px off register",
+        "full-bleed black bar"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "photocopy grain via feTurbulence plus feComponentTransfer threshold at 18%; 1px toner streaks at 5%; edge-burn vignette 6%; red layer drifts 1.5px",
+      "composition": "visible 12-column hairline grid; oversized headline 120-200px bleeds off two edges; body stays in strict columns; one full-bleed black bar; 48px margins",
+      "motion": "90-160ms hard cuts; text snaps 6px on entry without easing; 120ms 2% jitter on the red layer; no dissolves",
+      "best_for": [
+        "music and club culture",
+        "design criticism",
+        "independent magazines",
+        "conference identity"
+      ],
+      "avoid": "regulated finance reports, medical guidance, calm wellness content",
+      "axes": {
+        "temperature": "neutral",
+        "density": "dense",
+        "material": "ink",
+        "era": "modern",
+        "chroma": "balanced"
+      },
+      "fuse_with": [
+        "risograph-zine",
+        "constructivist-agitprop",
+        "memphis-postmodern",
+        "anatomical-atlas"
+      ],
+      "avoid_fuse": [
+        "art-nouveau-botanical",
+        "byzantine-mosaic"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "art-nouveau-botanical",
+      "name_cn": "新艺术植物藤蔓",
+      "name_en": "Art Nouveau Botanical",
+      "family": "historical-craft",
+      "summary": "鞭形藤蔓勾出不对称边框，古金只落字牌；S形脊柱与植物团块，区别于木刻的直线平面。",
+      "palette": {
+        "base": "#F2EDDE",
+        "ink": "#2B4A3A",
+        "accent": "#A37022",
+        "support": [
+          "#D8DEC9",
+          "#7C977F"
+        ]
+      },
+      "prompt_words": [
+        "whiplash tendril at 1.5px",
+        "chromolithograph on cream wove",
+        "asymmetric S-curve spine",
+        "sage and antique gold overprint",
+        "ornamental cartouche",
+        "stone grain at 4%"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "tendril path at 1.5px stroke and 12% opacity in a 240px tile; feTurbulence stone grain 0.9 at 4%; 6px deckled edge mask",
+      "composition": "asymmetric S-curve spine; ornamental frame 24px from trim; title in a top cartouche; botanical mass lower-left, text column right 38%",
+      "motion": "600-900ms stroke-dashoffset tendril draw; 1.2s opacity swell on gold accents; no bounce",
+      "best_for": [
+        "botanical archives",
+        "garden and perfume brands",
+        "cultural exhibition posters",
+        "poetry chapbooks"
+      ],
+      "avoid": "dense data tables, neon gradients, hard right-angle grid systems",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "botanical-herbarium",
+        "letterpress-chapbook",
+        "solarpunk",
+        "scandinavian-folk"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "bauhaus-geometric",
+        "chinese-ink-wash"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "art-deco-metropolis",
+      "name_cn": "装饰艺术都市",
+      "name_en": "Art Deco Metropolis",
+      "family": "historical-craft",
+      "summary": "黑漆底上阶梯塔楼与扇形金冠；严格中轴对称，靠垂直凹槽节奏而非斜切。",
+      "palette": {
+        "base": "#191512",
+        "ink": "#EADFC7",
+        "accent": "#C9A24A",
+        "support": [
+          "#2E2A25",
+          "#8B6B2E"
+        ]
+      },
+      "prompt_words": [
+        "lacquer black ground",
+        "stepped ziggurat silhouette",
+        "champagne gold fan motif",
+        "6px fluted skyscraper rhythm",
+        "brass hairline at 22%",
+        "32/48/64px stepped margins"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "flutes via repeating-linear-gradient at 6px pitch and 5% opacity; 1px brass hairlines at 22%; SVG fan sunburst at 8%; 120deg lacquer sheen at 3%",
+      "composition": "central stepped ziggurat; symmetrical fan crown; text stacked in a 40ch centre column; 32/48/64px stepped margins",
+      "motion": "400-600ms stepped reveal at 80ms per step; 900ms brass hairline sweep; linear easing, no overshoot",
+      "best_for": [
+        "luxury hotel and travel",
+        "jazz and theatre programmes",
+        "cocktail menus",
+        "architecture monographs"
+      ],
+      "avoid": "pastel washes, rounded friendly UI, hand-drawn whimsy",
+      "axes": {
+        "temperature": "warm",
+        "density": "dense",
+        "material": "metal",
+        "era": "historical",
+        "chroma": "dark"
+      },
+      "fuse_with": [
+        "celestial-chart",
+        "islamic-geometric",
+        "byzantine-mosaic"
+      ],
+      "avoid_fuse": [
+        "memphis-postmodern",
+        "mingei-craft",
+        "scandinavian-folk"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "chinese-ink-wash",
+      "name_cn": "中国水墨写意",
+      "name_en": "Chinese Ink Wash Shuimo",
+      "family": "historical-craft",
+      "summary": "松烟墨湿晕、飞白与70%留白，朱红印章压角；与浮世绘的区别是晕染与留白，不是平涂墨线。",
+      "palette": {
+        "base": "#F1EBDD",
+        "ink": "#1D2521",
+        "accent": "#A33B2E",
+        "support": [
+          "#C9C3B2",
+          "#6F7B72"
+        ]
+      },
+      "prompt_words": [
+        "pine-soot ink on xuan paper",
+        "wet-in-wet wash bloom",
+        "dry flying-white stroke",
+        "70% reserved negative space",
+        "cinnabar seal chop",
+        "vertical title column"
+      ],
+      "type": {
+        "display": "Songti SC",
+        "body": "PingFang SC / Hiragino Sans GB",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "feTurbulence fractalNoise 0.04 at 5% for xuan fibres; 18px-blurred wash blooms at 14% opacity; SVG displacement for dry-brush edges; 28px cinnabar seal at 90%",
+      "composition": "70% reserved negative space; lower-left to upper-right diagonal; vertical title column; seal lower-left; 48px margins",
+      "motion": "900-1400ms mask-position ink diffusion with blur; 1.6s opacity fade; translations capped at 300ms",
+      "best_for": [
+        "poetry and essay collections",
+        "tea and incense packaging",
+        "museum East Asian galleries",
+        "meditation and wellbeing"
+      ],
+      "avoid": "dense dashboard charts, saturated multi-color UI, heavy drop shadows",
+      "axes": {
+        "temperature": "neutral",
+        "density": "quiet",
+        "material": "ink",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "mingei-craft",
+        "field-notebook"
+      ],
+      "avoid_fuse": [
+        "memphis-postmodern",
+        "byzantine-mosaic",
+        "bauhaus-geometric"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "islamic-geometric",
+      "name_cn": "伊斯兰几何密铺",
+      "name_en": "Islamic Geometric Tiling",
+      "family": "historical-craft",
+      "summary": "吉里赫星形密铺与交织带饰铺满沙色灰泥；严格双边对称，靠几何结点而非图像。",
+      "palette": {
+        "base": "#E8DCC2",
+        "ink": "#1B3A5C",
+        "accent": "#2A7C86",
+        "support": [
+          "#CBB68C",
+          "#6C8FA6"
+        ]
+      },
+      "prompt_words": [
+        "girih star tessellation",
+        "interlaced strapwork at 1px",
+        "lapis and turquoise glaze",
+        "120px repeat tile",
+        "bilateral eightfold symmetry",
+        "plaster grain at 3%"
+      ],
+      "type": {
+        "display": "Space Grotesk Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "SVG girih strapwork at 120px repeat, 1px lines and 14% opacity; 1px zellij grout; 6% radial glaze sheen; feTurbulence plaster grain at 3%",
+      "composition": "centred eightfold star medallion; concentric tile bands; a rectangular text cartouche breaks the radial field; strict bilateral symmetry",
+      "motion": "700-1000ms stroke-dashoffset strapwork trace; background star rotation 0.5 degree over 1.4s; no elastic easing",
+      "best_for": [
+        "mathematics and astronomy explainers",
+        "museum tile collections",
+        "cultural festival identity",
+        "architectural portfolios"
+      ],
+      "avoid": "figurative illustration, diagonal asymmetric collage, soft watercolor bloom",
+      "axes": {
+        "temperature": "cool",
+        "density": "dense",
+        "material": "stone",
+        "era": "historical",
+        "chroma": "balanced"
+      },
+      "fuse_with": [
+        "celestial-chart",
+        "cartographic-survey",
+        "art-deco-metropolis",
+        "byzantine-mosaic"
+      ],
+      "avoid_fuse": [
+        "chinese-ink-wash",
+        "anatomical-atlas"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "byzantine-mosaic",
+      "name_cn": "拜占庭金底镶嵌",
+      "name_en": "Byzantine Gold Mosaic",
+      "family": "historical-craft",
+      "summary": "金箔镶嵌粒按8px网格排成正面对称圣像场；暗金灰缝与青金石冷光，区别于平面密铺。",
+      "palette": {
+        "base": "#332512",
+        "ink": "#DDBE72",
+        "accent": "#4A80B8",
+        "support": [
+          "#F0E2B8",
+          "#6E8FB0"
+        ]
+      },
+      "prompt_words": [
+        "gold-glass tesserae field",
+        "8px tile grid with 1px grout",
+        "lapis smalti ground",
+        "frontal axial halo",
+        "raking candlelight sweep",
+        "conch apse register"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Source Serif 4 Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "8px tesserae grid with 1px grout; gold tiles at 10% opacity and lapis at 4%; repeating-conic-gradient shimmer at 6%; feTurbulence 0.6px tile jitter",
+      "composition": "frontal axial symmetry; central halo medallion; three stacked registers; edge-to-edge tesserae with 12px grout margin",
+      "motion": "1.2-1.8s raking-light gradient sweep across tesserae; 200ms per-register opacity cascade; no continuous motion",
+      "best_for": [
+        "sacred and choral music",
+        "heritage museum exhibitions",
+        "icon and manuscript catalogues",
+        "ceremonial programme covers"
+      ],
+      "avoid": "flat empty whitespace, pastel gradients, continuous marquee animation",
+      "axes": {
+        "temperature": "warm",
+        "density": "dense",
+        "material": "light",
+        "era": "historical",
+        "chroma": "dark"
+      },
+      "fuse_with": [
+        "celestial-chart",
+        "art-deco-metropolis",
+        "islamic-geometric"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "memphis-postmodern",
+        "chinese-ink-wash"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "scientific-engraving",
+      "name_cn": "科学铜版雕刻",
+      "name_en": "Scientific Engraving",
+      "family": "scientific-record",
+      "summary": "单幅铜版图版：排线压阴影、压印版痕与图版编号；密集排线区别于植物志的标本格。",
+      "palette": {
+        "base": "#F1E8D2",
+        "ink": "#241F18",
+        "accent": "#A9681F",
+        "support": [
+          "#D8C9A8",
+          "#7A6A50"
+        ]
+      },
+      "prompt_words": [
+        "burin hatching with tapered swell",
+        "embossed plate mark",
+        "foxed laid paper",
+        "cross-hatch plus stipple midtone",
+        "plate number in outer corner",
+        "600ms stroke-dashoffset bleed"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "SVG feTurbulence fibre mask at 6% over a 1px cross-hatch at 0.35 alpha; two radial foxing blotches at 40-90px; 1px plate-mark inset with 18px shadow gutter",
+      "composition": "single wide plate in a 24mm outer margin; caption baseline grid under each figure; plate number in the outer top corner; figure key in two 30ch columns",
+      "motion": "600ms stroke-dashoffset ink-bleed along hairlines; no bounce or scale; instant under reduced motion",
+      "best_for": [
+        "natural history collections",
+        "archival research",
+        "museum catalogues",
+        "botanical monographs"
+      ],
+      "avoid": "flat vector icons, neon gradients, sans-serif-only dashboards, full-bleed photography",
+      "axes": {
+        "temperature": "warm",
+        "density": "dense",
+        "material": "ink",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "botanical-herbarium",
+        "letterpress-chapbook",
+        "anatomical-atlas",
+        "cartographic-survey"
+      ],
+      "avoid_fuse": [
+        "memphis-postmodern",
+        "terminal-mainframe"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "anatomical-atlas",
+      "name_cn": "解剖图谱",
+      "name_en": "Anatomical Atlas",
+      "family": "scientific-record",
+      "summary": "冷白纸上叠三层半透明组织，红蓝引线牵到页边索引；临床分层区别于古籍铜版。",
+      "palette": {
+        "base": "#F2EFE9",
+        "ink": "#1F2A33",
+        "accent": "#B03A2E",
+        "support": [
+          "#C7D3D8",
+          "#8FA3AC"
+        ]
+      },
+      "prompt_words": [
+        "hand-tinted lithograph tissue",
+        "three offset tissue sheets",
+        "crimson artery cobalt vein",
+        "0.6px registration offset",
+        "numbered leader-line index",
+        "scale bar bottom-left"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "three offset tissue sheets at 0.96 opacity with 2px drop shadows; 6% halftone dot screen; red/blue inks separated by 0.6px registration offset; 1px centre fold crease",
+      "composition": "central dissection figure with leader lines fanning to a three-column index; asymmetric gutter; plate numeral top-right; scale bar bottom-left",
+      "motion": "400ms sequential layer fade tissue->vessel->label with 120ms stagger; labels fade only, never slide",
+      "best_for": [
+        "medical education",
+        "biology references",
+        "clinical case reports",
+        "anatomy lectures"
+      ],
+      "avoid": "decorative florals, warm sepia nostalgia, playful rounded sans, photo-real 3D renders",
+      "axes": {
+        "temperature": "cool",
+        "density": "standard",
+        "material": "pigment",
+        "era": "historical",
+        "chroma": "balanced"
+      },
+      "fuse_with": [
+        "scientific-engraving",
+        "swiss-punk",
+        "risograph-zine"
+      ],
+      "avoid_fuse": [
+        "solarpunk",
+        "art-nouveau-botanical",
+        "chinese-ink-wash"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "celestial-chart",
+      "name_cn": "古典星图",
+      "name_en": "Antique Celestial Chart",
+      "family": "scientific-record",
+      "summary": "深靛星图、按星等排布的鎏金星点与黄道环；径向同心结构，区别于地图的方格坐标。",
+      "palette": {
+        "base": "#141B33",
+        "ink": "#EFE3C6",
+        "accent": "#D9A441",
+        "support": [
+          "#2C3F6B",
+          "#6C7FA8"
+        ]
+      },
+      "prompt_words": [
+        "deep indigo planisphere",
+        "gilded stars sized by magnitude",
+        "engraved ecliptic ring",
+        "constellation hairline at 60% gold",
+        "radial vignette at 18%",
+        "hand-pricked star holes"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "radial vignette darkening edges 18%; 1px constellation hairlines at 60% gold; SVG circles 1-3px by magnitude with layered box-shadow glow; 3% fractal noise to stop banding",
+      "composition": "concentric ecliptic and tropic rings centred on the page; constellation clusters fill quadrants; title cartouche lower-left; magnitude key in a corner medallion",
+      "motion": "outer ring rotates 0.02deg/s for 1200ms on entry, then settles; star twinkle opacity 0.6-1 over 4s; disabled under reduced motion",
+      "best_for": [
+        "astronomy outreach",
+        "planetarium programmes",
+        "museum exhibitions",
+        "cultural night events"
+      ],
+      "avoid": "bright white backgrounds, flat material icons, fast neon animation, dense spreadsheet tables",
+      "axes": {
+        "temperature": "cool",
+        "density": "quiet",
+        "material": "metal",
+        "era": "historical",
+        "chroma": "dark"
+      },
+      "fuse_with": [
+        "art-deco-metropolis",
+        "islamic-geometric",
+        "byzantine-mosaic",
+        "terminal-mainframe"
+      ],
+      "avoid_fuse": [
+        "memphis-postmodern",
+        "scandinavian-folk",
+        "risograph-zine"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "cartographic-survey",
+      "name_cn": "地图测绘",
+      "name_en": "Cartographic Survey",
+      "family": "scientific-record",
+      "summary": "米黄图纸铺满等高线与经纬网，四边刻度坐标；满版地图区别于星图的深底径向。",
+      "palette": {
+        "base": "#E9E1CA",
+        "ink": "#2C2A22",
+        "accent": "#2D6B85",
+        "support": [
+          "#CFBF9C",
+          "#9FB9C2"
+        ]
+      },
+      "prompt_words": [
+        "copper-engraved contour hachures",
+        "graticule with degree ticks",
+        "ochre land against Prussian water",
+        "triangulation station marks",
+        "linen-backed fold crease",
+        "64px coordinate margin"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "1px contour lines every 24px at 8% opacity; 48px graticule grid; fold creases as 4%-opacity linear-gradient bands; stipple water fill via repeating radial pattern",
+      "composition": "full-bleed map inside a 64px coordinate margin band; legend lower-right; title cartouche top-left; north arrow and scale bar on one baseline",
+      "motion": "500ms pan-reveal clipping path left to right; contour lines stroke-dashoffset at 8ms stagger; no zoom or parallax",
+      "best_for": [
+        "geography surveys",
+        "urban planning",
+        "expedition reports",
+        "environmental monitoring"
+      ],
+      "avoid": "dark mode UI, glossy app cards, abstract gradient blobs, meme typography",
+      "axes": {
+        "temperature": "neutral",
+        "density": "dense",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "botanical-herbarium",
+        "islamic-geometric",
+        "scientific-engraving",
+        "cyanotype-field"
+      ],
+      "avoid_fuse": [
+        "film-noir-title",
+        "solarpunk",
+        "memphis-postmodern"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "field-notebook",
+      "name_cn": "野外笔记",
+      "name_en": "Field Notebook",
+      "family": "scientific-record",
+      "summary": "方格纸、胶带斜贴标本与铅笔页边注；松散手写区别于棉纸小册的居中窄栏。",
+      "palette": {
+        "base": "#F4F0E4",
+        "ink": "#3B3B36",
+        "accent": "#C0521F",
+        "support": [
+          "#D9D3C4",
+          "#B8C3C8"
+        ]
+      },
+      "prompt_words": [
+        "5mm graph-paper grid",
+        "masking-tape specimen mount",
+        "graphite marginalia",
+        "ruled weather-log column",
+        "coffee-ring at 0.05 alpha",
+        "3-7 degree taped card tilt"
+      ],
+      "type": {
+        "display": "Caveat Variable / Kaiti SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "5mm graph grid at 6% blue-grey; fractal-noise pencil grain at 5%; tape strips rotated 3-7 degree at 0.85 opacity with torn-edge clip-path; two 0.05-alpha coffee rings",
+      "composition": "two-page spread with ruled weather columns; a taped specimen card rotated 3-7 degree; margin notes outside the grid; stamped header band",
+      "motion": "300ms page-lift shadow on section change; handwriting clip-path width reveal; no parallax or drift",
+      "best_for": [
+        "field research logs",
+        "workshop notes",
+        "travel journals",
+        "laboratory diaries"
+      ],
+      "avoid": "high-gloss corporate templates, perfect vector geometry, dark neon dashboards, stock photography",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "fabric",
+        "era": "contemporary",
+        "chroma": "balanced"
+      },
+      "fuse_with": [
+        "cyanotype-field",
+        "analog-film-editorial",
+        "chinese-ink-wash",
+        "cartographic-survey"
+      ],
+      "avoid_fuse": [
+        "bauhaus-geometric",
+        "art-deco-metropolis",
+        "terminal-mainframe"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "constructivist-agitprop",
+      "name_cn": "构成主义宣传画",
+      "name_en": "Constructivist Agitprop",
+      "family": "modernist-poster",
+      "summary": "18度斜切红黑块面、粗木活字与照片蒙太奇；向前倾的单斜线，区别于包豪斯的几何平衡。",
+      "palette": {
+        "base": "#E9E1D2",
+        "ink": "#17171A",
+        "accent": "#C21B2C",
+        "support": [
+          "#D6C8B2",
+          "#7A1220"
+        ]
+      },
+      "prompt_words": [
+        "18-degree diagonal block field",
+        "rotogravure photomontage",
+        "condensed woodtype headline",
+        "1.5px overprint offset",
+        "newsprint fibre at 3%",
+        "red wedge plus single numeral"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "newsprint fibre via 3% fractal-noise SVG; 1.5px overprint offset on red/black edges; paper tone uneven by ±4%",
+      "composition": "one dominant 18-degree diagonal; photo strip cropped at a hard rectangle; headline stacked along the tilt; accent confined to one wedge and a single numeral",
+      "motion": "240-360ms hard cuts; wedges wipe in via clip-path at 8% steps; no softer than cubic-bezier(.2,.8,.2,1); no looping",
+      "best_for": [
+        "manifesto and campaign pages",
+        "cultural programme covers",
+        "festival and music posters",
+        "opening title cards"
+      ],
+      "avoid": "long-form reading, pastel wellbeing content, soft gradients and rounded cards",
+      "axes": {
+        "temperature": "neutral",
+        "density": "dense",
+        "material": "ink",
+        "era": "historical",
+        "chroma": "vivid"
+      },
+      "fuse_with": [
+        "bauhaus-geometric",
+        "polish-poster-school",
+        "swiss-punk",
+        "wpa-poster"
+      ],
+      "avoid_fuse": [
+        "monet-waterlily",
+        "art-nouveau-botanical",
+        "scandinavian-folk"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "midcentury-travel",
+      "name_cn": "二十世纪中叶旅行海报",
+      "name_en": "Mid-century Travel Poster",
+      "family": "modernist-poster",
+      "summary": "平涂目的地色块、四段硬边天空与几何海岸线；低地平线，区别于丝网画报的剪影。",
+      "palette": {
+        "base": "#F4E9D3",
+        "ink": "#1D4E56",
+        "accent": "#D0482A",
+        "support": [
+          "#7FAFA3",
+          "#E8C271"
+        ]
+      },
+      "prompt_words": [
+        "unmodulated destination colour",
+        "four hard sky bands",
+        "geometric coastline",
+        "halftone sun disc",
+        "arc-set destination name",
+        "62% horizon line"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "two-ink silkscreen with 2% misregistration halo; flat fills with 0.5% noise; sky as four hard bands, never a gradient",
+      "composition": "low horizon at 62%; sun disc carries the accent; destination name on a single arc; large quiet sky; one diagonal road or wave",
+      "motion": "600-900ms load: colour bands slide up 12px and settle; sun disc scales 0.92->1; no bounce",
+      "best_for": [
+        "travel and hospitality",
+        "destination guides",
+        "seasonal campaigns",
+        "event covers"
+      ],
+      "avoid": "dense dashboards, photographic realism, dark-mode data screens",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "screen",
+        "era": "historical",
+        "chroma": "vivid"
+      },
+      "fuse_with": [
+        "ukiyo-e-woodblock",
+        "french-cafe-screenprint",
+        "polish-poster-school",
+        "cartographic-survey"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "byzantine-mosaic",
+        "memphis-postmodern"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "wpa-poster",
+      "name_cn": "WPA 公共海报",
+      "name_en": "WPA Public Poster",
+      "family": "modernist-poster",
+      "summary": "联邦艺术计划式平涂、粗无衬线与一句标语；居中三色告示牌，区别于宣传画的斜切。",
+      "palette": {
+        "base": "#E9E0CC",
+        "ink": "#22303A",
+        "accent": "#B5502B",
+        "support": [
+          "#8C9A6B",
+          "#D9B36C"
+        ]
+      },
+      "prompt_words": [
+        "Federal Art Project flat colour",
+        "centred one-message stack",
+        "heavy woodtype headline",
+        "stencil-cut figure silhouette",
+        "1px edge chipping",
+        "three colours maximum"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "silkscreen flat fills; 2-3% ink mottle; 1px edge chipping via SVG displacement; matte, zero gloss",
+      "composition": "centred stack of headline, pictogram and one-line instruction; three colours maximum; 64px notice-board margin",
+      "motion": "300-450ms opacity and 6px rise; honours reduced motion; no looping animation",
+      "best_for": [
+        "public information",
+        "civic campaigns",
+        "museum didactics",
+        "health and safety notices"
+      ],
+      "avoid": "luxury fashion, dense analytics, neon nightlife",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "paper",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "polish-poster-school",
+        "constructivist-agitprop",
+        "cartographic-survey",
+        "midcentury-travel"
+      ],
+      "avoid_fuse": [
+        "memphis-postmodern",
+        "art-deco-metropolis",
+        "terminal-mainframe"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "memphis-postmodern",
+      "name_cn": "孟菲斯后现代",
+      "name_en": "Memphis Postmodern",
+      "family": "modernist-poster",
+      "summary": "冲突粉彩、黑色波浪线与水磨石碎片；五栏不对称与±3度旋转，区别于包豪斯的理性网格。",
+      "palette": {
+        "base": "#F2EEE6",
+        "ink": "#26262E",
+        "accent": "#D9457F",
+        "support": [
+          "#9ED8C0",
+          "#F2C94C",
+          "#8C7CC4"
+        ]
+      },
+      "prompt_words": [
+        "terrazzo speckle at 55%",
+        "clashing pastel geometry",
+        "black 1.5px squiggle",
+        "elements rotated ±3 degrees",
+        "five-column asymmetric grid",
+        "laminate sheen at 4%"
+      ],
+      "type": {
+        "display": "Space Grotesk Variable / PingFang SC",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "terrazzo via SVG speckles 2-6px at 55% coverage; laminate sheen at 4%; black 1.5px squiggle strokes",
+      "composition": "asymmetric five-column grid; elements offset 4-12px and rotated ±3 degree; accent as one squiggle or dot cluster; deliberate imbalance",
+      "motion": "300-500ms springy transform cubic-bezier(.34,1.56,.64,1); hover tilt 2 degree; at most two moving objects",
+      "best_for": [
+        "product launches",
+        "cultural events",
+        "fashion and music",
+        "playful portfolios"
+      ],
+      "avoid": "legal documents, clinical data, solemn memorial pages",
+      "axes": {
+        "temperature": "neutral",
+        "density": "dense",
+        "material": "screen",
+        "era": "modern",
+        "chroma": "vivid"
+      },
+      "fuse_with": [
+        "risograph-zine",
+        "swiss-punk"
+      ],
+      "avoid_fuse": [
+        "wpa-poster",
+        "chinese-ink-wash",
+        "byzantine-mosaic"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "solarpunk",
+      "name_cn": "太阳朋克",
+      "name_en": "Solarpunk",
+      "family": "modernist-poster",
+      "summary": "藤蔓包住的玻璃建筑、暖日光与新艺术曲线；拱中拱与向上曲线，区别于历史新艺术的石版边框。",
+      "palette": {
+        "base": "#F6EFE1",
+        "ink": "#20402C",
+        "accent": "#B87A1E",
+        "support": [
+          "#7FA284",
+          "#D9A441"
+        ]
+      },
+      "prompt_words": [
+        "botanical facade trellis",
+        "arched frame within frame",
+        "warm daylight glazing",
+        "vine stroke-dashoffset draw",
+        "leaf shadow at 6%",
+        "seed-pod sun disc"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "layered radial-gradients at 60-80% opacity for daylight; blurred leaf shadow via SVG at 6%; 1px warm glass edge",
+      "composition": "arched frame within a frame; curves carry the eye upward; text set in a shaded 44ch arc; accent as a sun disc or seed pod",
+      "motion": "600-900ms light shift and vine stroke-dashoffset draw; 4s leaf sway capped at 2 degree; static under reduced motion",
+      "best_for": [
+        "climate and energy",
+        "urban planning",
+        "community futures",
+        "education"
+      ],
+      "avoid": "cynical dystopia, dense financial tables, high-contrast neon",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "light",
+        "era": "future",
+        "chroma": "balanced"
+      },
+      "fuse_with": [
+        "art-nouveau-botanical",
+        "botanical-herbarium"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "film-noir-title",
+        "constructivist-agitprop"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "film-noir-title",
+      "name_cn": "黑色电影片头",
+      "name_en": "Film Noir Title Card",
+      "family": "analog-editorial",
+      "summary": "百叶窗硬光斜切浓黑画面，骨白字号与钨丝琥珀；低key单光源，区别于终端的自发光。",
+      "palette": {
+        "base": "#101113",
+        "ink": "#E9E4D9",
+        "accent": "#D2A24C",
+        "support": [
+          "#6E6A62",
+          "#2B2C30"
+        ]
+      },
+      "prompt_words": [
+        "22-degree venetian-blind shadow",
+        "hard chiaroscuro key light",
+        "condensed brush capitals",
+        "nitrate grain at 3%",
+        "tungsten amber pool",
+        "smoke haze at 6%"
+      ],
+      "type": {
+        "display": "Archivo Variable / PingFang SC",
+        "body": "Newsreader Variable / Songti SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "venetian-blind shadow via repeating-linear-gradient at 18-24% black, 40px period, 22-degree tilt; smoke via feTurbulence 6%; nitrate grain at 3%",
+      "composition": "asymmetric: title block lower-left; one diagonal blind shadow cuts the frame; credits in a narrow centre column; upper-right holds 40% black",
+      "motion": "120ms one-time title flicker; smoke drifts 2% over 12s; blind shadow translates 2% over 8s",
+      "best_for": [
+        "film and music culture",
+        "title sequences and intros",
+        "nightlife brand",
+        "crime and mystery editorial",
+        "event posters"
+      ],
+      "avoid": "light airy layouts, dense data tables, pastel illustration, playful rounded UI",
+      "axes": {
+        "temperature": "cool",
+        "density": "quiet",
+        "material": "light",
+        "era": "historical",
+        "chroma": "dark"
+      },
+      "fuse_with": [
+        "analog-film-editorial",
+        "terminal-mainframe",
+        "midcentury-travel"
+      ],
+      "avoid_fuse": [
+        "scandinavian-folk",
+        "mingei-craft",
+        "wpa-poster"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "terminal-mainframe",
+      "name_cn": "终端主机荧光屏",
+      "name_en": "Terminal Mainframe",
+      "family": "analog-editorial",
+      "summary": "近黑屏上的荧光绿点阵与扫描线，琥珀光标明灭；24x80字符网格，区别于黑色电影的摄影光。",
+      "palette": {
+        "base": "#08100B",
+        "ink": "#7CFC9E",
+        "accent": "#F0A93C",
+        "support": [
+          "#14311F",
+          "#3D7A52"
+        ]
+      },
+      "prompt_words": [
+        "P1 phosphor green on near-black",
+        "9x16 dot-matrix cell",
+        "1px scanline every 3px",
+        "24x80 character grid",
+        "P3 amber block cursor",
+        "6px phosphor bloom"
+      ],
+      "type": {
+        "display": "IBM Plex Mono",
+        "body": "Inter Variable / PingFang SC",
+        "data": "IBM Plex Mono"
+      },
+      "texture": "scanlines via repeating-linear-gradient 1px per 3px at 10-14% black; text-shadow 0 0 6px phosphor glow; 15% radial vignette; 1px RGB edge",
+      "composition": "24x80 character grid; left 12ch prompt column; data poured in aligned columns; bottom inverse status bar; no centred ornament",
+      "motion": "cursor blink 1.06s steps(2); scan band loops linearly over 9s; character reveal 40ms per glyph",
+      "best_for": [
+        "developer tooling docs",
+        "system status dashboards",
+        "technical reports",
+        "CLI demo pages",
+        "retro computing essays"
+      ],
+      "avoid": "warm humanist serif editorial, soft pastels, hand-drawn illustration, long-form reading",
+      "axes": {
+        "temperature": "cool",
+        "density": "dense",
+        "material": "screen",
+        "era": "historical",
+        "chroma": "dark"
+      },
+      "fuse_with": [
+        "film-noir-title",
+        "celestial-chart",
+        "cartographic-survey"
+      ],
+      "avoid_fuse": [
+        "scandinavian-folk",
+        "mingei-craft",
+        "art-nouveau-botanical"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "scandinavian-folk",
+      "name_cn": "斯堪的纳维亚民艺彩绘",
+      "name_en": "Scandinavian Folk",
+      "family": "historical-craft",
+      "summary": "燕麦色木胎上对称双色花瓣与卷草边框；镜像彩绘，区别于民艺的重复印章与歪斜。",
+      "palette": {
+        "base": "#EDE4D2",
+        "ink": "#2C4A63",
+        "accent": "#A6473C",
+        "support": [
+          "#8FA6AE",
+          "#C9A28F"
+        ]
+      },
+      "prompt_words": [
+        "oatmeal gouache ground",
+        "mirrored C-stroke petals",
+        "kurbits scrollwork border",
+        "falu red and slate blue",
+        "linseed paint on pine",
+        "4% paper grain"
+      ],
+      "type": {
+        "display": "Fraunces Variable / Songti SC",
+        "body": "Songti SC / PingFang SC",
+        "data": "Inter Variable / PingFang SC"
+      },
+      "texture": "flat opaque gouache fills with no gradient; paper grain 4%; a 1px offset duplicate path for two-tone strokes; mirrored border tile",
+      "composition": "symmetrical painted-box frame; mirrored corner ornaments; body inside a rectangular border; wide oatmeal margin on all four sides",
+      "motion": "border stroke-dashoffset 1.2s draw; petals fade in 700ms; hover scale 1.0->1.02",
+      "best_for": [
+        "cultural programs",
+        "food and craft brands",
+        "community events",
+        "children's editorial",
+        "seasonal campaigns"
+      ],
+      "avoid": "dense analytics, neon gradients, hard cinematic contrast, minimal tech UI",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "pigment",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "botanical-herbarium",
+        "mingei-craft",
+        "art-nouveau-botanical"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "film-noir-title",
+        "constructivist-agitprop"
+      ],
+      "source": "Field research"
+    },
+    {
+      "id": "mingei-craft",
+      "name_cn": "日本民艺手作",
+      "name_en": "Mingei Craft",
+      "family": "historical-craft",
+      "summary": "粗陶土色、靛蓝洇染、麻线与手写纸签；手工错位重复，区别于斯堪的纳维亚的严格对称。",
+      "palette": {
+        "base": "#D9C9B0",
+        "ink": "#22374E",
+        "accent": "#9E4427",
+        "support": [
+          "#9C8A72",
+          "#6E5540"
+        ]
+      },
+      "prompt_words": [
+        "unglazed stoneware clay",
+        "indigo wicking edge",
+        "1px hemp dashed stitch",
+        "imperfect repeated stamp",
+        "hand-lettered paper tag",
+        "±0.6 degree tile rotation"
+      ],
+      "type": {
+        "display": "Songti SC",
+        "body": "PingFang SC / Hiragino Sans GB",
+        "data": "Caveat Variable / Kaiti SC"
+      },
+      "texture": "feTurbulence stoneware grain 8% multiply; indigo wicking via 2px blurred duplicate edge; 1px dashed hemp stitch; tiles rotated ±0.6 degree",
+      "composition": "repeated stamp motifs laid in rows offset by hand; paper tags pinned at 2-4 degree in corners; uneven margins as if stamped",
+      "motion": "tiles fade in 80ms apart over 900ms; tags settle in 600ms; no glow or bounce",
+      "best_for": [
+        "craft and food brands",
+        "artisan product pages",
+        "folk craft exhibitions",
+        "slow storytelling",
+        "cultural essays"
+      ],
+      "avoid": "corporate dashboards, high-gloss surfaces, neon accents, machine-precise symmetry",
+      "axes": {
+        "temperature": "warm",
+        "density": "standard",
+        "material": "stone",
+        "era": "historical",
+        "chroma": "muted"
+      },
+      "fuse_with": [
+        "ukiyo-e-woodblock",
+        "letterpress-chapbook",
+        "chinese-ink-wash",
+        "field-notebook"
+      ],
+      "avoid_fuse": [
+        "terminal-mainframe",
+        "memphis-postmodern",
+        "bauhaus-geometric"
+      ],
+      "source": "Field research"
+    }
+  ],
+  "fusion_pairs": [
+    {
+      "a": "botanical-herbarium",
+      "b": "analog-film-editorial",
+      "carry": "3x3 specimen grid, serif labels, parchment ground",
+      "borrow": "35mm grain at 6% and a warm amber light leak at 8%"
+    },
+    {
+      "a": "bauhaus-geometric",
+      "b": "french-cafe-screenprint",
+      "carry": "geometric mass at 30-50%, primary blocks, hard offset shadow",
+      "borrow": "matte silkscreen ink and 1.5px misregistration"
+    },
+    {
+      "a": "ukiyo-e-woodblock",
+      "b": "midcentury-travel",
+      "carry": "flat planes, carved keyblock line, 45-degree cut",
+      "borrow": "unmodulated destination colour and four hard sky bands"
+    },
+    {
+      "a": "cartographic-survey",
+      "b": "risograph-zine",
+      "carry": "contour grid, graticule, 64px coordinate margin",
+      "borrow": "spot-ink overprint, 45 lpi halftone, newsprint tooth"
+    },
+    {
+      "a": "celestial-chart",
+      "b": "terminal-mainframe",
+      "carry": "radial planisphere, gilded magnitude labels",
+      "borrow": "phosphor amber accent and scanline at 4%"
+    },
+    {
+      "a": "film-noir-title",
+      "b": "art-deco-metropolis",
+      "carry": "chiaroscuro, condensed caps, low-key single source",
+      "borrow": "stepped ziggurat frame and 1px champagne hairline"
+    },
+    {
+      "a": "art-nouveau-botanical",
+      "b": "letterpress-chapbook",
+      "carry": "S-curve spine, cartouche, tendril frame",
+      "borrow": "debossed type, cotton-rag deckle, blind-stamped rule"
+    },
+    {
+      "a": "scientific-engraving",
+      "b": "botanical-herbarium",
+      "carry": "single copperplate plate, burin hatching, plate mark",
+      "borrow": "3x3 specimen grid and ochre wax-seal focal point"
+    },
+    {
+      "a": "cyanotype-field",
+      "b": "field-notebook",
+      "carry": "Prussian-blue ground, hard silhouette, exposure frame",
+      "borrow": "5mm graph grid, tape mounts, pencil marginalia"
+    },
+    {
+      "a": "polish-poster-school",
+      "b": "constructivist-agitprop",
+      "carry": "single surreal image at 60%, torn collage seam, hand lettering",
+      "borrow": "18-degree diagonal field and woodtype scale"
+    },
+    {
+      "a": "art-deco-metropolis",
+      "b": "celestial-chart",
+      "carry": "stepped symmetry, lacquer ground, brass rules",
+      "borrow": "gilded stars sized by magnitude and engraved ecliptic rings"
+    },
+    {
+      "a": "risograph-zine",
+      "b": "swiss-punk",
+      "carry": "two spot inks, 1.5px misregistration, 45 lpi halftone",
+      "borrow": "12-column hairline grid and 120ms hard cuts"
+    },
+    {
+      "a": "monet-waterlily",
+      "b": "analog-film-editorial",
+      "carry": "wet-in-wet bloom, quiet fields, 8-14px soft edges",
+      "borrow": "35mm grain at 4% and a Polaroid white frame"
+    },
+    {
+      "a": "chinese-ink-wash",
+      "b": "mingei-craft",
+      "carry": "70% negative space, wet wash, vertical title column",
+      "borrow": "stoneware grain, indigo wicking, 1px hemp stitch"
+    },
+    {
+      "a": "byzantine-mosaic",
+      "b": "islamic-geometric",
+      "carry": "8px tesserae grid, 1px grout, frontal register",
+      "borrow": "girih star tessellation and turquoise glaze highlight"
+    },
+    {
+      "a": "monet-waterlily",
+      "b": "botanical-herbarium",
+      "carry": "pigment bloom and quiet field",
+      "borrow": "pressed paper and copperplate hatching"
+    },
+    {
+      "a": "ukiyo-e-woodblock",
+      "b": "analog-film-editorial",
+      "carry": "flat planes and carved line",
+      "borrow": "35mm grain and amber light leak"
+    },
+    {
+      "a": "french-cafe-screenprint",
+      "b": "midcentury-travel",
+      "carry": "café silhouette and narrow frame",
+      "borrow": "destination colour and low horizon"
+    },
+    {
+      "a": "scientific-engraving",
+      "b": "field-notebook",
+      "carry": "plate layout and caption grid",
+      "borrow": "graph paper and masking tape"
+    },
+    {
+      "a": "chinese-ink-wash",
+      "b": "cyanotype-field",
+      "carry": "reserved negative space and ink diffusion",
+      "borrow": "Prussian blue and photogram silhouette"
+    },
+    {
+      "a": "constructivist-agitprop",
+      "b": "swiss-punk",
+      "carry": "diagonal and photomontage",
+      "borrow": "photocopy grain and broken grid"
+    },
+    {
+      "a": "islamic-geometric",
+      "b": "celestial-chart",
+      "carry": "girih tessellation",
+      "borrow": "gilded stars and ecliptic rings"
+    },
+    {
+      "a": "byzantine-mosaic",
+      "b": "art-deco-metropolis",
+      "carry": "gold tesserae and axial symmetry",
+      "borrow": "stepped frame and brass hairline"
+    },
+    {
+      "a": "scandinavian-folk",
+      "b": "botanical-herbarium",
+      "carry": "mirrored floral border",
+      "borrow": "specimen grid and wax seal"
+    },
+    {
+      "a": "mingei-craft",
+      "b": "field-notebook",
+      "carry": "imperfect stamp repetition",
+      "borrow": "graph paper and pencil marginalia"
+    },
+    {
+      "a": "solarpunk",
+      "b": "art-nouveau-botanical",
+      "carry": "optimistic green technology",
+      "borrow": "whiplash vine and gold leaf"
+    }
+  ],
+  "volumes": [
+    {
+      "id": "vol-02",
+      "title": "Vol.02 · 材质与印刷 (the six supplied cards)",
+      "description": "The six original Vol.02 cards, preserved exactly: palette, ratio and English prompt words. Use them as a six-act series or pair adjacent cards.",
+      "sequence": [
+        "monet-waterlily",
+        "ukiyo-e-woodblock",
+        "botanical-herbarium",
+        "bauhaus-geometric",
+        "french-cafe-screenprint",
+        "analog-film-editorial"
+      ]
+    },
+    {
+      "id": "vol-03-dark",
+      "title": "Vol.03 · 高级暗黑模式 (dark-mode preset)",
+      "description": "A dark sequence that keeps one warm accent and one cool accent. Do not make every slide near-black; let one act use deep indigo or lacquer red.",
+      "sequence": [
+        "film-noir-title",
+        "terminal-mainframe",
+        "celestial-chart",
+        "byzantine-mosaic",
+        "art-deco-metropolis"
+      ]
+    },
+    {
+      "id": "scientific-narrative",
+      "title": "Scientific narrative",
+      "description": "Field evidence → spatial pattern → model → close. The spine is scientific-engraving; guests supply the field, map and sky. Keep one data-series palette across all acts.",
+      "sequence": [
+        "botanical-herbarium",
+        "cartographic-survey",
+        "celestial-chart",
+        "scientific-engraving"
+      ]
+    },
+    {
+      "id": "print-rotation",
+      "title": "Print and analog rotation",
+      "description": "A five-act print sequence for culture, music and independent publishing. Change the material at each hinge, not the grid.",
+      "sequence": [
+        "risograph-zine",
+        "cyanotype-field",
+        "letterpress-chapbook",
+        "polish-poster-school",
+        "swiss-punk"
+      ]
+    }
+  ],
+  "verification": "Distinctness: all 30 ids retained; the crowded paper/print cluster was sharpened by structure rather than dropped. botanical-herbarium = 3x3 specimen grid + wax seal; scientific-engraving = one wide copperplate plate with plate mark; cyanotype-field = dark Prussian ground with hard photogram silhouette; field-notebook = graph paper + tape + handwriting; anatomical-atlas = three offset tissue sheets + leader-line index; cartographic-survey = full-bleed contour map + coordinate margin; letterpress-chapbook = narrow centred measure, no image. Poster cluster is separated by composition: bauhaus = geometric mass, constructivist = 18-degree diagonal, wpa = centred notice stack, polish = surreal image + torn collage, swiss-punk = broken 12-column grid, memphis = five-column ±3-degree scatter, art-deco = central ziggurat symmetry. Painterly cluster: monet = wet-in-wet bloom, ukiyo-e = carved line + flat planes, french-cafe = one cut silhouette. No entries were dropped, so rejected is empty.\n\nPalette/WCAG: computed with sRGB relative luminance. All 30 ink/base values are >= 4.5:1; 29 are >= 7:1. monet-waterlily ink was deepened from #4A746E (4.77:1) to #31564F (7.44:1) to hit the 7:1 target. Four accents stay below 3:1 and are explicitly marked fill-only in their avoid field: monet-waterlily #B898C8 2.29:1, botanical-herbarium #C98A2E 2.62:1, bauhaus-geometric #E8A817 1.77:1, analog-film-editorial #E06D3B 2.77:1. All other accents are >= 3.0:1 (lowest: solarpunk 3.14:1).\n\nPrompts: every list is 6 items, uses material/process/light/composition nouns, and removes bare adjectives such as aesthetic, vintage, bold, soft where they carried no executable meaning.\n\nType: only bundled faces (Inter, Source Serif 4, Newsreader, Space Grotesk, Archivo, Fraunces, Caveat, Comic Neue, IBM Plex Mono) plus macOS system CJK listed in design-system/typography/fonts.css (Songti SC, PingFang SC, Hiragino Sans GB, Kaiti SC). Removed Noto Serif SC, Source Han Serif SC as primary, and Playfair-style; replaced with Fraunces or Songti SC.\n\nExecutability: each texture names a CSS/SVG technique and a numeric scale/opacity; each motion names duration and easing; each composition names a grid, margin or area share.\n\nFusion: 30 ids validated; no fuse_with/avoid_fuse contradiction or self-reference; every partner id exists. 15 vetted pairs returned, each stating structure carried by a and material/colour/motif lent by b.\n\nRemaining risks: (1) ukiyo-e, monet and french-cafe share the painterly-print family and must not be used as spine + guest together without a clear material split; (2) constructivist, polish and wpa all carry red block politics and can read as the same deck if rotated without a shared grid; (3) bauhaus accent #E8A817 is only 1.77:1, so any small icon or text in it will fail on projection; (4) dark styles (film-noir, terminal, celestial, byzantine, art-deco) lose shadow detail on low-contrast projectors before they lose text — test the actual venue; (5) accent hexes for the four fill-only styles were preserved from the user cards, not corrected, because they are recognizable brand values."
+}

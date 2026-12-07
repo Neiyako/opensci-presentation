@@ -8,12 +8,12 @@
 
 OpenSci Presentation is not a prettier slide template. It is a working pipeline that starts from the claim and the evidence, chooses a visual world that belongs to the content, and then builds the deck as a real frontend: fixed 1600×900 canvas, purposeful motion, working interactions, offline build, and browser-verified output.
 
-It ships as an Agent Skill (one main skill + 20 sub-skills) and as a runnable Vite project with three complete benchmark decks.
+It ships as an Agent Skill (one main skill + 21 sub-skills) and as a runnable Vite project with three complete benchmark decks.
 
 ## What is in the box
 
-- **21 skills** — a director that sequences the work, plus specialists for content analysis, storytelling, art direction, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA and delivery.
-- **A reference library** — 15 visual styles, 30 layout patterns, 20 palettes, 15 multilingual font pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures, 10 3D patterns, plus QA rubrics and engineering notes. Loaded on demand, not pasted into context.
+- **22 skills** — a director that sequences the work, plus specialists for content analysis, storytelling, art direction, style selection and rotation, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA and delivery.
+- **A reference library** — 15 visual style families plus 30 compact style recipes (70/22/8 palettes, English prompt words, fusion pairs and a rotation playbook), 30 layout patterns, 20 palettes, 15 multilingual font pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures, 10 3D patterns, plus QA rubrics and engineering notes. Loaded on demand, not pasted into context.
 - **A deck runtime** — fixed canvas with fit-to-window scaling, layer transitions, slide lifecycle and resource disposal, overview, speaker notes, timer, presenter window, hash routing, print/PDF mode.
 - **Three complete decks** — every slide is real DOM, every chart and 3D scene is real code, every interaction works.
 
@@ -89,7 +89,7 @@ npm run serve
 
 ```
 SKILL.md                  main skill: routing + hard rules
-skills/                   20 sub-skills
+skills/                   21 sub-skills
 references/               visual styles, layouts, palettes, charts, QA…
 design-system/            tokens, fonts, color themes, materials, grids
 engine/src/               deck runtime, transitions, charts, 3D, presenter

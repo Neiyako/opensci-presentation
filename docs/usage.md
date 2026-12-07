@@ -14,7 +14,7 @@ Install the skill, then describe the talk. A useful brief names the audience, th
 不要编造结论；没有野外验证的地方标 NOT DONE。
 ```
 
-The main skill routes to sub-skills: content analysis → storytelling → art direction → design language → layout → motion/interaction → engineering → visual QA. It should not jump straight to markup.
+The main skill routes to sub-skills: content analysis → storytelling → art direction → design language → layout → motion/interaction → engineering → visual QA. It should not jump straight to markup. If the deck should change visual style across chapters, read `skills/style-atlas/SKILL.md` after the narrative is fixed and write a rotation schedule before layout.
 
 If the brief is missing evidence, the correct response is to ask for it or mark the gap, not to invent a number.
 

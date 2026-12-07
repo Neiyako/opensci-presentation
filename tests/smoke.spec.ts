@@ -90,7 +90,7 @@ test('landing: index loads and preview tabs switch', async ({ page }) => {
   );
 
   await expect(page.locator('.spec__list li')).toHaveCount(9);
-  await expect(page.locator('.skills__list .skill')).toHaveCount(21);
+  await expect(page.locator('.skills__list .skill')).toHaveCount(22);
 });
 
 test('landing: no horizontal overflow at desktop and mobile widths', async ({ page }) => {

@@ -1,6 +1,6 @@
 # Skills Index
 
-OpenSci Presentation ships one main skill and 20 sub-skills. The main skill routes; sub-skills answer one question each. All are plain Markdown with YAML frontmatter, compatible with Claude Agent Skills and similar hosts.
+OpenSci Presentation ships one main skill and 21 sub-skills. The main skill routes; sub-skills answer one question each. All are plain Markdown with YAML frontmatter, compatible with Claude Agent Skills and similar hosts.
 
 ## Main
 
@@ -17,6 +17,12 @@ OpenSci Presentation ships one main skill and 20 sub-skills. The main skill rout
 | 03 | `storytelling` | Evidence exists, narrative does not | Arc, slide beats, pacing, opening and close |
 | 04 | `art-direction` | The story is fixed, the look is not | Concept, type voices, color fields, shape language, anti-template test |
 | 05 | `design-language` | The look exists, consistency does not | Token layers, composition grammar, cross-slide audit |
+
+## Style system
+
+| # | Skill | Use when | Produces |
+| --- | --- | --- | --- |
+| 21 | `style-atlas` | A named style, a style library, or different looks across chapters | Spine/act selection, 70/22/8 fusion, rotation schedule, `data-style` hooks |
 
 ## Visual craft
 
@@ -55,6 +61,7 @@ Skills load these on demand; they are not all read at once.
 | Path | Contents |
 | --- | --- |
 | `references/visual-styles/` | 15 style families with palettes, type, materials and motion |
+| `references/style-atlas/` | 30 compact style recipes (70/22/8 palettes, prompt words, fusion pairs), rotation playbook, generated CSS, visual preview and 30 public-domain reference images |
 | `references/layout-patterns/` | 30 layout patterns + composition rules |
 | `references/color-palettes/` | 20 palettes with tonal scales and data-series colors |
 | `references/typography/` | 15 multilingual pairings + CJK typesetting |
@@ -78,3 +85,4 @@ Skills load these on demand; they are not all read at once.
 | “加一个能点的图谱” | interaction-design → image/diagram engineering → accessibility → visual-qa |
 | “答辩现场没网” | deployment-delivery → frontend-engineering (offline) → visual-qa |
 | “这套 deck 一股 AI 味” | art-direction (anti-template) → typography/color → design-language |
+| “每一章换一种风格，但整体要统一” | style-atlas (spine + act + hinge) → design-language (tokens) → art-direction (anti-template) |

@@ -12,8 +12,10 @@
     "serve": "node scripts/serve.mjs",
     "qa": "node scripts/qa.mjs",
     "shots": "node scripts/shots.mjs",
+    "atlas": "node scripts/build-style-atlas.mjs",
+    "atlas:assets": "node scripts/fetch-style-atlas-assets.mjs",
     "test": "playwright test",
-    "check": "tsc --noEmit && node scripts/check-project.mjs",
+    "check": "tsc --noEmit && node scripts/check-project.mjs && node scripts/build-style-atlas.mjs --check && node scripts/fetch-style-atlas-assets.mjs --check",
     "verify": "npm run check && npm run test && npm run build",
     "install:skills": "bash scripts/install-skills.sh"
   },

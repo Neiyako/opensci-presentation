@@ -19,10 +19,11 @@ A direction is not a mood board. It is a set of rules that a developer can execu
 
 1. **Read the content's world.** List the materials, instruments, places, and rituals the content already contains. A soil-core paper suggests cores, depth, field tags, rulers, plastic bags, lab notebooks. A robotics defense suggests test rigs, wiring, tolerances, timelines, failure tables. A product pitch suggests a stage, a demo, a price, a user's hand.
 2. **Write 5–7 tensions.** Examples: precise × hand-made; institutional × intimate; dense × breathing; analog × computational; public × confidential.
-3. **Choose 2 style families + 1 accent language.** Never three full families. Examples:
+3. **Choose 2 style families + 1 accent language for one act.** Never three full families on one slide. When chapters should feel materially different, use `style-atlas` and write a rotation schedule: one spine style for body and data pages, 2–4 act styles at hinges, and one shared grid/type/interaction spine. Examples:
    - Scientific Journal + Swiss International + riso/field-notebook accent.
    - Technical Blueprint + Cinematic Technology + amber safety accent.
    - Premium Product Editorial + Editorial Magazine + vermillion annotation accent.
+   - Botanical Herbarium + Analog Film Editorial + ochre wax-seal accent (paper × light).
 4. **Define the type voices.** At least three roles: display, body/reading, data/mono. Add one human voice (handwriting, comic, kai) only if it has a job: annotation, field note, warning, or quote. Do not use a novelty font for body text.
 5. **Define the color fields.** A deck needs fields, not only accents. Choose 3–5 large-surface colors (paper, ink, field hues) and 2 accents with semantic jobs. Light and dark acts should alternate, but not mechanically.
 6. **Define shape and material.** Decide the stance on corners, cuts, borders, tape, stamps, torn edges, grids, halftone, grain, and shadows. Pick 3–4 recurring devices and forbid the rest.
@@ -40,6 +41,17 @@ A direction is not a mood board. It is a set of rules that a developer can execu
 - **Decoration:** decoration must carry meaning or mood. A stamp says status; a tape says "temporary evidence"; a ring says "field"; a ghost numeral says "chapter". Do not scatter icons.
 - **Density:** dense pages should look intentionally dense, not cramped. Quiet pages should have one strong object, not an empty card grid.
 - **One weird thing per act:** a rotated note, an oversized numeral, a color block that breaks the grid, a hand annotation. Discipline makes the weirdness readable.
+
+## Style fusion and rotation
+
+Read `references/style-atlas/catalog.md` when the user names a style or asks for multiple looks. The atlas holds 30 recipes with a 70/22/8 palette, English prompt vocabulary, type voices, material, composition, motion and fusion partners.
+
+- **One spine, not one skin.** The spine style owns 70% of the deck: grid origin, type roles, body measure, chart frame, interaction grammar. Act styles enter only at chapter hinges.
+- **70/22/8 applies to style too.** 70% structural style, 22% material style (ink, texture, image treatment), 8% accent motif. Never average two palettes; one ground wins.
+- **Limits.** At most two styles on one slide, three in one act, 2–6 in one deck. A style change needs a hinge and a material transition, not a crossfade.
+- **No per-slide improvisation.** Write the rotation schedule before building slides. A deck that changes style on every slide has no style.
+- **Keep the spine.** Rotating hue, texture or composition is allowed; rotating the grid, type roles, semantic color logic or interaction grammar is not.
+- **Evidence.** Screenshot every style act. A style that only survives on the cover is not a direction.
 
 ## Anti-template checklist
 
@@ -62,7 +74,8 @@ Reject the direction if it contains:
 CONCEPT: one sentence
 WORLD: materials / places / instruments
 TENSIONS: 5–7 pairs
-STYLE FAMILIES: two + one accent
+STYLE FAMILIES: two per slide/act + one accent
+STYLE ATLAS: spine id + act ids + rotation schedule (if multi-style)
 TYPE VOICES: display / reading / data / human
 COLOR FIELDS: 3–5 surfaces + 2 semantic accents
 SHAPE & MATERIAL: 3–4 recurring devices
@@ -82,4 +95,4 @@ ANTI-TEMPLATE TEST: pass/fail + reason
 
 ## Handoff
 
-Pass the concept, rules, type voices, color fields, shape language, and anti-template result to `design-language`. Pass the slide-level variation map to `layout-engine`. Do not re-litigate the direction on every slide.
+Pass the concept, rules, type voices, color fields, shape language, and anti-template result to `design-language`. If the deck rotates styles, pass the spine/act ids, rotation schedule and fusion statement to `style-atlas`, then to `design-language` and `layout-engine`. Pass the slide-level variation map to `layout-engine`. Do not re-litigate the direction on every slide.

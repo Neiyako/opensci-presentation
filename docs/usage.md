@@ -22,6 +22,17 @@ If the brief is missing evidence, the correct response is to ask for it or mark 
 
 Read `SKILL.md` for the routing table, then the sub-skill that matches the task. The examples are complete, working references; copy the closest one and replace its data and art direction.
 
+## Artifact modes
+
+The engine builds two kinds of artifact. Decide the mode before art direction; it changes the composition contract, the QA baseline and the delivery format.
+
+| Mode | When | Composition |
+| --- | --- | --- |
+| `deck` | Talks, defenses, pitches | Fixed 1600×900 logical canvas, one transform scale. A phone gets the whole canvas scaled, not a reflow; a phone-first brief must use `report`. |
+| `report` | Research reports, editorial pages, interactive showcases | Scroll document built with CSS Grid/Flexbox. Desktop and mobile reflow are both first-class and both audited. |
+
+Declare the mode on the root element with `data-artifact="deck"` or `data-artifact="report"`. A report may not declare an exception for mobile; a deck may document a reflow exception.
+
 ## Start a new deck
 
 ```
@@ -107,6 +118,32 @@ export const problem: SlideFactory = (ctx) => {
 
 Add `enter/leave/dispose` only when the slide owns resources (charts, 3D, timers, RAF). Use `ctx.signal` for listeners.
 
+### Build an editorial report
+
+Start from `examples/editorial/`. The root declares the mode and the visual contract the audits will check:
+
+```html
+<html
+  lang="zh-CN"
+  data-artifact="report"
+  data-bg-systems="salt-paper,cyanotype-night,observatory-ink"
+  data-type-systems="ink-on-paper,chalk-on-cyan,ochre-annotation,ivory-on-noir,vermillion-emphasis"
+  data-font-count="11">
+```
+
+`data-bg-systems` must name 2–3 ids, `data-type-systems` 3–5 ids, and `data-font-count` is the number of font families actually rendered (5–15). Sections declare `data-bg-system`, content blocks declare `data-type-system`, cards declare `data-card`, `data-shape` and `data-grid`, and every image declares `data-asset-id`.
+
+Any work that uses images ships a manifest next to its root: `<work>/assets.manifest.json` for a report, `assets/manifest.json` for a deck. Every item records a unique id, local file, source page, license, author, sha256 hash, score and its one usage. The editorial report's ledger is `examples/editorial/assets.manifest.json`; the format is specified in `references/visual-engine/README.md` and `references/visual-engine/asset-manifest.schema.json`.
+
+Audit the report:
+
+```bash
+npm run audit:assets   # static: manifest fields, files, hashes, scores, licenses, one use each
+npm run audit:visual   # browser: examples/editorial/ at desktop and mobile; dev server running
+```
+
+Expected evidence on the shipped example: `audit:assets` reports 1 manifest, 6 items and 12 checks PASS; `audit:visual` reports PASS with 11 faces, 3 background systems, 5 font-color systems, 10 cards, 6 image usages, 0 duplicates, 0 overflow and 0 console errors at 1440×1000 and 390×844. The browser audit writes `qa/visual/editorial/audit.json` and screenshots. For another work, call the script with `node scripts/audit-visual.mjs --url <dev-url>/<work>/ --name <work> --require-manifest <work>/assets.manifest.json`.
+
 ## Choose the visual world
 
 Do not start from a palette. Start from the materials of the subject:
@@ -115,7 +152,7 @@ Do not start from a palette. Start from the materials of the subject:
 - A robot → test rigs, wiring, tolerances, failure tables.
 - A product → a stage, a demo, a price, a user's hand.
 
-Then read `skills/art-direction/SKILL.md` and write the rules down before coding. Each deck needs at least three type voices, three background treatments and two accent hues with jobs.
+Then read `skills/art-direction/SKILL.md` and write the rules down before coding. Each work needs 5–15 typefaces with named roles, 2–3 layered background systems and 3–5 font-color systems with jobs; see `references/visual-engine/README.md`.
 
 ## Content honesty
 
@@ -124,6 +161,7 @@ Then read `skills/art-direction/SKILL.md` and write the rules down before coding
 - “NOT DONE”, “assumed”, “no field validation” is stronger than a fabricated number.
 - Every chart needs a source line and a sample size.
 - Every interaction must have a static, readable default state.
+- Every image is used once per work. A re-crop, flip or re-encode of the same binary is not a new asset; each asset carries its source, license, hash and score in the manifest.
 
 ## Presenting
 

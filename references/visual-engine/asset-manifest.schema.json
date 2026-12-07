@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opensci.local/references/visual-engine/asset-manifest.schema.json",
+  "title": "OpenSci Presentation asset manifest",
+  "description": "Static contract for <work>/assets.manifest.json (report) and <work>/assets/manifest.json (deck). Relational rules enforced by scripts/check-assets.mjs cannot be expressed in JSON Schema: hash/sourceUrl/id uniqueness, score totals equaling the component sum, usage.location uniqueness unless approvedReuse covers it, and exactly-once data-asset-id references. `file` is relative to the manifest file. Scoring: relevance 30, style 25, color 20, composition 15, quality 10; total >= 80 and relevance >= 24.",
+  "type": "object",
+  "required": ["version", "work", "styleProfile", "items"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Manifest format version, e.g. 1.0.0."
+    },
+    "work": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable work id, normally the work directory name."
+    },
+    "styleProfile": {
+      "$ref": "#/$defs/styleProfile"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "styleProfile": {
+      "type": "object",
+      "required": [
+        "primaryStyle",
+        "secondaryStyle",
+        "palette",
+        "material",
+        "light",
+        "imageLanguage",
+        "composition",
+        "rules"
+      ],
+      "properties": {
+        "primaryStyle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secondaryStyle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "palette": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/hexColor"
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "light": {
+          "type": "string",
+          "minLength": 1
+        },
+        "imageLanguage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": ["relevance", "style", "color", "composition", "quality", "total"],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 30
+        },
+        "style": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "color": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "composition": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 100
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "required": ["location", "purpose", "role", "status"],
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique slot in the work, e.g. a page and region. Reuse requires approvedReuse."
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why this asset exists at this location."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Visual role, e.g. hero-decoration, card-illustration, texture, topic-image."
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Curation state, e.g. assigned, placed, verified."
+        }
+      }
+    },
+    "approvedReuse": {
+      "type": "object",
+      "required": ["reason", "with"],
+      "description": "Documented narrative exception to the one-use rule, e.g. a cover detail enlarged later. Never filler.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "with": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "description": "Other manifest ids covered by this exception."
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "sourceUrl",
+        "originalName",
+        "topic",
+        "style",
+        "dominantColor",
+        "width",
+        "height",
+        "license",
+        "author",
+        "credit",
+        "hash",
+        "score",
+        "usage",
+        "alt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local file vendored in the work, relative to the manifest file."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Original source page, never a search-result thumbnail."
+        },
+        "originalName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "style": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dominantColor": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "license": {
+          "enum": [
+            "Public domain",
+            "CC0",
+            "CC0 1.0",
+            "CC BY 1.0",
+            "CC BY 2.0",
+            "CC BY 2.5",
+            "CC BY 3.0",
+            "CC BY 4.0",
+            "CC BY-SA 1.0",
+            "CC BY-SA 2.0",
+            "CC BY-SA 2.5",
+            "CC BY-SA 3.0",
+            "CC BY-SA 4.0",
+            "NASA",
+            "NOAA"
+          ],
+          "description": "Allowed license strings, exactly as written. UNVERIFIED is not allowed."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "credit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "score": {
+          "$ref": "#/$defs/score"
+        },
+        "usage": {
+          "$ref": "#/$defs/usage"
+        },
+        "alt": {
+          "type": "string",
+          "description": "Meaningful alt text; empty only when usage.role marks the image decorative/texture/background."
+        },
+        "approvedReuse": {
+          "$ref": "#/$defs/approvedReuse"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "alt": {
+                "const": ""
+              }
+            },
+            "required": ["alt"]
+          },
+          "then": {
+            "properties": {
+              "usage": {
+                "properties": {
+                  "role": {
+                    "pattern": "[Dd][Ee][Cc][Oo][Rr][Aa][Tt]|[Tt][Ee][Xx][Tt][Uu][Rr][Ee]|[Bb][Aa][Cc][Kk][Gg][Rr][Oo][Uu][Nn][Dd]|[Oo][Rr][Nn][Aa][Mm][Ee][Nn][Tt]"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Run every check against the built deck served over HTTP (not `file://`). Record evidence paths. Do not mark a check PASS from source inspection.
 
+This checklist is deck-scoped (fixed 1600×900 canvas). Report artifacts scroll and are audited at 390 px with §16 and `scripts/audit-visual.mjs`.
+
 ## 0. Setup
 
 ```bash
@@ -95,7 +97,7 @@ const issues = await page.evaluate(() => {
 - [ ] All text uses the intended families (computed style check).
 - [ ] CJK + Latin mixed lines have no fallback boxes (`□`/tofu).
 - [ ] Body text ≥ 24 px in canvas coordinates; captions ≥ 16 px.
-- [ ] No text below 12 px rendered size at 1280×720.
+- [ ] No text below 14 px rendered size at 1280×720; report body ≥16 px and captions ≥13 px at 390 px.
 - [ ] Line lengths within 45–75 Latin characters.
 - [ ] No widows/orphans in headings at 1600×900.
 
@@ -215,7 +217,7 @@ Readiness signal preferred over fixed waits: expose `window.__deckReady === true
 - [ ] Artist/model/source attributions present.
 - [ ] No placeholder text or unfinished slide.
 
-## 15. Report
+## 15. Verdict file
 
 ```json
 {
@@ -238,3 +240,14 @@ Readiness signal preferred over fixed waits: expose `window.__deckReady === true
 - [ ] Every score has evidence.
 - [ ] `NOT_RUN` items are listed separately.
 - [ ] Final verdict is consistent with the rubric.
+
+## 16. Report artifacts (report mode)
+
+A `report` is a scrolling responsive document, not a 1600×900 canvas; the deck checks above do not apply. Run `scripts/audit-visual.mjs` with `--mobile 390x844` and check:
+
+- [ ] At 390 px, `document.documentElement.scrollWidth - clientWidth` ≤ 2 px.
+- [ ] No card or media is clipped; cards stack in DOM order; no card scrolls horizontally.
+- [ ] Body ≥16 px and captions ≥13 px at 390 px; line length ≤75 Latin characters.
+- [ ] Interactive targets ≥44×44; a tablist keeps one tab stop and responds to arrow keys.
+- [ ] Background systems rotate only at section boundaries; text has a scrim or solid field.
+- [ ] Screenshots at 1440×1000 and 390×844; `audit.json` has zero findings.

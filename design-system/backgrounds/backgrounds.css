@@ -1,0 +1,298 @@
+/* ve- backgrounds — layered field systems (背景系统) for report/deck sections.
+   Three reusable grounds share one grain tile and one hue thread, so rotating
+   systems reads as chapters, not collage. No external URLs; the only image
+   layer is a 240 px stitched feTurbulence tile.
+
+   Tokens per system (override per section):
+     --ve-bg-base          ground colour (70% of area)
+     --ve-bg-field         deeper wash (22%)
+     --ve-bg-glow          accent bloom (<= 8% of area)
+     --ve-bg-ink           readable ink token for body copy
+     --ve-bg-grain         grain opacity (keep <= 0.18)
+     --ve-bg-grain-blend   grain blend mode
+     --ve-bg-scrim         scrim colour for text over decoration
+     --ve-bg-thread        shared hue thread across all systems
+
+   The contract aliases --bg-base/--bg-glow/--bg-field/--bg-ink/--bg-grain/
+   --bg-grain-blend/--bg-scrim point at the ve- values, so the visual audit
+   (references/visual-engine/README.md §2) reads one source of truth.
+
+   Commented usage:
+   <section class="ve-bg--paper" data-bg-system="salt-paper">
+     <div class="ve-bloom" style="inset-block-start:-16vh; inset-inline-end:-8vw"></div>
+     <div class="ve-scrim--paper" style="max-inline-size:56ch">
+       <h2>Readable title on the archive field</h2>
+       <p>Body copy sits on the scrim, never on the bloom.</p>
+     </div>
+     <hr class="ve-rule">
+   </section>
+   <section class="ve-bg--ink" data-bg-system="observatory-ink">
+     <hr class="ve-seam">
+     <hr class="ve-thread">
+   </section>
+
+   Rules: every system stacks >= 3 gradient layers; bloom stays at an edge and
+   out from under prose (body >= 4.5:1, display >= 3:1); grain is shared and
+   never a second palette. Systems meet only at a .ve-seam, rule or bloom edge.
+*/
+
+:root {
+  /* One material tile for all systems; opacity/blend vary per system. */
+  --ve-grain-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* Shared field base -------------------------------------------------------- */
+
+.ve-bg--paper,
+.ve-bg--cyan,
+.ve-bg--ink,
+[data-bg-system] {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ve-bg-base, var(--bg-base, transparent));
+  color: var(--ve-bg-ink, var(--bg-ink, currentColor));
+}
+
+/* Grain layer (颗粒): same tile for every system, sitting above the gradients
+   and below content, so no child needs a z-index. */
+:is(.ve-bg--paper, .ve-bg--cyan, .ve-bg--ink, [data-bg-system])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--ve-grain-tile);
+  background-size: 240px 240px;
+  opacity: var(--ve-bg-grain, var(--bg-grain, 0));
+  mix-blend-mode: var(--ve-bg-grain-blend, var(--bg-grain-blend, multiply));
+}
+
+/* 1 — Warm archive paper (暖档案纸) ---------------------------------------- */
+
+.ve-bg--paper,
+[data-bg-system="salt-paper"] {
+  --ve-bg-base: #f1e8d6;
+  --ve-bg-glow: rgba(201, 138, 46, 0.28);
+  --ve-bg-field: #e4d4b4;
+  --ve-bg-ink: #201d17;
+  --ve-bg-grain: 0.16;
+  --ve-bg-grain-blend: multiply;
+  --ve-bg-scrim: rgba(241, 232, 214, 0.82);
+  --ve-bg-thread: #c98a2e;
+
+  --bg-base: var(--ve-bg-base);
+  --bg-glow: var(--ve-bg-glow);
+  --bg-field: var(--ve-bg-field);
+  --bg-ink: var(--ve-bg-ink);
+  --bg-grain: var(--ve-bg-grain);
+  --bg-grain-blend: var(--ve-bg-grain-blend);
+  --bg-scrim: var(--ve-bg-scrim);
+
+  background-image:
+    radial-gradient(ellipse 52% 40% at 16% 8%, var(--ve-bg-glow), transparent 62%),
+    radial-gradient(ellipse 68% 54% at 88% 94%, rgba(15, 42, 51, 0.10), transparent 70%),
+    linear-gradient(112deg, transparent 0 58%, rgba(15, 42, 51, 0.06) 58% 100%),
+    linear-gradient(180deg, var(--ve-bg-base) 0%, var(--ve-bg-field) 100%);
+}
+
+/* 2 — Cool cyanotype dusk mesh (青蓝暮色) ----------------------------------- */
+
+.ve-bg--cyan,
+[data-bg-system="cyanotype-night"] {
+  --ve-bg-base: #0f2a33;
+  --ve-bg-glow: rgba(94, 196, 216, 0.22);
+  --ve-bg-field: #123a47;
+  --ve-bg-ink: #e8f2f4;
+  --ve-bg-grain: 0.12;
+  --ve-bg-grain-blend: soft-light;
+  --ve-bg-scrim: rgba(15, 42, 51, 0.80);
+  --ve-bg-thread: #c98a2e;
+
+  --bg-base: var(--ve-bg-base);
+  --bg-glow: var(--ve-bg-glow);
+  --bg-field: var(--ve-bg-field);
+  --bg-ink: var(--ve-bg-ink);
+  --bg-grain: var(--ve-bg-grain);
+  --bg-grain-blend: var(--ve-bg-grain-blend);
+  --bg-scrim: var(--ve-bg-scrim);
+
+  background-image:
+    radial-gradient(ellipse 58% 46% at 82% 12%, var(--ve-bg-glow), transparent 66%),
+    radial-gradient(ellipse 72% 58% at 12% 88%, rgba(28, 38, 74, 0.55), transparent 72%),
+    radial-gradient(ellipse 20% 20% at 18% 76%, rgba(201, 138, 46, 0.10), transparent 72%),
+    conic-gradient(from 205deg at 62% 58%, transparent 0 68%, rgba(94, 196, 216, 0.07) 76%, transparent 84%),
+    linear-gradient(168deg, var(--ve-bg-base) 0%, var(--ve-bg-field) 100%);
+}
+
+/* 3 — Deep observatory ink (深空观测台) ------------------------------------- */
+
+.ve-bg--ink,
+[data-bg-system="observatory-ink"] {
+  --ve-bg-base: #0b0e14;
+  --ve-bg-glow: rgba(201, 138, 46, 0.18);
+  --ve-bg-field: #131a26;
+  --ve-bg-ink: #e8dfc9;
+  --ve-bg-grain: 0.10;
+  --ve-bg-grain-blend: soft-light;
+  --ve-bg-scrim: rgba(11, 14, 20, 0.76);
+  --ve-bg-thread: #c98a2e;
+
+  --bg-base: var(--ve-bg-base);
+  --bg-glow: var(--ve-bg-glow);
+  --bg-field: var(--ve-bg-field);
+  --bg-ink: var(--ve-bg-ink);
+  --bg-grain: var(--ve-bg-grain);
+  --bg-grain-blend: var(--ve-bg-grain-blend);
+  --bg-scrim: var(--ve-bg-scrim);
+
+  background-image:
+    radial-gradient(ellipse 32% 32% at 74% 14%, var(--ve-bg-glow), transparent 68%),
+    radial-gradient(ellipse 78% 68% at 16% 94%, rgba(94, 196, 216, 0.07), transparent 74%),
+    repeating-conic-gradient(
+      from 0deg at 74% 14%,
+      color-mix(in srgb, var(--ve-bg-ink) 5%, transparent) 0deg 0.6deg,
+      transparent 0.6deg 6deg
+    ),
+    linear-gradient(200deg, var(--ve-bg-base) 0%, var(--ve-bg-field) 100%);
+}
+
+/* Utilities ---------------------------------------------------------------- */
+
+/* Grain overlay for plain containers. Use INSIDE an isolated stacking context
+   (a ve-bg section, or any parent with isolation:isolate); systems above
+   already carry the same grain, so do not stack both on one element. */
+.ve-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--ve-grain-tile);
+  background-size: 240px 240px;
+  opacity: var(--ve-grain-opacity, var(--ve-bg-grain, 0.14));
+  mix-blend-mode: var(--ve-grain-blend, var(--ve-bg-grain-blend, multiply));
+}
+
+/* Readability scrims (遮罩): one-sided gradient under text that overlaps the
+   bloom/veil. Pair with the matching type system for contrast. */
+.ve-scrim--ink,
+.ve-scrim--paper {
+  background: linear-gradient(
+    var(--ve-scrim-angle, 90deg),
+    var(--ve-scrim-color) 0 var(--ve-scrim-stop, 72%),
+    transparent 100%
+  );
+  padding: var(--ve-scrim-pad-block, 1.25rem) var(--ve-scrim-pad-inline, 2rem);
+}
+
+.ve-scrim--ink {
+  --ve-scrim-color: var(--ve-scrim-ink, rgba(11, 14, 20, 0.78));
+}
+
+.ve-scrim--paper {
+  --ve-scrim-color: var(--ve-scrim-paper, rgba(241, 232, 214, 0.84));
+}
+
+/* Neutral hairline (细线). Inherits currentColor, so it adapts to any field. */
+.ve-rule {
+  inline-size: 100%;
+  block-size: var(--ve-rule-size, 1px);
+  margin: 0;
+  border: 0;
+  background: var(--ve-rule-color, color-mix(in srgb, currentColor 26%, transparent));
+}
+
+/* Accent light event (光晕): one bloom per field, at an edge or corner. */
+.ve-bloom {
+  position: absolute;
+  z-index: -1;
+  inline-size: var(--ve-bloom-size, 38vmax);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    var(--ve-bloom-color, var(--ve-bg-glow, rgba(201, 138, 46, 0.28))) 0,
+    transparent var(--ve-bloom-fade, 62%)
+  );
+  opacity: var(--ve-bloom-opacity, 0.85);
+}
+
+/* Section boundary (接缝): fades at the ends, carries one accent tick. */
+.ve-seam {
+  position: relative;
+  inline-size: 100%;
+  block-size: 1px;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0,
+    var(--ve-seam-color, color-mix(in srgb, currentColor 30%, transparent)) 12% 88%,
+    transparent 100%
+  );
+}
+
+.ve-seam::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: var(--ve-seam-tick, 64px);
+  block-size: 2px;
+  background: var(--ve-seam-accent, var(--ve-thread-color, var(--ve-bg-thread, var(--accent-2, #c98a2e))));
+}
+
+/* Shared hue hairline (同色细线): the thread that links chapters. */
+.ve-thread {
+  inline-size: var(--ve-thread-len, 100%);
+  block-size: var(--ve-thread-size, 2px);
+  margin: 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0,
+    var(--ve-thread-color, var(--ve-bg-thread, var(--accent-2, #c98a2e))) var(--ve-thread-fade, 10%)
+      calc(100% - var(--ve-thread-fade, 10%)),
+    transparent 100%
+  );
+}
+
+/* Behaviour guards --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  :is(.ve-bg--paper, .ve-bg--cyan, .ve-bg--ink, [data-bg-system])::after {
+    opacity: calc(var(--ve-bg-grain, var(--bg-grain, 0.12)) * 0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-bloom,
+  .ve-grain,
+  .ve-rule,
+  .ve-seam::before,
+  .ve-thread {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media print {
+  :is(.ve-bg--paper, .ve-bg--cyan, .ve-bg--ink, [data-bg-system]) {
+    --ve-bg-ink: CanvasText;
+    --bg-ink: CanvasText;
+    background-color: Canvas;
+    background-image: none;
+    color: CanvasText;
+  }
+
+  :is(.ve-bg--paper, .ve-bg--cyan, .ve-bg--ink, [data-bg-system])::after {
+    display: none;
+  }
+
+  .ve-bloom,
+  .ve-grain {
+    display: none;
+  }
+}

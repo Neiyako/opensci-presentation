@@ -41,6 +41,7 @@ OpenSci Presentation 以 MIT License 发布，见 `LICENSE`。
 
 - `assets/previews/*.webp` 是项目自身案例的截图，由 `scripts/shots.mjs` 生成并为首页压缩。它们是项目产物，不是第三方图片。
 - `references/style-atlas/assets/*.webp` 是**风格图谱的参考图**，来自 Wikimedia Commons，由 `scripts/fetch-style-atlas-assets.mjs` 限制为公有领域、CC0、CC BY 或 CC BY-SA。图片最长边压到 900 px 并转成 WebP。每个文件的标题、作者、许可与来源页记录在 `references/style-atlas/assets/manifest.json` 与 `references/style-atlas/assets/LICENSES.md`。这些图片是风格配方的研究参考，不属于三套标杆案例；MIT 许可不覆盖它们各自的许可。再分发本仓库时请保留署名与许可声明。
+- `examples/editorial/assets/*.webp` 是编辑报告使用的 6 张公有领域 / CC0 / CC BY 档案图版，取自风格图谱参考素材，每张只使用一次。它们各自的许可继续适用，MIT 许可不覆盖。逐项的标题、作者、许可、来源页、哈希与评分记录在 `examples/editorial/assets.manifest.json`；更完整的来源台账见 `references/style-atlas/assets/LICENSES.md`。
 - `qa/screenshots/` 是本地验收产物，已 git-ignore。
 - 除上述风格图谱参考图外，不包含任何第三方图库照片、图标包、3D 模型或插画。
 

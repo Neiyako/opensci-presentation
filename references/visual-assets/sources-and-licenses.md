@@ -58,7 +58,7 @@ For CC BY in the deck, a compact credit line is acceptable if the full record ex
 
 - Full-bleed 1600×900: source ≥ 1920×1080; ideally 2560×1440 for 4K/projector zoom.
 - Half-slide image: ≥ 1200 px on the long edge.
-- Thumbnails/icons: SVG preferred; raster ≥ 2× display size.
+- Thumbnails/icons: SVG preferred; raster ≥ 1.5× display size (2× recommended for retina).
 - Check compression artifacts at 100% and on a projector; avoid heavy JPEG artifacts in gradients.
 - Check the focal point: the subject must survive a 16:9 crop and a 4:3 fallback.
 - Avoid duplicate images across a deck unless intentional (motif).

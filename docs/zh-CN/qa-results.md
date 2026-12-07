@@ -1,6 +1,6 @@
 # 验收记录
 
-记录于 2026-12-06。本文件汇总 `npm run qa` 与 `npm run test` 的证据；原始截图与 JSON 在 `qa/`（已 git-ignore）。
+记录于 2026-12-06；编辑报告审计补充于 2026-12-07。本文件汇总 `npm run qa`、`npm run test`、`check-assets` 与 `audit-visual` 的证据；演示的原始截图在 `qa/`（已 git-ignore），视觉审计证据写入 `qa/visual/`。
 
 ## 判定
 
@@ -33,7 +33,7 @@
 | 全部 | 总览打开 | 是 |
 | 全部 | 备注打开 | 是 |
 
-导航、总览、备注、hash 恢复与逐页渲染另由 Playwright 冒烟测试覆盖（8 项通过）。
+导航、总览、备注、hash 恢复与逐页渲染另由 Playwright 冒烟测试覆盖（9 项通过）。
 
 ## 装饰性溢出
 
@@ -64,6 +64,22 @@
 - 在 1600、1280、820、390 px 下无水平溢出。
 - 0 控制台错误；桌面与移动截图已检查。
 
+## 编辑报告审计
+
+`examples/editorial/` 是 `report` 产物，与三套演示分开验收。
+
+```bash
+node scripts/check-assets.mjs --work examples/editorial
+node scripts/audit-visual.mjs --url <dev-server>/examples/editorial/ --name editorial --require-manifest examples/editorial/assets.manifest.json
+```
+
+- `check-assets` — PASS：1 份清单、6 个条目、12 项检查（字段、文件、sha256、哈希/来源 URL/id 唯一、评分 ≥80 且相关度 ≥24、许可、每项唯一使用、6 处引用）。
+- `audit-visual` — 在 1440×1000 与 390×844 下 PASS：11 种字体、3 套背景系统、5 套字色系统、10 张卡片、6 次图片使用、0 重复哈希/URL、0 水平溢出、0 控制台错误。
+- 额外视口门禁：1440/1100/720/390 px 均无水平溢出，10 张卡片，0 重复宽×高组合；时间线按 ArrowRight 选中 1843 并更新面板。
+- `npm run check` 67/67、`npm run test` 9/9、`npm run build` 输出 `dist/examples/editorial/index.html`。
+
+证据：`qa/visual/editorial/audit.json`、`qa/visual/editorial/desktop-full.png`、`qa/visual/editorial/desktop-hero.png`、`qa/visual/editorial/desktop-mid.png`、`qa/visual/editorial/desktop-footer.png`、`qa/visual/editorial/desktop-timeline.png`、`qa/visual/editorial/mobile-full.png`、`qa/visual/editorial/mobile-timeline.png`，以及联系表 `qa/visual/editorial/contact-desktop.jpg`、`contact-full.jpg`、`contact-mobile.jpg`。
+
 ## 未运行 / 限制
 
 | 项目 | 状态 |
@@ -82,6 +98,8 @@
 npm run check
 npm run test
 npm run qa
+node scripts/check-assets.mjs --work examples/editorial
+node scripts/audit-visual.mjs --url <dev-server>/examples/editorial/ --name editorial --require-manifest examples/editorial/assets.manifest.json
 npm run build
 ```
 

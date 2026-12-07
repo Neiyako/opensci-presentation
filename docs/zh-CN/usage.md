@@ -22,6 +22,17 @@
 
 先读 `SKILL.md` 的路由表，再读与任务匹配的子技能。三套案例是可运行的完整参考；复制最接近的一套，替换数据和视觉方向。
 
+## 产物模式
+
+引擎构建两种产物。先确定模式，再进入艺术指导；模式决定构图契约、验收基线与交付形态。
+
+| 模式 | 何时使用 | 构图 |
+| --- | --- | --- |
+| `deck` | 演讲、答辩、路演 | 固定 1600×900 逻辑画布，单一 transform 缩放。手机看到的是整张画布缩放，不是重排；手机优先的简报必须用 `report`。 |
+| `report` | 研究报告、编辑页面、可交互展示 | 滚动文档，用 CSS Grid/Flexbox 构建。桌面与移动重排都是一等公民，都要验收。 |
+
+在根元素上用 `data-artifact="deck"` 或 `data-artifact="report"` 声明模式。report 不得为移动端声明例外；deck 可以为重排记录例外。
+
 ## 新建一套演示
 
 ```
@@ -107,6 +118,32 @@ export const problem: SlideFactory = (ctx) => {
 
 只有当页面拥有资源（图表、3D、计时器、RAF）时才需要 `enter/leave/dispose`。监听器使用 `ctx.signal`。
 
+### 构建编辑报告
+
+从 `examples/editorial/` 开始。根元素声明模式与审计会检查的视觉契约：
+
+```html
+<html
+  lang="zh-CN"
+  data-artifact="report"
+  data-bg-systems="salt-paper,cyanotype-night,observatory-ink"
+  data-type-systems="ink-on-paper,chalk-on-cyan,ochre-annotation,ivory-on-noir,vermillion-emphasis"
+  data-font-count="11">
+```
+
+`data-bg-systems` 必须是 2–3 个 id，`data-type-systems` 3–5 个 id，`data-font-count` 是实际渲染的字体家族数（5–15）。章节声明 `data-bg-system`，内容块声明 `data-type-system`，卡片声明 `data-card`、`data-shape` 与 `data-grid`，每张图片声明 `data-asset-id`。
+
+使用图片的作品必须在根目录旁提供清单：report 为 `<work>/assets.manifest.json`，deck 为 `assets/manifest.json`。每一项记录唯一 id、本地文件、来源页、许可、作者、sha256、评分与唯一一次使用。编辑报告的台账是 `examples/editorial/assets.manifest.json`；格式见 `references/visual-engine/README.md` 与 `references/visual-engine/asset-manifest.schema.json`。
+
+审计报告：
+
+```bash
+npm run audit:assets   # 静态：清单字段、文件、哈希、评分、许可、每项只用一次
+npm run audit:visual   # 浏览器：examples/editorial/ 的桌面与移动审计；需 dev server 运行
+```
+
+随包示例的预期证据：`audit:assets` 报告 1 份清单、6 个条目、12 项检查 PASS；`audit:visual` 在 1440×1000 与 390×844 下 PASS，11 种字体、3 套背景系统、5 套字色系统、10 张卡片、6 次图片使用、0 重复、0 溢出、0 控制台错误。浏览器审计写入 `qa/visual/editorial/audit.json` 与截图。其他作品直接调用脚本：`node scripts/audit-visual.mjs --url <dev-url>/<work>/ --name <work> --require-manifest <work>/assets.manifest.json`。
+
 ## 选择视觉世界
 
 不要从调色板开始，从主题自身的材料开始：
@@ -115,7 +152,7 @@ export const problem: SlideFactory = (ctx) => {
 - 机器人 → 测试台、线束、公差、失效表。
 - 产品 → 舞台、演示、价格、用户的手。
 
-然后读 `skills/art-direction/SKILL.md`，在写代码前把规则写下来。每套演示至少需要三种字体声部、三种背景处理，以及两种有明确职责的强调色。
+然后读 `skills/art-direction/SKILL.md`，在写代码前把规则写下来。每个作品需要 5–15 个有明确角色的字体、2–3 套分层背景系统和 3–5 套字色系统；见 `references/visual-engine/README.md`。
 
 ## 内容诚实
 
@@ -124,6 +161,7 @@ export const problem: SlideFactory = (ctx) => {
 - 写「NOT DONE」「假设」「未做野外验证」比编造数字更有力。
 - 每张图要有来源与样本量。
 - 每个交互必须有可读的静态默认状态。
+- 每份素材在每个作品中只使用一次。同一文件的重新裁剪、翻转或转码不算新素材；每份素材都要在 manifest 中记录来源、许可、哈希与评分。
 
 ## 现场演示
 

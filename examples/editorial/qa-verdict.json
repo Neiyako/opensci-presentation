@@ -1,0 +1,99 @@
+{
+  "verdict": "PASS",
+  "standards": {
+    "locked_before_execution": true,
+    "criteria": [
+      {
+        "id": "G1",
+        "requirement": "Static asset manifest passes scripts/check-assets.mjs (fields, files, sha256, scores, licenses, usage, references)",
+        "method": "EXECUTED",
+        "must": true
+      },
+      {
+        "id": "G2",
+        "requirement": "Browser audit passes scripts/audit-visual.mjs with 0 FAIL findings at 1440x1000 and 390x844",
+        "method": "EXECUTED",
+        "must": true
+      },
+      {
+        "id": "G3",
+        "requirement": "No horizontal overflow and no duplicate card rectangles at 1440, 1100, 720 and 390",
+        "method": "EXECUTED",
+        "must": true
+      },
+      {
+        "id": "G4",
+        "requirement": "Tablist orientation, keyboard navigation, counter-image tag, focus visibility and reading progress work",
+        "method": "EXECUTED",
+        "must": true
+      },
+      {
+        "id": "G5",
+        "requirement": "All six assets render once, load, and are cropped per the brief",
+        "method": "EXECUTED",
+        "must": true
+      }
+    ],
+    "fatal_checked": true
+  },
+  "findings": [],
+  "checks": [
+    {
+      "kind": "EXECUTED",
+      "command": "node scripts/check-assets.mjs --work examples/editorial",
+      "expected": "PASS (1 manifest, 6 items, 12 checks)",
+      "actual": "PASS (1 manifest, 6 items, 12 checks)",
+      "exit_code": 0
+    },
+    {
+      "kind": "EXECUTED",
+      "command": "node scripts/audit-visual.mjs --url http://127.0.0.1:5173/examples/editorial/ --name editorial --require-manifest examples/editorial/assets.manifest.json",
+      "expected": "PASS, findings [], faces 11, bg 3, type-systems 5, cards 10, image-usages 6, duplicates 0, overflow 0/0, console errors 0",
+      "actual": "PASS, findings [], faces 11, bg 3, type-systems 5, cards 10, image-usages 6, duplicates 0, overflow 0/0, console errors 0",
+      "exit_code": 0,
+      "artifact": "../../qa/visual/editorial/audit.json"
+    },
+    {
+      "kind": "EXECUTED",
+      "command": "node -e \"viewport gate: load page at 1440/1100/720/390, scroll lazy images, compare scrollWidth/clientWidth, measure all card rect pairs\"",
+      "expected": "scrollWidth == clientWidth and 0 duplicate width x height card pairs at all four viewports",
+      "actual": "1440/1100/720/390: sw == cw, all-pair duplicates 0, 0 offenders; land media 210 px; orientation vertical at 1440/1100 and horizontal at 720/390",
+      "exit_code": 0
+    },
+    {
+      "kind": "EXECUTED",
+      "command": "node -e \"interaction gate: Tab to skip link, click tabs, ArrowRight/Home/End, read aria-selected and panel text, check orientation and 1899 tag, measure focus ring, scroll progress\"",
+      "expected": "skip link focused first with visible outline; tabs switch panel text and aria-labelledby; arrow/Home/End move focus; 1899 shows the counter-image tag; orientation matches the layout; progress bar advances",
+      "actual": "skip link top 10px, outline solid rgb(178,58,46); click 1843 -> panel 1843; from 1899 ArrowRight wraps to tab-1543; End -> tab-1899; tag '反例 / COUNTER-IMAGE'; orientation vertical at 1440 and horizontal at 390; 2px focus ring; progress 100% at document end",
+      "exit_code": 0
+    },
+    {
+      "kind": "EXECUTED",
+      "command": "Playwright screenshots per card/section at 1440 and 390; manifest hash and usage checks",
+      "expected": "six images visible once, complete, no upscale, crops: herbarium colour bar hidden, engraving left plate, scroll content only, anatomy full figure, cyanotype algae, Monet detail",
+      "actual": "6 usages, 6 complete, 0 resolution failures/warnings, crops verified on screenshots",
+      "exit_code": 0
+    }
+  ],
+  "checked": [
+    "static manifest and vendored files",
+    "browser audit at 1440x1000 and 390x844",
+    "horizontal overflow and card rect uniqueness at 1100 and 720",
+    "tablist keyboard interaction, orientation and the 1899 counter-image label",
+    "image crops, load state and displayed-size ratio",
+    "body size and contrast sampling (17 samples, 0 failures)",
+    "heading clipping and console/runtime errors"
+  ],
+  "unchecked": [
+    {
+      "item": "CJK family rendering on non-macOS platforms",
+      "reason": "Songti SC, PingFang SC and Kaiti SC are system fonts; fallback substitution cannot be tested in this environment"
+    },
+    {
+      "item": "JavaScript-disabled tab switching",
+      "reason": "the panel intentionally stays on 1543; all content remains readable, so this is not a content gate"
+    }
+  ],
+  "residual_risk": "CJK fallback families differ on non-macOS systems; the audit's focal heuristic is page-wide rather than per-section; small scan/mount margins remain in the engraving and scroll crops by design.",
+  "report_text": "PASS — check-assets 6 items/12 checks; audit-visual 0 findings; 11 faces, 3 background systems, 5 type systems, 10 cards, 6 assets, 0 duplicates, 0 overflow, 0 console errors at 1440 and 390; card rectangles unique at 1100 and 720 as well; 1899 carries the counter-image tag and the tablist switches orientation."
+}

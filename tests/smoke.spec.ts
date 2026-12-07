@@ -103,3 +103,35 @@ test('landing: no horizontal overflow at desktop and mobile widths', async ({ pa
     expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(2);
   }
 });
+
+test('editorial: responsive report loads, cards render, tabs work', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error' && !message.text().includes('favicon')) {
+      errors.push(message.text());
+    }
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.goto('/examples/editorial/');
+  await expect(page.locator('h1')).toContainText('图像的证词');
+  await expect(page.locator('[data-card]')).toHaveCount(10);
+  await expect(page.locator('[data-bg-system]')).toHaveCount(6);
+
+  await page.locator('#tab-1543').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#tab-1843')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-panel-year]')).toHaveText('1843');
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.reload();
+    await expect(page.locator('h1')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, `editorial horizontal overflow at ${width}px`).toBeLessThanOrEqual(2);
+  }
+
+  expect(errors).toEqual([]);
+});

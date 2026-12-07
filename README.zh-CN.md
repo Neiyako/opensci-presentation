@@ -1,20 +1,21 @@
 # OpenSci Presentation
 
-**面向科研、工程与产品叙事的开源 AI 原生演示设计系统。**
+**面向科研、工程与产品叙事的开源 AI 原生演示与编辑设计系统。**
 
 [English](README.md) · [安装](docs/zh-CN/install.md) · [使用](docs/zh-CN/usage.md) · [技能索引](docs/zh-CN/skills-index.md) · [验收记录](docs/zh-CN/qa-results.md)
 
 ![OpenSci Presentation 首页](assets/previews/landing.webp)
 
-OpenSci Presentation 不是一套更漂亮的 PPT 模板，而是一条能跑通的流水线：先从主张与证据出发，为内容找到属于它的视觉世界，再把演示当作真正的前端项目来构建——固定 1600×900 画布、有目的的动效、可用的交互、离线构建，以及真实浏览器验收。
+OpenSci Presentation 不是一套更漂亮的 PPT 模板，而是一条能跑通的流水线：先从主张与证据出发，为内容找到属于它的视觉世界，再把作品当作真正的前端项目来构建——固定 1600×900 画布或响应式滚动文档、有目的的动效、可用的交互、离线构建，以及真实浏览器验收。
 
-它以 Agent Skill（1 个主技能 + 21 个子技能）和可运行的 Vite 项目两种形态发布，并附带三套完整的标杆案例。
+它以 Agent Skill（1 个主技能 + 21 个子技能）和可运行的 Vite 项目两种形态发布，并附带三套完整的标杆案例和一份响应式编辑报告。
 
 ## 包含什么
 
 - **22 个技能**——主技能负责编排；子技能分别处理内容分析、叙事、艺术指导、风格选择与轮换、设计语言、字体、色彩、版式、科学可视化、图示、3D、信息图、素材、动效、交互、导航、前端工程、无障碍、视觉验收与交付。
 - **参考库**——15 种深度视觉风格 + 30 张风格配方（70/22/8 色板、英文提示词、融合对与轮换手册）、30 种版式、20 套配色、15 组多语言字体配对、20 个图表案例、25 种动效、25 种交互、12 种图示结构、10 种 3D 场景，以及验收量表与工程说明。按需读取，不一次性塞进上下文。
 - **演示引擎**——固定画布自适应缩放、分层转场、幻灯片生命周期与资源释放、总览、讲者备注、计时器、演讲者窗口、hash 路由、打印 / PDF 模式。
+- **编辑视觉引擎**——一套共享契约与审计工具：2–3 套背景系统、5–15 种字体、3–5 套字色系统、内容驱动的卡片差异与一次性授权素材；支持两种产物模式：固定画布 deck 与响应式 report。
 - **三套完整案例**——每一页都是真实 DOM，每个图表与 3D 场景都是真实代码，每个交互都能用。
 
 ## 三套标杆案例
@@ -33,6 +34,14 @@ OpenSci Presentation 不是一套更漂亮的 PPT 模板，而是一条能跑通
 | --- | --- | --- |
 | ![科研数据图版](assets/previews/scientific-data.webp) | ![机器人硬件爆炸图](assets/previews/robotics-hardware.webp) | ![产品知识图谱](assets/previews/product-insight.webp) |
 
+## 编辑报告
+
+`examples/editorial/` 不是一套 deck，而是一份可滚动的响应式视觉论文——《图像的证词》——也是第一个以 `report` 模式构建的产物：桌面与手机版式都是一等公民，没有固定画布，也没有移动端例外。
+
+它在根元素上声明构图：三套背景系统、五套字色系统与实际字体数量。构建计算 11 个字体家族、5 套字色系统、10 张卡片和 6 张档案图版；拉丁字体随包分发，三款中文使用 macOS 系统字体回退。每张图版只使用一次，来源、许可、sha256 与评分记录在 `examples/editorial/assets.manifest.json`。浏览器审计在 1440×1000 与 390×844 下通过：0 重复卡片、0 水平溢出、0 控制台错误。
+
+引擎契约见 [`references/visual-engine/README.md`](references/visual-engine/README.md)，完整构建记录见 [`examples/editorial/DESIGN-NOTES.md`](examples/editorial/DESIGN-NOTES.md)。
+
 ## 快速开始
 
 ```bash
@@ -45,14 +54,17 @@ npm run dev
 - `http://127.0.0.1:5173/examples/scientific/`
 - `http://127.0.0.1:5173/examples/robotics/`
 - `http://127.0.0.1:5173/examples/product/`
+- `http://127.0.0.1:5173/examples/editorial/`
 
 检查与验收：
 
 ```bash
-npm run check    # TypeScript + 技能 frontmatter/目录/占位符检查
-npm run test     # Playwright 冒烟测试
-npm run qa       # 逐页截图、溢出、控制台/网络、交互断言
-npm run build    # 静态构建到 dist/
+npm run check         # TypeScript + 技能 frontmatter/目录/占位符检查
+npm run test          # Playwright 冒烟测试
+npm run qa            # 逐页截图、溢出、控制台/网络、交互断言
+npm run audit:assets  # 静态校验全部案例的素材清单
+npm run audit:visual  # 编辑报告的浏览器审计（需 dev server 运行）
+npm run build         # 静态构建到 dist/
 ```
 
 安装为 Agent Skill：
@@ -90,10 +102,10 @@ npm run serve
 ```
 SKILL.md                  主技能：路由与硬规则
 skills/                   21 个子技能
-references/               视觉风格、版式、配色、图表、验收……
+references/               视觉风格、版式、配色、图表、验收、视觉引擎……
 design-system/            设计 token、字体、主题、材质、网格
 engine/src/               演示引擎、转场、图表、3D、演讲者窗口
-examples/                 三套标杆案例
+examples/                 标杆案例、一份响应式编辑报告与其他示例入口
 assets/previews/          首页使用的真实构建截图
 scripts/                  截图、交互测试、项目检查、安装脚本
 tests/                    Playwright 冒烟测试
@@ -106,6 +118,7 @@ docs/                     安装、使用、技能、架构、验收、许可
 - 实测、模拟、设计、假设、缺失是不同状态，必须分别命名。
 - 没有经过视觉复核的页面，不叫完成。
 - 检查失败就报 `FAIL` 或 `NOT_RUN`，不用平均分掩盖。
+- 每份素材只使用一次，来源、许可、sha256 与评分记录在该作品的 manifest 中。
 - 不打包任何商业版权素材。见[许可与致谢](docs/zh-CN/attributions.md)。
 
 ## 文档

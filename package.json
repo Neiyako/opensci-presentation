@@ -1,9 +1,9 @@
 {
   "name": "opensci-presentation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "OpenSci Presentation — an AI-native art direction and frontend presentation system",
+  "description": "OpenSci Presentation — an AI-native art direction and frontend presentation system for decks and responsive editorial reports",
   "license": "MIT",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
@@ -14,8 +14,10 @@
     "shots": "node scripts/shots.mjs",
     "atlas": "node scripts/build-style-atlas.mjs",
     "atlas:assets": "node scripts/fetch-style-atlas-assets.mjs",
+    "audit:assets": "node scripts/check-assets.mjs --all",
+    "audit:visual": "node scripts/audit-visual.mjs --url http://127.0.0.1:5173/examples/editorial/ --name editorial --require-manifest examples/editorial/assets.manifest.json",
     "test": "playwright test",
-    "check": "tsc --noEmit && node scripts/check-project.mjs && node scripts/build-style-atlas.mjs --check && node scripts/fetch-style-atlas-assets.mjs --check",
+    "check": "tsc --noEmit && node scripts/check-project.mjs && node scripts/check-assets.mjs --all && node scripts/build-style-atlas.mjs --check && node scripts/fetch-style-atlas-assets.mjs --check",
     "verify": "npm run check && npm run test && npm run build",
     "install:skills": "bash scripts/install-skills.sh"
   },

@@ -1,0 +1,207 @@
+{
+  "version": "1.0.0",
+  "work": "editorial",
+  "styleProfile": {
+    "primaryStyle": "archival-scientific-plate",
+    "secondaryStyle": "cyanotype-editorial",
+    "palette": [
+      "#0f2a33",
+      "#f1e8d6",
+      "#b23a2e",
+      "#c98a2e",
+      "#1f5f8a"
+    ],
+    "material": "paper fiber + cyanotype grain + ink rule",
+    "light": "raking museum light",
+    "imageLanguage": "archival plates, specimen crops, scroll fragments, one painterly closing",
+    "composition": "asymmetric editorial register with bento and rail",
+    "rules": [
+      "no contemporary stock photos",
+      "no 3D renders",
+      "no filters on evidence",
+      "one use per binary"
+    ]
+  },
+  "items": [
+    {
+      "id": "atkins-cyanotype",
+      "file": "assets/cyanotype-atkins.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anna_Atkins_Cystoseira_granulata.jpg",
+      "originalName": "Anna Atkins Cystoseira granulata.jpg",
+      "topic": "botanical cyanotype — marine algae",
+      "style": "cyanotype photogram, 1843 plate",
+      "dominantColor": "#2e6d96",
+      "width": 900,
+      "height": 1199,
+      "license": "Public domain",
+      "author": "Anna Atkins",
+      "credit": "Anna Atkins, Photographs of British Algae: Cyanotype Impressions (1843), cyanotype; public domain, Wikimedia Commons.",
+      "hash": "sha256:219517e118565f0d32da794a85a49f1266e32ed6285033202be92ebf037670dc",
+      "score": {
+        "relevance": 29,
+        "style": 24,
+        "color": 19,
+        "composition": 14,
+        "quality": 9,
+        "total": 95
+      },
+      "usage": {
+        "location": "hero.art-window",
+        "purpose": "opening plate: cyanotype shows nature leaving its own outline on sensitized paper",
+        "role": "hero-visual",
+        "status": "verified"
+      },
+      "alt": "蓝晒图版：深蓝色底上，一株藻类的白色枝叶轮廓自下而上展开。"
+    },
+    {
+      "id": "ficus-herbarium",
+      "file": "assets/herbarium-ficus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ficus_retusa_herbarium_sheet.jpg",
+      "originalName": "Ficus retusa herbarium sheet.jpg",
+      "topic": "herbarium sheet — Ficus retusa",
+      "style": "archival herbarium specimen mount",
+      "dominantColor": "#b7a684",
+      "width": 900,
+      "height": 1579,
+      "license": "CC0",
+      "author": "Naturalis Biodiversity Center",
+      "credit": "Ficus retusa herbarium sheet, Naturalis Biodiversity Center (GBIF occurrence 2513917358), CC0, Wikimedia Commons.",
+      "hash": "sha256:05531b40a587941cc286a22b467a401533adf99605b06b32036bdc9122dabf1f",
+      "score": {
+        "relevance": 27,
+        "style": 24,
+        "color": 18,
+        "composition": 13,
+        "quality": 9,
+        "total": 91
+      },
+      "usage": {
+        "location": "regimes.specimen.plate",
+        "purpose": "specimen card: shows how a living plant is flattened, numbered and archived as a plane",
+        "role": "evidence",
+        "status": "verified"
+      },
+      "alt": "榕属植物标本页：叶片被压平固定在米色台纸上，右下角贴有采集标签。"
+    },
+    {
+      "id": "back-muscles-atlas",
+      "file": "assets/anatomical-plate.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anatomical_illustration_showing_muscles_of_the_back_Wellcome_L0046737.jpg",
+      "originalName": "Anatomical illustration showing muscles of the back Wellcome L0046737.jpg",
+      "topic": "anatomical illustration — muscles of the back",
+      "style": "engraved anatomical plate",
+      "dominantColor": "#c9c4b6",
+      "width": 900,
+      "height": 1350,
+      "license": "CC BY 4.0",
+      "author": "Unknown",
+      "credit": "Anatomical illustration showing muscles of the back, Wellcome Collection L0046737, CC BY 4.0, Wikimedia Commons.",
+      "hash": "sha256:3d7a5e1fa0220d62e42c4df72241bcad27a08e20983fbd561d7a808115c7269e",
+      "score": {
+        "relevance": 28,
+        "style": 23,
+        "color": 17,
+        "composition": 14,
+        "quality": 9,
+        "total": 91
+      },
+      "usage": {
+        "location": "regimes.atlas.plate",
+        "purpose": "atlas card: shows the body opened into named layers with a landscape placed behind it",
+        "role": "evidence",
+        "status": "verified"
+      },
+      "alt": "背部肌肉解剖图版：人体背身立于台座上，皮肤翻开露出肌肉层次，背景是风景。"
+    },
+    {
+      "id": "capybara-engraving",
+      "file": "assets/natural-history-engraving.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Capivard_at_the_foot_of_a_Bananier%22_LCCN2003663628.jpg",
+      "originalName": "\"Capivard at the foot of a Bananier\" LCCN2003663628.jpg",
+      "topic": "natural-history book engraving — capybara and banana tree",
+      "style": "book engraving on printed page",
+      "dominantColor": "#c3b89d",
+      "width": 900,
+      "height": 1223,
+      "license": "Public domain",
+      "author": "Unknown",
+      "credit": "“A Capivard or Water Hog at the foot of a Bananier”, Library of Congress PPOC, public domain, Wikimedia Commons.",
+      "hash": "sha256:567989dc655dc41102907d3af03007d06f62d18464bc4c164bff8c77db1a7e3e",
+      "score": {
+        "relevance": 27,
+        "style": 24,
+        "color": 18,
+        "composition": 13,
+        "quality": 9,
+        "total": 91
+      },
+      "usage": {
+        "location": "regimes.print.plate",
+        "purpose": "print card illustration: shows an observation leaving the field for a reproducible book page",
+        "role": "card-illustration",
+        "status": "verified"
+      },
+      "alt": "书页版画：香蕉树下的水豚，左侧为图版，右侧为印刷文字。"
+    },
+    {
+      "id": "zhang-yin-landscape",
+      "file": "assets/ink-landscape.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhang_Yin_-_Landscape_,_Chinese_hanging_scroll_painting,_ink_and_colour_on_silk,_99_x_34cm.jpg",
+      "originalName": "Zhang Yin - Landscape, Chinese hanging scroll painting, ink and colour on silk, 99 x 34cm.jpg",
+      "topic": "Chinese hanging-scroll landscape",
+      "style": "ink and colour on silk",
+      "dominantColor": "#9b8f72",
+      "width": 900,
+      "height": 600,
+      "license": "Public domain",
+      "author": "Zhang Yin (attributed)",
+      "credit": "Attributed to Zhang Yin, Landscape, hanging scroll, ink and colour on silk, 99 × 34 cm, public domain, Wikimedia Commons.",
+      "hash": "sha256:9fa18cdd10f106e76fabc57b4e8dc1699ff9dc2b977a8a95abd9de01cf77fe2d",
+      "score": {
+        "relevance": 26,
+        "style": 23,
+        "color": 18,
+        "composition": 14,
+        "quality": 9,
+        "total": 90
+      },
+      "usage": {
+        "location": "regimes.landscape.scroll",
+        "purpose": "landscape card: presents a second viewing contract organised by path and time",
+        "role": "evidence",
+        "status": "verified"
+      },
+      "alt": "水墨设色立轴山水：山峰、树木与坡岸沿纵向展开，上方有题跋。"
+    },
+    {
+      "id": "monet-waterlily-detail",
+      "file": "assets/monet-waterlily.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Detail_of_%22The_Water-Lily_Pond%22_by_Claude_Monet_02.jpg",
+      "originalName": "Detail of \"The Water-Lily Pond\" by Claude Monet 02.jpg",
+      "topic": "impressionist painting detail — water-lily pond",
+      "style": "impressionist oil painting",
+      "dominantColor": "#8a9b7a",
+      "width": 900,
+      "height": 600,
+      "license": "Public domain",
+      "author": "Kritzolina",
+      "credit": "Claude Monet, The Water-Lily Pond (detail), photo by Kritzolina, public domain, Wikimedia Commons.",
+      "hash": "sha256:edd160e4753ff2c8ef65c9c774f06c61870f3883575ca6f6c311d3b61f31d2a2",
+      "score": {
+        "relevance": 25,
+        "style": 22,
+        "color": 19,
+        "composition": 14,
+        "quality": 9,
+        "total": 89
+      },
+      "usage": {
+        "location": "close.circle-window",
+        "purpose": "closing transition: light and air instead of a measurable structure",
+        "role": "transition",
+        "status": "verified"
+      },
+      "alt": "莫奈《睡莲池》局部：绿、紫与粉色笔触交错的水面。"
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "generatedAt": "2026-12-07T12:02:21.465Z",
+  "tool": "scripts/audit-visual.mjs",
+  "url": "http://127.0.0.1:5173/examples/editorial/",
+  "name": "editorial",
+  "artifact": "report",
+  "viewports": {
+    "desktop": "1440x1000",
+    "mobile": "390x844"
+  },
+  "warnOnly": false,
+  "verdict": "PASS",
+  "findings": [],
+  "metrics": {
+    "root": {
+      "artifact": "report",
+      "bgSystems": "salt-paper,cyanotype-night,observatory-ink",
+      "typeSystems": "ink-on-paper,chalk-on-cyan,ochre-annotation,ivory-on-noir,vermillion-emphasis",
+      "fontCount": "11",
+      "title": "图像的证词 · 科学图像如何把自然变成可读的对象"
+    },
+    "backgrounds": {
+      "declared": [
+        "salt-paper",
+        "cyanotype-night",
+        "observatory-ink"
+      ],
+      "rendered": [
+        "cyanotype-night",
+        "salt-paper",
+        "observatory-ink"
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "id": "cyanotype-night",
+          "gradientCount": 5,
+          "backgroundImage": "radial-gradient(58% 46% at 82% 12%, rgba(94, 196, 216, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(72% 58% at 12% 88%, rgba(28, 38, 74, 0.55), rgba(0, 0, 0, 0) 72%), radial-gradient(20% 20% at 18% 76%, rgba(201, 138, 46, 0.1), rgba(0, 0, 0, 0) 72%), conic-gradient(from 205deg at 62% 58%, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0) 68%, rgba(94, 196, 216, 0.07) 76%, rgba(0, 0, 0, 0) 84%), linear-gradient(168deg, rgb(15, 42, 51) 0%, rgb(18, 58, 71) 100%)",
+          "backgroundColor": "rgb(15, 42, 51)",
+          "filter": "none",
+          "visible": true
+        },
+        {
+          "index": 1,
+          "id": "salt-paper",
+          "gradientCount": 4,
+          "backgroundImage": "radial-gradient(52% 40% at 16% 8%, rgba(201, 138, 46, 0.28), rgba(0, 0, 0, 0) 62%), radial-gradient(68% 54% at 88% 94%, rgba(15, 42, 51, 0.1), rgba(0, 0, 0, 0) 70%), linear-gradient(112deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 58%, rgba(15, 42, 51, 0.06) 58%, rgba(15, 42, 51, 0.06) 100%), linear-gradient(rgb(241, 232, 214) 0%, rgb(228, 212, 180) 100%)",
+          "backgroundColor": "rgb(241, 232, 214)",
+          "filter": "none",
+          "visible": true
+        },
+        {
+          "index": 2,
+          "id": "observatory-ink",
+          "gradientCount": 4,
+          "backgroundImage": "radial-gradient(32% 32% at 74% 14%, rgba(201, 138, 46, 0.18), rgba(0, 0, 0, 0) 68%), radial-gradient(78% 68% at 16% 94%, rgba(94, 196, 216, 0.07), rgba(0, 0, 0, 0) 74%), repeating-conic-gradient(at 74% 14%, color(srgb 0.909804 0.87451 0.788235 / 0.05) 0deg, color(srgb 0.909804 0.87451 0.788235 / 0.05) 0.6deg, rgba(0, 0, 0, 0) 0.6deg, rgba(0, 0, 0, 0) 6deg), linear-gradient(200deg, rgb(11, 14, 20) 0%, rgb(19, 26, 38) 100%)",
+          "backgroundColor": "rgb(11, 14, 20)",
+          "filter": "none",
+          "visible": true
+        },
+        {
+          "index": 3,
+          "id": "salt-paper",
+          "gradientCount": 4,
+          "backgroundImage": "radial-gradient(52% 40% at 16% 8%, rgba(201, 138, 46, 0.28), rgba(0, 0, 0, 0) 62%), radial-gradient(68% 54% at 88% 94%, rgba(15, 42, 51, 0.1), rgba(0, 0, 0, 0) 70%), linear-gradient(112deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 58%, rgba(15, 42, 51, 0.06) 58%, rgba(15, 42, 51, 0.06) 100%), linear-gradient(rgb(241, 232, 214) 0%, rgb(228, 212, 180) 100%)",
+          "backgroundColor": "rgb(241, 232, 214)",
+          "filter": "none",
+          "visible": true
+        },
+        {
+          "index": 4,
+          "id": "salt-paper",
+          "gradientCount": 4,
+          "backgroundImage": "radial-gradient(52% 40% at 16% 8%, rgba(201, 138, 46, 0.28), rgba(0, 0, 0, 0) 62%), radial-gradient(68% 54% at 88% 94%, rgba(15, 42, 51, 0.1), rgba(0, 0, 0, 0) 70%), linear-gradient(112deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 58%, rgba(15, 42, 51, 0.06) 58%, rgba(15, 42, 51, 0.06) 100%), linear-gradient(rgb(241, 232, 214) 0%, rgb(228, 212, 180) 100%)",
+          "backgroundColor": "rgb(241, 232, 214)",
+          "filter": "none",
+          "visible": true
+        },
+        {
+          "index": 5,
+          "id": "cyanotype-night",
+          "gradientCount": 5,
+          "backgroundImage": "radial-gradient(58% 46% at 82% 12%, rgba(94, 196, 216, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(72% 58% at 12% 88%, rgba(28, 38, 74, 0.55), rgba(0, 0, 0, 0) 72%), radial-gradient(20% 20% at 18% 76%, rgba(201, 138, 46, 0.1), rgba(0, 0, 0, 0) 72%), conic-gradient(from 205deg at 62% 58%, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0) 68%, rgba(94, 196, 216, 0.07) 76%, rgba(0, 0, 0, 0) 84%), linear-gradient(168deg, rgb(15, 42, 51) 0%, rgb(18, 58, 71) 100%)",
+          "backgroundColor": "rgb(15, 42, 51)",
+          "filter": "none",
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "faceCount": 11,
+      "declaredCount": "11",
+      "faces": [
+        {
+          "family": "IBM Plex Mono",
+          "count": 28,
+          "samples": [
+            "PLATE 001",
+            "PUBLIC DOMAIN",
+            "SCROLL ↓"
+          ]
+        },
+        {
+          "family": "Newsreader",
+          "count": 17,
+          "samples": [
+            "科学图像如何把自然变成可读的对象",
+            "在摄影成为默认证据之前，自然通过标本、解剖图与铜版画被看见；蓝晒则让植物直接在感",
+            "图版不是自然的复印件。"
+          ]
+        },
+        {
+          "family": "Archivo",
+          "count": 17,
+          "samples": [
+            "Design demo",
+            "题记 / PRELUDE",
+            "WORKING TERMS / 三个词"
+          ]
+        },
+        {
+          "family": "Songti SC",
+          "count": 14,
+          "samples": [
+            "图像的证词",
+            "自然不是被发现的，而是被描绘出来的。",
+            "编注 这里的“语法”指图像的构图、尺度、标注与复制方式，而不是语言学意义上的语法"
+          ]
+        },
+        {
+          "family": "PingFang SC",
+          "count": 13,
+          "samples": [
+            "题记",
+            "四种语法",
+            "时间线"
+          ]
+        },
+        {
+          "family": "Inter",
+          "count": 6,
+          "samples": [
+            "跳到正文",
+            "下列四张图版来自不同年代与制度，却共同说明：图像不是自然的透明窗口。每张卡片只保",
+            "解剖图版把不可见的内部分解为可命名的层次。为了让结构可读，它必须选择一种姿态、一"
+          ]
+        },
+        {
+          "family": "Fraunces",
+          "count": 5,
+          "samples": [
+            "图像的证词",
+            "同一自然，四种语法。",
+            "1543"
+          ]
+        },
+        {
+          "family": "Caveat",
+          "count": 3,
+          "samples": [
+            "fig. 001 — the plate before the photogra",
+            "look, then name.",
+            "look again."
+          ]
+        },
+        {
+          "family": "Space Grotesk",
+          "count": 2,
+          "samples": [
+            "OPENSCI · VISUAL ESSAY",
+            "/ 001"
+          ]
+        },
+        {
+          "family": "Source Serif 4",
+          "count": 1,
+          "samples": [
+            "它是一种让自然变得可读的语法：选择、压平、编号、放大，然后把世界放进一个可以再次"
+          ]
+        },
+        {
+          "family": "Kaiti SC",
+          "count": 1,
+          "samples": [
+            "先看，再命名。"
+          ]
+        }
+      ],
+      "documents": {
+        "entryCount": 41,
+        "statuses": {
+          "unloaded": 32,
+          "loaded": 9
+        },
+        "families": [
+          "Archivo Variable",
+          "Caveat Variable",
+          "Comic Neue",
+          "Fraunces Variable",
+          "IBM Plex Mono",
+          "Inter Variable",
+          "Newsreader Variable",
+          "Source Serif 4 Variable",
+          "Space Grotesk Variable"
+        ]
+      },
+      "checks": {
+        "IBM Plex Mono": true,
+        "Newsreader": true,
+        "Archivo": true,
+        "Songti SC": true,
+        "PingFang SC": true,
+        "Inter": true,
+        "Fraunces": true,
+        "Caveat": true,
+        "Space Grotesk": true,
+        "Source Serif 4": true,
+        "Kaiti SC": true
+      }
+    },
+    "typeSystems": {
+      "declared": [
+        "ink-on-paper",
+        "chalk-on-cyan",
+        "ochre-annotation",
+        "ivory-on-noir",
+        "vermillion-emphasis"
+      ],
+      "used": [
+        "chalk-on-cyan",
+        "ink-on-paper",
+        "vermillion-emphasis",
+        "ochre-annotation",
+        "ivory-on-noir"
+      ],
+      "allIds": [
+        "chalk-on-cyan",
+        "ink-on-paper",
+        "vermillion-emphasis",
+        "ochre-annotation",
+        "ivory-on-noir"
+      ]
+    },
+    "body": {
+      "candidateCount": 17,
+      "sampled": 17,
+      "threshold": 16,
+      "sizeFailures": 0,
+      "contrastFailures": 0,
+      "contrastUncomputable": 0,
+      "samples": [
+        {
+          "tag": "p",
+          "cls": "hero-sub f-editorial",
+          "text": "科学图像如何把自然变成可读的对象",
+          "fontSize": 24,
+          "lineHeight": "38.4px",
+          "color": "rgb(223, 234, 236)",
+          "background": "rgb(15, 42, 51)",
+          "contrast": 12.23,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "standfirst f-editorial",
+          "text": "在摄影成为默认证据之前，自然通过标本、解剖图与铜版画被看见；蓝晒则让植物直接在感光纸上留下轮廓。",
+          "fontSize": 18,
+          "lineHeight": "33.3px",
+          "color": "rgb(198, 212, 214)",
+          "background": "rgb(15, 42, 51)",
+          "contrast": 9.85,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "s-statement f-quote",
+          "text": "它是一种让自然变得可读的语法：选择、压平、编号、放大，然后把世界放进一个可以再次找到的位置。",
+          "fontSize": 30,
+          "lineHeight": "45px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "s-body",
+          "text": "我们习惯把科学图像当作证据。但一张图版首先是一个决定：什么被保留，什么被裁掉，什么被画在中心，什",
+          "fontSize": 17.5,
+          "lineHeight": "31.5px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "sec-intro",
+          "text": "下列四张图版来自不同年代与制度，却共同说明：图像不是自然的透明窗口。每张卡片只保留一个观看契约。",
+          "fontSize": 18,
+          "lineHeight": "33.3px",
+          "color": "rgb(242, 239, 230)",
+          "background": "rgb(11, 14, 20)",
+          "contrast": 16.8,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "c-body",
+          "text": "一片叶子被压平、干燥、编号，贴上标签。标本页把“活着的植物”转换成可以归档、比较与再次调阅的对象",
+          "fontSize": 17,
+          "lineHeight": "30.6px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "c-body",
+          "text": "解剖图版把不可见的内部分解为可命名的层次。为了让结构可读，它必须选择一种姿态、一种光线、一种背景",
+          "fontSize": 17,
+          "lineHeight": "30.6px",
+          "color": "rgb(232, 223, 201)",
+          "background": "rgb(19, 26, 38)",
+          "contrast": 13.15,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "c-body",
+          "text": "铜版与木刻让图像离开现场，进入书页、期刊与旅行者的行李箱。复制扩大了受众，也把地方性的观察改写成",
+          "fontSize": 17,
+          "lineHeight": "30.6px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(243, 236, 220)",
+          "contrast": 14.28,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "c-body",
+          "text": "另一种传统不把自然压进格子，而把它放进可游走的路径。立轴的高度、留白与题跋，组织的是观看的时间，",
+          "fontSize": 17,
+          "lineHeight": "30.6px",
+          "color": "rgb(232, 223, 201)",
+          "background": "rgb(16, 24, 35)",
+          "contrast": 13.45,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "sec-intro",
+          "text": "选择三个年份，不是编年史，而是三种观看制度的切片。点击年份，查看它让什么变得可见、又把什么留在画",
+          "fontSize": 18,
+          "lineHeight": "33.3px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "text": "木刻解剖图把身体内部变成可重复教学的结构。",
+          "fontSize": 17.5,
+          "lineHeight": "32.375px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(247, 241, 226)",
+          "contrast": 14.91,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "text": "个体差异被平均化，活体的运动被固定为姿态。",
+          "fontSize": 17.5,
+          "lineHeight": "32.375px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(247, 241, 226)",
+          "contrast": 14.91,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "text": "记录形态、比例、位置与结构；让观察可复制、可比较、可教学。",
+          "fontSize": 18,
+          "lineHeight": "33.3px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "text": "替代测量；证明因果；呈现它没有拍到的尺度与时间。",
+          "fontSize": 18,
+          "lineHeight": "33.3px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "text": "把图像放回它的制作条件：谁画、为谁画、用什么技术、删掉了什么。",
+          "fontSize": 18,
+          "lineHeight": "33.3px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "big-line f-hero",
+          "text": "把图像当作证据之前，先问它是谁的证词。",
+          "fontSize": 49,
+          "lineHeight": "63.648px",
+          "color": "rgb(32, 29, 23)",
+          "background": "rgb(241, 232, 214)",
+          "contrast": 13.81,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "text": "图版让我们看见自然，也让我们看见自己选择如何看。下一次打开一张科学图像时，先找它的边框：边框之外",
+          "fontSize": 18,
+          "lineHeight": "34.2px",
+          "color": "rgb(211, 223, 225)",
+          "background": "rgb(15, 42, 51)",
+          "contrast": 11.01,
+          "belowSize": false,
+          "belowContrast": false
+        }
+      ],
+      "error": null
+    },
+    "cards": {
+      "desktop": {
+        "count": 10,
+        "shapes": [
+          "arch",
+          "ticket",
+          "cut-corner",
+          "square",
+          "circle-window",
+          "rule-only"
+        ],
+        "grids": [
+          "free",
+          "editorial",
+          "bento",
+          "rail"
+        ],
+        "duplicateGroups": 0,
+        "duplicateViolations": 0,
+        "spanOverlap": true,
+        "focal": {
+          "index": 3,
+          "kind": "image-fragment",
+          "shape": "square",
+          "area": 761275,
+          "contrast": 13.81,
+          "score": 10513204
+        },
+        "secondaryCount": 4,
+        "areaTie": false,
+        "kinds": {
+          "hero": 1,
+          "floating": 1,
+          "editorial": 2,
+          "image-fragment": 5,
+          "timeline": 1
+        }
+      },
+      "mobile": {
+        "count": 10,
+        "shapes": [
+          "arch",
+          "ticket",
+          "cut-corner",
+          "square",
+          "circle-window",
+          "rule-only"
+        ],
+        "grids": [
+          "free",
+          "editorial",
+          "bento",
+          "rail"
+        ],
+        "adjacentDuplicates": 0,
+        "duplicateGroups": 0
+      }
+    },
+    "images": {
+      "usageCount": 6,
+      "httpUsageCount": 6,
+      "uniqueUrls": 6,
+      "uniqueHashes": 6,
+      "broken": 0,
+      "missingAssetId": 0,
+      "duplicateUrls": [],
+      "duplicateHashes": [],
+      "resolutionFailures": [],
+      "resolutionWarnings": [],
+      "items": [
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": "atkins-cyanotype",
+          "url": "http://127.0.0.1:5173/examples/editorial/assets/cyanotype-atkins.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "900×1199",
+          "file": "examples/editorial/assets/cyanotype-atkins.webp",
+          "hash": "sha256:219517e118565f0d32da794a85a49f1266e32ed6285033202be92ebf037670dc",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": "ficus-herbarium",
+          "url": "http://127.0.0.1:5173/examples/editorial/assets/herbarium-ficus.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "900×1579",
+          "file": "examples/editorial/assets/herbarium-ficus.webp",
+          "hash": "sha256:05531b40a587941cc286a22b467a401533adf99605b06b32036bdc9122dabf1f",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": "back-muscles-atlas",
+          "url": "http://127.0.0.1:5173/examples/editorial/assets/anatomical-plate.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "900×1350",
+          "file": "examples/editorial/assets/anatomical-plate.webp",
+          "hash": "sha256:3d7a5e1fa0220d62e42c4df72241bcad27a08e20983fbd561d7a808115c7269e",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": "capybara-engraving",
+          "url": "http://127.0.0.1:5173/examples/editorial/assets/natural-history-engraving.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "900×1223",
+          "file": "examples/editorial/assets/natural-history-engraving.webp",
+          "hash": "sha256:567989dc655dc41102907d3af03007d06f62d18464bc4c164bff8c77db1a7e3e",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": "zhang-yin-landscape",
+          "url": "http://127.0.0.1:5173/examples/editorial/assets/ink-landscape.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "900×600",
+          "file": "examples/editorial/assets/ink-landscape.webp",
+          "hash": "sha256:9fa18cdd10f106e76fabc57b4e8dc1699ff9dc2b977a8a95abd9de01cf77fe2d",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": "monet-waterlily-detail",
+          "url": "http://127.0.0.1:5173/examples/editorial/assets/monet-waterlily.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "900×600",
+          "file": "examples/editorial/assets/monet-waterlily.webp",
+          "hash": "sha256:edd160e4753ff2c8ef65c9c774f06c61870f3883575ca6f6c311d3b61f31d2a2",
+          "remote": false,
+          "unresolved": null
+        }
+      ],
+      "manifest": {
+        "path": "examples/editorial/assets.manifest.json",
+        "itemCount": 6,
+        "usedIds": 6,
+        "unknown": 0,
+        "unused": 0
+      }
+    },
+    "overflow": {
+      "desktop": {
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "delta": 0,
+        "offenderCount": 0,
+        "offenders": [],
+        "error": null
+      },
+      "mobile": {
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "delta": 0,
+        "offenderCount": 0,
+        "offenders": [],
+        "error": null
+      },
+      "headings": {
+        "desktop": {
+          "checked": 12,
+          "clippedCount": 0,
+          "clipped": [],
+          "error": null
+        },
+        "mobile": {
+          "checked": 12,
+          "clippedCount": 0,
+          "clipped": [],
+          "error": null
+        }
+      }
+    },
+    "runtime": {
+      "desktop": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "timings": {
+          "fontsReady": true,
+          "imagesComplete": true,
+          "networkIdle": true
+        }
+      },
+      "mobile": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "timings": {
+          "fontsReady": true,
+          "imagesComplete": true,
+          "networkIdle": true
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "desktopFull": "qa/visual/editorial/desktop-full.png",
+    "desktopHero": "qa/visual/editorial/desktop-hero.png",
+    "desktopMid": "qa/visual/editorial/desktop-mid.png",
+    "desktopFooter": "qa/visual/editorial/desktop-footer.png",
+    "mobileFull": "qa/visual/editorial/mobile-full.png"
+  }
+}

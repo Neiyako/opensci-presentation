@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'node:path';
-import { cp } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { cp, mkdir } from 'node:fs/promises';
 
 const root = process.cwd();
 
@@ -15,6 +15,12 @@ const SKILL_BUNDLE = [
   'docs',
 ];
 
+const WORK_EVIDENCE = [
+  'examples/editorial/assets.manifest.json',
+  'examples/editorial/assets/ATTRIBUTION.md',
+  'examples/editorial/DESIGN-NOTES.md',
+];
+
 export default defineConfig({
   base: './',
   plugins: [
@@ -24,9 +30,11 @@ export default defineConfig({
       async closeBundle() {
         const out = resolve(root, 'dist');
         await Promise.all(
-          SKILL_BUNDLE.map((item) =>
-            cp(resolve(root, item), resolve(out, item), { recursive: true }),
-          ),
+          [...SKILL_BUNDLE, ...WORK_EVIDENCE].map(async (item) => {
+            const target = resolve(out, item);
+            await mkdir(dirname(target), { recursive: true });
+            return cp(resolve(root, item), target, { recursive: true });
+          }),
         );
       },
     },
@@ -41,6 +49,7 @@ export default defineConfig({
         scientific: resolve(root, 'examples/scientific/index.html'),
         robotics: resolve(root, 'examples/robotics/index.html'),
         product: resolve(root, 'examples/product/index.html'),
+        editorial: resolve(root, 'examples/editorial/index.html'),
         presenter: resolve(root, 'presenter.html'),
       },
     },

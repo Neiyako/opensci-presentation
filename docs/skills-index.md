@@ -61,7 +61,7 @@ Skills load these on demand; they are not all read at once.
 | Path | Contents |
 | --- | --- |
 | `references/visual-styles/` | 15 style families with palettes, type, materials and motion |
-| `references/style-atlas/` | 30 compact style recipes (70/22/8 palettes, prompt words, fusion pairs), rotation playbook, generated CSS, visual preview and 30 public-domain reference images |
+| `references/style-atlas/` | 30 compact style recipes (70/22/8 palettes, prompt words, fusion pairs), rotation playbook, generated CSS, visual preview and 30 openly licensed (PD/CC) reference images |
 | `references/layout-patterns/` | 30 layout patterns + composition rules |
 | `references/color-palettes/` | 20 palettes with tonal scales and data-series colors |
 | `references/typography/` | 15 multilingual pairings + CJK typesetting |
@@ -74,12 +74,16 @@ Skills load these on demand; they are not all read at once.
 | `references/qa/` | 100-point rubric and delivery checklist |
 | `references/frontend-engineering/` | Runtime architecture, performance/offline, accessibility |
 | `references/visual-assets/` | Sources, licenses, attribution |
+| `references/visual-engine/` | Editorial visual engine contract: artifact modes, background/type systems, card grammar, asset curation, audit hooks |
+
+Eight skills encode that engine: `presentation-director` (mode choice and release gate), `art-direction` (Visual Style Profile), `design-language` (background and type systems), `typography` (5–15 roles and font-color systems), `style-atlas` (style families and rotation), `layout-engine` (card grammar and variance), `visual-assets` (manifest, scoring, uniqueness) and `visual-qa` (audits and browser evidence).
 
 ## Routing examples
 
 | Request | Route |
 | --- | --- |
 | “把这篇论文做成 10 分钟报告” | director → content-analysis → storytelling → art-direction → … |
+| “把这份调研做成可滚动的网页报告，手机上也要能读” | presentation-director (report mode) → art-direction → design-language → typography/layout-engine → visual-assets (manifest) → visual-qa (audit:assets / audit:visual) |
 | “这页太空了” | layout-engine → color-design (field) → visual-assets if needed |
 | “图表看着不诚实” | scientific-visualization (integrity) → layout-engine |
 | “加一个能点的图谱” | interaction-design → image/diagram engineering → accessibility → visual-qa |

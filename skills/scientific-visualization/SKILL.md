@@ -58,7 +58,7 @@ Make research evidence legible and explorable without distorting it. Choose the 
 - Maps require a projection, scale bar, north arrow where relevant, and source. Schematic maps must say "schematic".
 - Interactive controls must not obscure the default insight; the initial state must already tell the story.
 - Any synthetic or demo dataset must be labeled in visible text, not only in code comments.
-- Exported figures keep vector quality when possible; raster exports must be at least 2x display size.
+- Exported figures keep vector quality when possible; raster exports must be at least 1.5× display size (2× recommended).
 
 ## Quality bar
 

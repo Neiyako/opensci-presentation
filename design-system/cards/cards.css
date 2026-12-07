@@ -1,0 +1,463 @@
+/* ve- cards — content-shaped modules (卡片语法).
+   Shapes are painted on ::before, never on the content box: clip variants
+   cannot clip text or focus rings. Padding is a four-sided contract so each
+   shape reserves the room its edge consumes.
+
+   Tokens (override per card or per section):
+     --ve-card-ink      text ink            --ve-card-surface  fill
+     --ve-card-radius   corner radius       --ve-card-rotation tilt
+   Base knobs:
+     --ve-card-pad / --ve-card-pad-block-start / --ve-card-pad-inline-end /
+     --ve-card-pad-block-end / --ve-card-pad-inline-start
+     --ve-card-cut, --ve-card-notch, --ve-card-span, --ve-card-span-row,
+     --ve-card-overlap
+
+   Swashes of the contract (README §4) are consumed as data- attributes for
+   the audit; ve- classes do the styling:
+     data-card, data-card-kind, data-shape, data-grid, data-span, data-overlap.
+
+   Commented usage:
+   <section class="ve-grid ve-grid--bento" data-grid="bento">
+     <article class="ve-card ve-card--floating ve-card--cut"
+              data-card data-card-kind="data" data-shape="cut-corner" data-span="7x3">...</article>
+     <article class="ve-card ve-card--span ve-card--ticket"
+              data-card data-card-kind="quote" data-shape="ticket" data-span="5x3">...</article>
+     <blockquote class="ve-card ve-card--rule ve-span--full"
+                 data-card data-card-kind="editorial" data-shape="rule-only">...</blockquote>
+   </section>
+*/
+
+/* Base ---------------------------------------------------------------------- */
+
+.ve-card {
+  --ve-card-ink: var(--ve-ink, var(--fg, #201d17));
+  --ve-card-surface: var(--ve-surface, var(--panel, #f7f2e6));
+  --ve-card-radius: var(--ve-radius, var(--radius-1, 2px));
+  --ve-card-rotation: var(--ve-tilt, 0deg);
+  --ve-card-border-color: var(--ve-border, var(--rule, color-mix(in srgb, var(--ve-card-ink) 24%, transparent)));
+  --ve-card-accent: var(--ve-accent, var(--accent, currentColor));
+  --ve-card-pad: var(--ve-pad, clamp(16px, 3.2%, 28px));
+  --ve-card-pad-block-start: var(--ve-card-pad);
+  --ve-card-pad-inline-end: var(--ve-card-pad);
+  --ve-card-pad-block-end: var(--ve-card-pad);
+  --ve-card-pad-inline-start: var(--ve-card-pad);
+  --ve-card-cut: var(--ve-cut, var(--cut-md, 22px));
+  --ve-card-notch: var(--ve-notch, var(--cut-sm, 14px));
+  --ve-card-gap: 10px;
+  --ve-card-span: 2;
+  --ve-card-span-row: 1;
+  --ve-card-overlap: 24px;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ve-card-gap);
+  min-inline-size: 0;
+  border-radius: var(--ve-card-radius);
+  padding-block-start: var(--ve-card-pad-block-start);
+  padding-inline-end: var(--ve-card-pad-inline-end);
+  padding-block-end: var(--ve-card-pad-block-end);
+  padding-inline-start: var(--ve-card-pad-inline-start);
+  color: var(--ve-card-ink);
+  transform: rotate(var(--ve-card-rotation));
+}
+
+/* Fill, border and shape live here; a clip-path on this layer can only eat
+   padding, never text. z-index -1 sits above the card background but under
+   all children because the card is isolated. */
+.ve-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ve-card-surface);
+  border: var(--ve-card-edge, 1px) solid var(--ve-card-border-color);
+  border-radius: var(--ve-card-radius);
+}
+
+.ve-card:focus-visible {
+  outline: var(--ve-focus-size, 2px) solid var(--ve-focus-color, var(--ve-card-accent));
+  outline-offset: var(--ve-focus-offset, 3px);
+}
+
+/* Placement variants -------------------------------------------------------- */
+
+/* Lifted module: hard drop shadow follows the painted silhouette (cut, arch,
+   ticket included), because it filters the whole card. */
+.ve-card--floating {
+  transform: translateY(var(--ve-card-shift-y, 0)) rotate(var(--ve-card-rotation));
+  filter: drop-shadow(
+    var(--ve-card-drop-x, 8px)
+    var(--ve-card-drop-y, 10px)
+    var(--ve-card-drop-blur, 0)
+    var(--ve-card-drop-color, rgba(20, 18, 14, 0.18))
+  );
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, ease);
+}
+
+.ve-card--floating:hover,
+.ve-card--floating:focus-within {
+  --ve-card-shift-y: calc(var(--ve-card-lift, 4px) * -1);
+}
+
+.ve-card--span {
+  grid-column: span var(--ve-card-span, 2);
+  grid-row: span var(--ve-card-span-row, 1);
+}
+
+.ve-card--overlap {
+  z-index: 2;
+  margin-block-start: calc(var(--ve-card-overlap, 24px) * -1);
+}
+
+/* Span helper classes for containers that prefer classes over data-span. */
+.ve-span--2 { grid-column: span 2; }
+.ve-span--3 { grid-column: span 3; }
+.ve-span--4 { grid-column: span 4; }
+.ve-span--5 { grid-column: span 5; }
+.ve-span--6 { grid-column: span 6; }
+.ve-span--full { grid-column: 1 / -1; }
+
+/* Shape variants (shape recipes, README §4) --------------------------------- */
+
+.ve-card--square,
+.ve-card[data-shape="square"] {
+  --ve-card-radius: 0px;
+}
+
+/* Cut corner: the clip runs on the paint layer; the diagonal is a raw cut
+   with no stroke, like sliced paper. Padding keeps text clear of the wedge. */
+.ve-card--cut,
+.ve-card[data-shape="cut-corner"] {
+  --ve-card-radius: 0px;
+  --ve-card-pad-inline-end: calc(var(--ve-card-cut) + 12px);
+}
+
+.ve-card--cut::before,
+.ve-card[data-shape="cut-corner"]::before {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ve-card-cut)) 0,
+    100% var(--ve-card-cut),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Arch: content starts below the shoulder; treat the upper half as a window. */
+.ve-card--arch,
+.ve-card[data-shape="arch"] {
+  --ve-card-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  --ve-card-pad-block-start: calc(var(--ve-card-pad) * 2);
+}
+
+/* Circle window: square by default; content sits in the inscribed square.
+   Keep content short and square-ish; percentages resolve against the card's
+   containing block (its grid area), so do not pair with justify-self shrink. */
+.ve-card--circle,
+.ve-card[data-shape="circle-window"] {
+  --ve-card-radius: 50%;
+  --ve-card-pad-block-start: max(var(--ve-card-pad), 15%);
+  --ve-card-pad-inline-end: max(var(--ve-card-pad), 15%);
+  --ve-card-pad-block-end: max(var(--ve-card-pad), 15%);
+  --ve-card-pad-inline-start: max(var(--ve-card-pad), 15%);
+  aspect-ratio: var(--ve-card-aspect, 1);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Ticket: two edge notches cut from the paint layer; padding clears them. */
+.ve-card--ticket,
+.ve-card[data-shape="ticket"] {
+  --ve-card-radius: 0px;
+  --ve-card-pad-inline-start: calc(var(--ve-card-notch) + 14px);
+  --ve-card-pad-inline-end: calc(var(--ve-card-notch) + 14px);
+}
+
+.ve-card--ticket::before,
+.ve-card[data-shape="ticket"]::before {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(50% - var(--ve-card-notch)),
+    calc(100% - var(--ve-card-notch)) 50%,
+    100% calc(50% + var(--ve-card-notch)),
+    100% 100%,
+    0 100%,
+    0 calc(50% + var(--ve-card-notch)),
+    var(--ve-card-notch) 50%,
+    0 calc(50% - var(--ve-card-notch))
+  );
+}
+
+/* Rule only: no fill, no border box; a 2 px accent rule carries the card. */
+.ve-card--rule,
+.ve-card[data-shape="rule-only"] {
+  --ve-card-radius: 0px;
+  border-block-start: 2px solid var(--ve-card-accent);
+}
+
+.ve-card--rule::before,
+.ve-card[data-shape="rule-only"]::before {
+  display: none;
+}
+
+/* Grid helper (网格) -------------------------------------------------------- */
+
+.ve-grid {
+  --ve-grid-cols: 12;
+  --ve-grid-gap-x: var(--ve-gap-x, clamp(16px, 2.2vw, var(--col-gap, 32px)));
+  --ve-grid-gap-y: var(--ve-gap-y, clamp(16px, 2.4vw, 40px));
+  --ve-grid-rule: var(--ve-rule-line, color-mix(in srgb, currentColor 26%, transparent));
+
+  display: grid;
+  grid-template-columns: repeat(var(--ve-grid-cols), minmax(0, 1fr));
+  gap: var(--ve-grid-gap-y) var(--ve-grid-gap-x);
+  align-items: start;
+  min-inline-size: 0;
+}
+
+.ve-grid > * {
+  min-inline-size: 0;
+}
+
+/* Editorial: roomy 12-column reading grid. Give each card its span with
+   data-span or .ve-span--* (a bare child occupies 1 of 12); start lines are
+   set by the work when a column break is wanted. No fixed template. */
+.ve-grid--editorial {
+  --ve-grid-gap-y: var(--ve-gap-y, clamp(32px, 4vw, 56px));
+}
+
+/* Bento (便当格): fixed row rhythm so mixed col x row spans tile as a mosaic.
+   align-items stays stretch; DOM order is kept (no dense packing) so visual
+   order equals reading order. */
+.ve-grid--bento {
+  --ve-grid-gap-x: var(--ve-gap-x, 16px);
+  --ve-grid-gap-y: var(--ve-gap-y, 16px);
+  grid-auto-rows: var(--ve-grid-row, 64px);
+  align-items: stretch;
+}
+
+/* Split: asymmetric two-column argument; stacks with a seam on mobile. */
+.ve-grid--split {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: stretch;
+}
+
+/* Rail (轨道): one step per column, active step widens. */
+.ve-grid--rail {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  border-block-start: 1px solid var(--ve-grid-rule);
+}
+
+.ve-grid--rail > * {
+  border-inline-start: 1px solid var(--ve-grid-rule);
+}
+
+/* ve- cards already carry their own padding; only plain children need the
+   rail inset, so the two paddings never stack. */
+.ve-grid--rail > *:not(.ve-card) {
+  padding-inline-start: var(--ve-rail-pad, clamp(14px, 1.6vw, 22px));
+}
+
+.ve-grid--rail > :first-child {
+  border-inline-start: 0;
+}
+
+.ve-grid--rail > [aria-current="step"] {
+  grid-column: span 2;
+  background: var(--ve-rail-active, color-mix(in srgb, var(--panel, #f7f2e6) 72%, transparent));
+}
+
+/* Free (自由构图): a 12 x 6 canvas for deliberate overlap. Position slots
+   with .ve-pos-a/b/c or override --ve-area per child. */
+.ve-grid--free {
+  grid-template-rows: repeat(6, minmax(56px, auto));
+  align-items: stretch;
+}
+
+.ve-grid--free > * {
+  min-block-size: 0;
+}
+
+.ve-pos-a { grid-area: var(--ve-area, 1 / 1 / 5 / 8); }
+.ve-pos-b { grid-area: var(--ve-area, 3 / 6 / 7 / 13); }
+.ve-pos-c { grid-area: var(--ve-area, 4 / 2 / 7 / 6); }
+
+/* data-span="CxR": C 2-12 columns, R 2-6 rows. Span 1 is the default. */
+.ve-grid--bento > [data-span^="2x"],
+.ve-grid--editorial > [data-span^="2x"] { grid-column: span 2; }
+.ve-grid--bento > [data-span^="3x"],
+.ve-grid--editorial > [data-span^="3x"] { grid-column: span 3; }
+.ve-grid--bento > [data-span^="4x"],
+.ve-grid--editorial > [data-span^="4x"] { grid-column: span 4; }
+.ve-grid--bento > [data-span^="5x"],
+.ve-grid--editorial > [data-span^="5x"] { grid-column: span 5; }
+.ve-grid--bento > [data-span^="6x"],
+.ve-grid--editorial > [data-span^="6x"] { grid-column: span 6; }
+.ve-grid--bento > [data-span^="7x"],
+.ve-grid--editorial > [data-span^="7x"] { grid-column: span 7; }
+.ve-grid--bento > [data-span^="8x"],
+.ve-grid--editorial > [data-span^="8x"] { grid-column: span 8; }
+.ve-grid--bento > [data-span^="9x"],
+.ve-grid--editorial > [data-span^="9x"] { grid-column: span 9; }
+.ve-grid--bento > [data-span^="10x"],
+.ve-grid--editorial > [data-span^="10x"] { grid-column: span 10; }
+.ve-grid--bento > [data-span^="11x"],
+.ve-grid--editorial > [data-span^="11x"] { grid-column: span 11; }
+.ve-grid--bento > [data-span^="12x"],
+.ve-grid--editorial > [data-span^="12x"] { grid-column: span 12; }
+
+.ve-grid--bento > [data-span$="x2"] { grid-row: span 2; }
+.ve-grid--bento > [data-span$="x3"] { grid-row: span 3; }
+.ve-grid--bento > [data-span$="x4"] { grid-row: span 4; }
+.ve-grid--bento > [data-span$="x5"] { grid-row: span 5; }
+.ve-grid--bento > [data-span$="x6"] { grid-row: span 6; }
+
+/* Responsive reflow --------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  /* Editorial -> one column, alternating 100 / 92 / 88 % widths (README §8). */
+  .ve-grid--editorial {
+    display: block;
+  }
+
+  .ve-grid--editorial > * {
+    inline-size: 100%;
+  }
+
+  .ve-grid--editorial > *:not(:last-child) {
+    margin-block-end: var(--ve-grid-gap-y);
+  }
+
+  .ve-grid--editorial > :nth-child(3n + 2) {
+    inline-size: 92%;
+    margin-inline-start: auto;
+  }
+
+  .ve-grid--editorial > :nth-child(3n + 3) {
+    inline-size: 88%;
+  }
+
+  /* Bento -> two columns; wide cards keep full width, rows grow with content. */
+  .ve-grid--bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(var(--ve-grid-row, 64px), auto);
+  }
+
+  .ve-grid--bento > [data-span],
+  .ve-grid--bento > .ve-card--span,
+  .ve-grid--bento > .ve-span--2,
+  .ve-grid--bento > .ve-span--3,
+  .ve-grid--bento > .ve-span--4,
+  .ve-grid--bento > .ve-span--5,
+  .ve-grid--bento > .ve-span--6,
+  .ve-grid--bento > .ve-span--full {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .ve-grid--bento > [data-span^="6x"],
+  .ve-grid--bento > [data-span^="7x"],
+  .ve-grid--bento > [data-span^="8x"],
+  .ve-grid--bento > [data-span^="9x"],
+  .ve-grid--bento > [data-span^="10x"],
+  .ve-grid--bento > [data-span^="11x"],
+  .ve-grid--bento > [data-span^="12x"],
+  .ve-grid--bento > .ve-span--5,
+  .ve-grid--bento > .ve-span--6,
+  .ve-grid--bento > .ve-span--full {
+    grid-column: 1 / -1;
+  }
+
+  /* Split -> stacked with a seam between the halves. */
+  .ve-grid--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ve-grid--split > * + * {
+    border-block-start: 1px solid var(--ve-grid-rule);
+    padding-block-start: var(--ve-grid-gap-y);
+  }
+
+  /* Rail -> vertical rail; the active step no longer widens. */
+  .ve-grid--rail {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ve-grid--rail > [aria-current="step"] {
+    grid-column: auto;
+  }
+
+  /* Free -> single column; explicit areas collapse to DOM order. */
+  .ve-grid--free {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .ve-grid--free .ve-pos-a,
+  .ve-grid--free .ve-pos-b,
+  .ve-grid--free .ve-pos-c {
+    grid-area: auto;
+  }
+
+  /* Overlap shrinks to the 8-24 px band allowed on mobile. */
+  .ve-card--overlap {
+    --ve-card-overlap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Bento -> one column; every third card breaks into the section gutter.
+     --ve-bleed must not exceed the parent section's inline padding. */
+  .ve-grid--bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .ve-grid--bento > [data-span],
+  .ve-grid--bento > .ve-card--span,
+  .ve-grid--bento > .ve-span--2,
+  .ve-grid--bento > .ve-span--3,
+  .ve-grid--bento > .ve-span--4,
+  .ve-grid--bento > .ve-span--5,
+  .ve-grid--bento > .ve-span--6,
+  .ve-grid--bento > .ve-span--full {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .ve-grid--bento > :nth-child(3n) {
+    margin-inline: calc(var(--ve-bleed, 16px) * -1);
+  }
+}
+
+/* Behaviour guards --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-card,
+  .ve-card--floating,
+  .ve-card--floating:hover,
+  .ve-card--floating:focus-within {
+    --ve-card-shift-y: 0px;
+    transition: none;
+  }
+}
+
+@media print {
+  .ve-card {
+    transform: none;
+    filter: none;
+    margin-block-start: 0;
+    break-inside: avoid;
+  }
+}

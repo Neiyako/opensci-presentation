@@ -1,6 +1,6 @@
 # QA Results
 
-Recorded 2026-12-06. This file summarizes evidence produced by `npm run qa` and `npm run test`; raw screenshots and JSON stay in `qa/` (git-ignored).
+Recorded 2026-12-06; editorial report audit added 2026-12-07. This file summarizes evidence produced by `npm run qa`, `npm run test`, `check-assets` and `audit-visual`; raw deck captures stay in `qa/` (git-ignored), visual audit evidence is written under `qa/visual/`.
 
 ## Verdict
 
@@ -33,7 +33,7 @@ Method: Playwright Chromium, viewport 1600×900, `reducedMotion: 'reduce'`, each
 | All | Overview opens | yes |
 | All | Notes open | yes |
 
-Navigation, overview, notes, hash restore and slide rendering are also covered by the Playwright smoke suite (8 tests passing).
+Navigation, overview, notes, hash restore and slide rendering are also covered by the Playwright smoke suite (9 tests passing).
 
 ## Decorative bleed
 
@@ -64,6 +64,22 @@ This distinction is encoded in `scripts/qa.mjs`: raw scroll extents are reported
 - No horizontal overflow at 1600, 1280, 820 and 390 px.
 - 0 console errors; screenshots at desktop and mobile reviewed.
 
+## Editorial report audit
+
+`examples/editorial/` is a `report`, audited separately from the decks.
+
+```bash
+node scripts/check-assets.mjs --work examples/editorial
+node scripts/audit-visual.mjs --url <dev-server>/examples/editorial/ --name editorial --require-manifest examples/editorial/assets.manifest.json
+```
+
+- `check-assets` — PASS: 1 manifest, 6 items, 12 checks (fields, files, sha256, unique hashes/sourceUrls/ids, scores ≥80 with relevance ≥24, licenses, one unique usage each, 6 references).
+- `audit-visual` — PASS at 1440×1000 and 390×844: 11 faces, 3 background systems, 5 font-color systems, 10 cards, 6 image usages, 0 duplicate hashes/URLs, 0 horizontal overflow, 0 console errors.
+- Extra viewport gate: 1440/1100/720/390 px all 0 horizontal overflow, 10 cards, 0 duplicate width×height pairs; timeline ArrowRight selects 1843 and updates the panel.
+- `npm run check` 67/67 checks, `npm run test` 9/9 tests, `npm run build` emits `dist/examples/editorial/index.html`.
+
+Evidence: `qa/visual/editorial/audit.json`, `qa/visual/editorial/desktop-full.png`, `qa/visual/editorial/desktop-hero.png`, `qa/visual/editorial/desktop-mid.png`, `qa/visual/editorial/desktop-footer.png`, `qa/visual/editorial/desktop-timeline.png`, `qa/visual/editorial/mobile-full.png`, `qa/visual/editorial/mobile-timeline.png`, plus the contact sheets `qa/visual/editorial/contact-desktop.jpg`, `contact-full.jpg` and `contact-mobile.jpg`.
+
 ## Limitations / not run
 
 | Item | Status |
@@ -82,6 +98,8 @@ This distinction is encoded in `scripts/qa.mjs`: raw scroll extents are reported
 npm run check
 npm run test
 npm run qa
+node scripts/check-assets.mjs --work examples/editorial
+node scripts/audit-visual.mjs --url <dev-server>/examples/editorial/ --name editorial --require-manifest examples/editorial/assets.manifest.json
 npm run build
 ```
 

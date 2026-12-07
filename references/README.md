@@ -64,6 +64,23 @@ Reference material is loaded **on demand**, not pasted into every skill. Loading
 | `qa/rubric.md` | scoring a deck; verdict definitions; two-round review | ~8 KB |
 | `qa/checklist.md` | running browser checks; Playwright snippets; evidence format | ~8 KB |
 
+## Editorial visual engine
+
+The engine is the binding layer for composition, type, cards and assets. Read `visual-engine/README.md` first; load the smallest sibling that answers the decision.
+
+| File | Load when | Cost |
+|---|---|---|
+| `visual-engine/README.md` | any report/deck using the engine; shared attributes, manifest and audit contract | ~14 KB |
+| `visual-engine/art-direction.md` | STEP 1–2: content analysis, 1–2 design languages, Visual Style Profile | ~7 KB |
+| `visual-engine/background-systems.md` | planning 2–3 background systems, layered gradients, grain, scrims | ~9 KB |
+| `visual-engine/type-system.md` | 5–15 typefaces, roles, 3–5 font-color systems, CJK/Latin | ~10 KB |
+| `visual-engine/card-grammar.md` | card taxonomy, variance gates, grids, focal hierarchy | ~10 KB |
+| `visual-engine/asset-curation.md` | manifest, uniqueness, 100-point scoring, search and audit | ~11 KB |
+| `visual-engine/generation-workflow.md` | STEP 1–9, C1–C10/A1–A10 release gates, verdict policy | ~9 KB |
+| `visual-engine/asset-manifest.schema.json` | validating an asset manifest or editing the checker | ~8 KB |
+
+Scripts: `node scripts/check-assets.mjs --all` (static manifest audit) and `node scripts/audit-visual.mjs --url <url> --name <work>` (browser audit: backgrounds, faces, cards, asset hashes, mobile overflow). The browser audit writes `qa/visual/<work>/audit.json` plus screenshots.
+
 ## Design-language references (companion track)
 
 If present in this repository, load these for art direction, composition, palette, and type decisions:

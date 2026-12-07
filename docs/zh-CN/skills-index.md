@@ -61,7 +61,7 @@ OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责�
 | 路径 | 内容 |
 | --- | --- |
 | `references/visual-styles/` | 15 种视觉风格：色板、字体、材质、动效 |
-| `references/style-atlas/` | 30 张风格配方（70/22/8 色板、英文提示词、融合对）、轮换手册、生成的 CSS、预览页与 30 张公版参考图 |
+| `references/style-atlas/` | 30 张风格配方（70/22/8 色板、英文提示词、融合对）、轮换手册、生成的 CSS、预览页与 30 张开放许可（PD/CC）参考图 |
 | `references/layout-patterns/` | 30 种版式 + 构图规则 |
 | `references/color-palettes/` | 20 套配色、明度阶、数据系列色 |
 | `references/typography/` | 15 组多语言字体配对 + 中文排版 |
@@ -74,12 +74,16 @@ OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责�
 | `references/qa/` | 100 分验收量表与交付清单 |
 | `references/frontend-engineering/` | 运行时、性能/离线、无障碍 |
 | `references/visual-assets/` | 来源、许可、署名 |
+| `references/visual-engine/` | 编辑视觉引擎契约：产物模式、背景/字体系统、卡片语法、素材策展、审计挂载点 |
+
+有八个技能直接落实该引擎：`presentation-director`（模式选择与发布门禁）、`art-direction`（视觉风格档案）、`design-language`（背景与字体系统）、`typography`（5–15 种角色与字色系统）、`style-atlas`（风格族与轮换）、`layout-engine`（卡片语法与差异）、`visual-assets`（清单、评分、唯一性）与 `visual-qa`（审计与浏览器证据）。
 
 ## 路由示例
 
 | 请求 | 路由 |
 | --- | --- |
 | 「把这篇论文做成 10 分钟报告」 | director → content-analysis → storytelling → art-direction → … |
+| 「把这份调研做成可滚动的网页报告，手机上也要能读」 | presentation-director（report 模式）→ art-direction → design-language → typography/layout-engine → visual-assets（素材清单）→ visual-qa（audit:assets / audit:visual） |
 | 「这页太空了」 | layout-engine → color-design（色场）→ 必要时 visual-assets |
 | 「图表看着不诚实」 | scientific-visualization（完整性）→ layout-engine |
 | 「加一个能点的图谱」 | interaction-design → diagram-engineering → accessibility → visual-qa |

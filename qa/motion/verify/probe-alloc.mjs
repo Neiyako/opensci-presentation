@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.addInitScript(() => {
+  window.__stats = { createImageData: 0, putImageData: 0, raf: 0 };
+  const proto = CanvasRenderingContext2D.prototype;
+  const cid = proto.createImageData;
+  proto.createImageData = function (...args) { window.__stats.createImageData += 1; return cid.apply(this, args); };
+  const pid = proto.putImageData;
+  proto.putImageData = function (...args) { window.__stats.putImageData += 1; return pid.apply(this, args); };
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb) => raf((t) => { window.__stats.raf += 1; cb(t); });
+});
+await page.goto('http://127.0.0.1:5173/examples/robotics/#cover', { waitUntil: 'networkidle' });
+await page.waitForTimeout(2000);
+const a = await page.evaluate(() => ({ ...window.__stats }));
+await page.waitForTimeout(1000);
+const b = await page.evaluate(() => ({ ...window.__stats }));
+const delta = { createImageData: b.createImageData - a.createImageData, putImageData: b.putImageData - a.putImageData, raf: b.raf - a.raf };
+console.log(JSON.stringify({ a, b, delta }, null, 2));
+await browser.close();

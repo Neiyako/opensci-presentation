@@ -255,7 +255,7 @@ export const mechanism: SlideMeta = {
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, ctx.quality === 'low' ? 1 : 2);
+      dpr = Math.min(window.devicePixelRatio || 1, ctx.quality === 'lite' ? 1 : 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       paint?.setTransform(dpr, 0, 0, dpr, 0, 0);

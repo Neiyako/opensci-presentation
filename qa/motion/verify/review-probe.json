@@ -1,0 +1,169 @@
+{
+  "cover-on": {
+    "info": {
+      "motionEnabled": true,
+      "enabled": true,
+      "stats": {
+        "fps": 35,
+        "active": 5,
+        "total": 5,
+        "tier": "high",
+        "enabled": true,
+        "reduced": false,
+        "timeScale": 1,
+        "layers": {
+          "primary": 1,
+          "secondary": 1,
+          "ambient": 1,
+          "interaction": 2
+        }
+      },
+      "canvas": {
+        "w": 686,
+        "h": 618,
+        "cssW": 686
+      },
+      "fallbackClass": false
+    },
+    "variance": {
+      "size": "617x556",
+      "mean": 26,
+      "std": 23.4,
+      "distinctColors": 154
+    },
+    "errors": []
+  },
+  "cover-off": {
+    "info": {
+      "motionEnabled": false,
+      "enabled": false,
+      "stats": {
+        "fps": 60,
+        "active": 0,
+        "total": 4,
+        "tier": "high",
+        "enabled": false,
+        "reduced": false,
+        "timeScale": 1,
+        "layers": {
+          "primary": 1,
+          "secondary": 2,
+          "ambient": 1,
+          "interaction": 0
+        }
+      },
+      "canvas": {
+        "w": 686,
+        "h": 618,
+        "cssW": 686
+      },
+      "fallbackClass": false
+    },
+    "variance": {
+      "size": "617x556",
+      "mean": 26.3,
+      "std": 8.7,
+      "distinctColors": 14
+    },
+    "errors": []
+  },
+  "navigation": {
+    "state": {
+      "index": 3,
+      "hash": "#hardware",
+      "transitioning": false,
+      "stats": {
+        "fps": 32,
+        "active": 2,
+        "total": 2,
+        "tier": "high",
+        "enabled": true,
+        "reduced": false,
+        "timeScale": 1,
+        "layers": {
+          "primary": 1,
+          "secondary": 0,
+          "ambient": 1,
+          "interaction": 0
+        }
+      }
+    },
+    "off": {
+      "enabled": false,
+      "stats": {
+        "fps": 32,
+        "active": 0,
+        "total": 2,
+        "tier": "high",
+        "enabled": false,
+        "reduced": false,
+        "timeScale": 1,
+        "layers": {
+          "primary": 1,
+          "secondary": 0,
+          "ambient": 1,
+          "interaction": 0
+        }
+      }
+    },
+    "on": {
+      "enabled": true,
+      "stats": {
+        "fps": 32,
+        "active": 2,
+        "total": 2,
+        "tier": "high",
+        "enabled": true,
+        "reduced": false,
+        "timeScale": 1,
+        "layers": {
+          "primary": 1,
+          "secondary": 0,
+          "ambient": 1,
+          "interaction": 0
+        }
+      }
+    },
+    "errors": []
+  },
+  "orchestratorDoubleLoop": {
+    "rafCallsOver1200ms": 143,
+    "selfUpdates": 72
+  },
+  "duplicateId": {
+    "aAtDispose": 0,
+    "bAtDispose": 18,
+    "aAfter": 0,
+    "bAfter": 18,
+    "statsAfter": {
+      "fps": 60,
+      "active": 0,
+      "total": 0,
+      "tier": "balanced",
+      "enabled": true,
+      "reduced": false,
+      "timeScale": 1,
+      "layers": {
+        "primary": 0,
+        "secondary": 0,
+        "ambient": 0,
+        "interaction": 0
+      }
+    },
+    "statsLater": {
+      "fps": 60,
+      "active": 0,
+      "total": 0,
+      "tier": "balanced",
+      "enabled": true,
+      "reduced": false,
+      "timeScale": 1,
+      "layers": {
+        "primary": 0,
+        "secondary": 0,
+        "ambient": 0,
+        "interaction": 0
+      }
+    }
+  }
+}

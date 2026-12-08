@@ -3,6 +3,7 @@ import { h } from './dom';
 import { createStage, webglAvailable } from './three';
 import type { Stage } from './three';
 import type { DeckSlideContext } from './types';
+import { TIER_LIMITS, scaleCount } from './motion/quality';
 
 export interface SceneOptions {
   /** Dominant colors; the first is used by the CSS fallback. */
@@ -58,7 +59,7 @@ function sceneHost(
   );
   host.append(el);
 
-  const usable = webglAvailable();
+  const usable = webglAvailable() && TIER_LIMITS[ctx.quality].webgl;
   if (!usable) {
     canvas.remove();
     el.dataset.mode = 'fallback';
@@ -175,8 +176,8 @@ export function particleField(
   );
   if (!handle.stage) return handle;
 
-  const base = options.count ?? (ctx.quality === 'low' ? 900 : 2200);
-  const count = Math.max(120, Math.round(ctx.reducedMotion ? base * 0.4 : base));
+  const base = options.count ?? 2200;
+  const count = Math.max(120, Math.round(ctx.reducedMotion ? base * 0.4 : scaleCount(base, ctx.quality)));
   const shape = options.shape ?? 'helix';
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
@@ -227,7 +228,7 @@ export function particleField(
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   const material = new THREE.PointsMaterial({
-    size: ctx.quality === 'low' ? 0.07 : 0.05,
+    size: ctx.quality === 'high' ? 0.05 : 0.065,
     vertexColors: true,
     transparent: true,
     opacity: 0.92,
@@ -651,7 +652,7 @@ export function dotSphere(
   );
   if (!handle.stage) return handle;
 
-  const count = options.count ?? (ctx.quality === 'low' ? 1400 : 3200);
+  const count = options.count ?? scaleCount(3200, ctx.quality, 400);
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
   const series = colorSeries(palette, 5);
@@ -672,7 +673,7 @@ export function dotSphere(
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   const material = new THREE.PointsMaterial({
-    size: ctx.quality === 'low' ? 0.035 : 0.028,
+    size: ctx.quality === 'high' ? 0.028 : 0.034,
     vertexColors: true,
     transparent: true,
     opacity: 0.9,

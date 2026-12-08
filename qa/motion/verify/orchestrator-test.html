@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8" /><title>orchestrator probe</title></head>
+  <body>
+    <script type="module">
+      import { MotionOrchestrator } from '/engine/src/motion/orchestrator.ts';
+
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      let rafCount = 0;
+      const nativeRaf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (callback) => {
+        rafCount += 1;
+        return nativeRaf(callback);
+      };
+
+      const orchestrator = new MotionOrchestrator({ tier: 'high', reduced: false, enabled: true });
+      const ticker = orchestrator.add('probe', () => {});
+
+      await wait(120);
+      const whilePlaying = rafCount;
+      ticker.pause();
+      const atPause = rafCount;
+      const statsAtPause = orchestrator.stats();
+      await wait(320);
+      const afterPause = rafCount;
+      const statsAfterPause = orchestrator.stats();
+      orchestrator.dispose();
+
+      const pausedAtAdd = new MotionOrchestrator({ tier: 'high', reduced: false, enabled: true });
+      pausedAtAdd.add('already-paused', () => {}, { paused: true });
+      const beforeIdle = rafCount;
+      await wait(320);
+      const afterIdle = rafCount;
+      const idleStats = pausedAtAdd.stats();
+      pausedAtAdd.dispose();
+
+      window.__RESULT__ = {
+        frameSchedulingWhilePlaying: whilePlaying > 0,
+        rafScheduledAfterAllPaused: afterPause - atPause,
+        statsAtPause,
+        statsAfterPause,
+        rafScheduledWithOnlyPausedTicker: afterIdle - beforeIdle,
+        idleStats,
+      };
+    </script>
+  </body>
+</html>

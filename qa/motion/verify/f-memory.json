@@ -1,0 +1,107 @@
+{
+  "baselineMB": 8.089,
+  "afterMB": 11.479,
+  "afterSecondGCMB": 11.462,
+  "growthMB": 3.389,
+  "growthAfterSecondGCMB": 3.373,
+  "baseline": {
+    "JSHeapUsedSize": 8482260,
+    "JSHeapTotalSize": 11354112,
+    "Nodes": 656,
+    "Documents": 1,
+    "JSEventListeners": 100
+  },
+  "after": {
+    "JSHeapUsedSize": 12036124,
+    "JSHeapTotalSize": 13664256,
+    "Nodes": 2775,
+    "Documents": 1,
+    "JSEventListeners": 105
+  },
+  "after2": {
+    "JSHeapUsedSize": 12018648,
+    "JSHeapTotalSize": 13139968,
+    "Nodes": 2775,
+    "Documents": 1,
+    "JSEventListeners": 105
+  },
+  "switches": [
+    {
+      "k": 1,
+      "target": 1,
+      "ms": 1051
+    },
+    {
+      "k": 2,
+      "target": 2,
+      "ms": 1059
+    },
+    {
+      "k": 3,
+      "target": 3,
+      "ms": 967
+    },
+    {
+      "k": 4,
+      "target": 4,
+      "ms": 1126
+    },
+    {
+      "k": 5,
+      "target": 5,
+      "ms": 910
+    },
+    {
+      "k": 6,
+      "target": 6,
+      "ms": 1028
+    },
+    {
+      "k": 7,
+      "target": 7,
+      "ms": 982
+    },
+    {
+      "k": 8,
+      "target": 8,
+      "ms": 892
+    },
+    {
+      "k": 9,
+      "target": 9,
+      "ms": 963
+    },
+    {
+      "k": 10,
+      "target": 10,
+      "ms": 986
+    },
+    {
+      "k": 11,
+      "target": 11,
+      "ms": 1020
+    },
+    {
+      "k": 12,
+      "target": 0,
+      "ms": 234
+    },
+    {
+      "k": 13,
+      "target": 1,
+      "ms": 1348
+    },
+    {
+      "k": 14,
+      "target": 2,
+      "ms": 1033
+    },
+    {
+      "k": 15,
+      "target": 3,
+      "ms": 985
+    }
+  ],
+  "totalSlides": 12,
+  "errors": []
+}

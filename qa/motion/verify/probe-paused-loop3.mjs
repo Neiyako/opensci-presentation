@@ -1,0 +1,28 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage();
+await page.goto('http://127.0.0.1:5173/examples/robotics/?motion=off#cover', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1200);
+const result = await page.evaluate(async () => {
+  const { MotionOrchestrator } = await import('/engine/src/motion/orchestrator.ts');
+  const raf = window.requestAnimationFrame.bind(window);
+  let rafCalls = 0;
+  window.requestAnimationFrame = (cb) => raf((t) => { rafCalls += 1; cb(t); });
+  const m = new MotionOrchestrator({ enabled: true });
+  let loopCalls = 0;
+  const origLoop = m.loop;
+  m.loop = (t) => { loopCalls += 1; origLoop(t); };
+  const t = m.add('paused-only', () => {}, { paused: true });
+  rafCalls = 0; loopCalls = 0;
+  await new Promise((r) => setTimeout(r, 600));
+  const pausedState = { rafCalls, loopCalls, running: m.running, raf: m.raf, records: m.records?.size };
+  t.play();
+  rafCalls = 0; loopCalls = 0;
+  await new Promise((r) => setTimeout(r, 600));
+  const playingState = { rafCalls, loopCalls, running: m.running, raf: m.raf };
+  m.dispose();
+  window.requestAnimationFrame = raf;
+  return { pausedState, playingState };
+});
+console.log(JSON.stringify(result, null, 2));
+await browser.close();

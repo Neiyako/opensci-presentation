@@ -1,0 +1,824 @@
+{
+  "generatedAt": "2026-12-08T12:26:39.113Z",
+  "base": "http://127.0.0.1:5173",
+  "environment": "headless chromium; GPU may be SwiftShader",
+  "checks": [
+    {
+      "name": "快速连续翻页不卡死",
+      "status": "PASS",
+      "detail": "10 次快速方向键后 index=7, animating=false, motion.total=2",
+      "evidence": {}
+    },
+    {
+      "name": "翻页响应（中位）",
+      "status": "PASS",
+      "detail": "中位 859 ms（含转场与页面入场）",
+      "evidence": {
+        "switches": [
+          {
+            "target": "architecture",
+            "ms": 859
+          },
+          {
+            "target": "slam",
+            "ms": 953
+          },
+          {
+            "target": "planning",
+            "ms": 768
+          },
+          {
+            "target": "perception",
+            "ms": 739
+          }
+        ]
+      }
+    },
+    {
+      "name": "循环切页后内存增长",
+      "status": "PASS",
+      "detail": "15 次切页后 JS 堆增长 10.18 MB（headless，advisory）",
+      "evidence": {}
+    },
+    {
+      "name": "离场场景释放",
+      "status": "PASS",
+      "detail": "非当前层残留 3D canvas: 0",
+      "evidence": {}
+    },
+    {
+      "name": "每页 Primary Motion ≤ 1",
+      "status": "PASS",
+      "detail": "采样 18 页，最大 primary ticker=1",
+      "evidence": {}
+    },
+    {
+      "name": "reduced-motion 生效",
+      "status": "PASS",
+      "detail": "reduced=true, ambient=0, 画面差异=0.0000, active=0",
+      "evidence": {}
+    },
+    {
+      "name": "Lite 档位降级",
+      "status": "PASS",
+      "detail": "tier=lite, ambient=0, canvases=1, fps=60",
+      "evidence": {}
+    },
+    {
+      "name": "Balanced 档位",
+      "status": "PASS",
+      "detail": "tier=balanced, ambient=1, active=4, fps=61, 画面差异=0.7190",
+      "evidence": {}
+    },
+    {
+      "name": "全局动态开关",
+      "status": "PASS",
+      "detail": "关闭后 active=0, 静止差异=0.0000, 恢复差异=0.9937",
+      "evidence": {}
+    },
+    {
+      "name": "页面隐藏时暂停",
+      "status": "PASS",
+      "detail": "hidden 时 running=false，恢复后 running=true",
+      "evidence": {}
+    },
+    {
+      "name": "Motion Gallery 组件库",
+      "status": "PASS",
+      "detail": "15 个可运行 demo，play/pause/reset 控件 15/15/15，fps=61",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "name": "Gallery 参数与实现说明",
+      "status": "PASS",
+      "detail": "可调参数 28 个，实现说明 15/15，SIMULATED 标记 3",
+      "evidence": {}
+    },
+    {
+      "name": "Gallery 暂停 / 恢复",
+      "status": "PASS",
+      "detail": "暂停后差异=0.0000，恢复后差异=0.9938，状态=live",
+      "evidence": {}
+    },
+    {
+      "name": "Gallery 视口内自动播放",
+      "status": "PASS",
+      "detail": "进入视口后处于 LIVE 的卡片 6 个",
+      "evidence": {}
+    }
+  ],
+  "viewports": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 34,
+          "diff": 0.9941,
+          "stats": {
+            "fps": 26,
+            "active": 5,
+            "total": 5,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 1,
+              "ambient": 1,
+              "interaction": 2
+            }
+          },
+          "state": {
+            "index": 0,
+            "step": 1,
+            "stepTotal": 4,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "architecture",
+          "fps": 60,
+          "diff": 0.7208,
+          "stats": {
+            "fps": 60,
+            "active": 4,
+            "total": 4,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 2,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 2,
+            "step": 1,
+            "stepTotal": 3,
+            "ambient": 1,
+            "canvases": 3,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "slam",
+          "fps": 44,
+          "diff": 0.994,
+          "stats": {
+            "fps": 41,
+            "active": 2,
+            "total": 2,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 6,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "planning",
+          "fps": 61,
+          "diff": 0.8278,
+          "stats": {
+            "fps": 58,
+            "active": 2,
+            "total": 2,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 7,
+            "step": 1,
+            "stepTotal": 2,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "perception",
+          "fps": 61,
+          "diff": 0.6338,
+          "stats": {
+            "fps": 56,
+            "active": 2,
+            "total": 2,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 5,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "roadmap",
+          "fps": 61,
+          "diff": 0.9939,
+          "stats": {
+            "fps": 60,
+            "active": 3,
+            "total": 3,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 0,
+              "secondary": 1,
+              "ambient": 2,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 11,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        }
+      ],
+      "errors": [],
+      "slideIds": [
+        "cover",
+        "mission",
+        "architecture",
+        "hardware",
+        "sensors",
+        "perception",
+        "slam",
+        "planning",
+        "control",
+        "timing",
+        "validation",
+        "roadmap"
+      ],
+      "rapidNav": {
+        "index": 7,
+        "transitioning": "false",
+        "stats": {
+          "fps": 61,
+          "active": 2,
+          "total": 2,
+          "tier": "high",
+          "enabled": true,
+          "reduced": false,
+          "timeScale": 1,
+          "layers": {
+            "primary": 1,
+            "secondary": 0,
+            "ambient": 1,
+            "interaction": 0
+          }
+        },
+        "elapsed": 3254
+      },
+      "switchLatency": [
+        {
+          "target": "architecture",
+          "ms": 859
+        },
+        {
+          "target": "slam",
+          "ms": 953
+        },
+        {
+          "target": "planning",
+          "ms": 768
+        },
+        {
+          "target": "perception",
+          "ms": 739
+        }
+      ]
+    },
+    {
+      "name": "stage-1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 31,
+          "diff": 0.9937,
+          "stats": {
+            "fps": 37,
+            "active": 5,
+            "total": 5,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 1,
+              "ambient": 1,
+              "interaction": 2
+            }
+          },
+          "state": {
+            "index": 0,
+            "step": 1,
+            "stepTotal": 4,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "architecture",
+          "fps": 41,
+          "diff": 0.7124,
+          "stats": {
+            "fps": 34,
+            "active": 4,
+            "total": 4,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 2,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 2,
+            "step": 1,
+            "stepTotal": 3,
+            "ambient": 1,
+            "canvases": 3,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "slam",
+          "fps": 44,
+          "diff": 0.9431,
+          "stats": {
+            "fps": 42,
+            "active": 2,
+            "total": 2,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 6,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "planning",
+          "fps": 53,
+          "diff": 0.8331,
+          "stats": {
+            "fps": 54,
+            "active": 2,
+            "total": 2,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 7,
+            "step": 1,
+            "stepTotal": 2,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "perception",
+          "fps": 58,
+          "diff": 0.6614,
+          "stats": {
+            "fps": 48,
+            "active": 2,
+            "total": 2,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 5,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "roadmap",
+          "fps": 42,
+          "diff": 0.9553,
+          "stats": {
+            "fps": 38,
+            "active": 3,
+            "total": 3,
+            "tier": "high",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 0,
+              "secondary": 1,
+              "ambient": 2,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 11,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        }
+      ],
+      "errors": [],
+      "slideIds": [
+        "cover",
+        "mission",
+        "architecture",
+        "hardware",
+        "sensors",
+        "perception",
+        "slam",
+        "planning",
+        "control",
+        "timing",
+        "validation",
+        "roadmap"
+      ]
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 55,
+          "diff": 0.9928,
+          "stats": {
+            "fps": 48,
+            "active": 5,
+            "total": 5,
+            "tier": "balanced",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 1,
+              "ambient": 1,
+              "interaction": 2
+            }
+          },
+          "state": {
+            "index": 0,
+            "step": 1,
+            "stepTotal": 4,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "architecture",
+          "fps": 61,
+          "diff": 0.9925,
+          "stats": {
+            "fps": 60,
+            "active": 4,
+            "total": 4,
+            "tier": "balanced",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 2,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 2,
+            "step": 1,
+            "stepTotal": 3,
+            "ambient": 1,
+            "canvases": 3,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "slam",
+          "fps": 44,
+          "diff": 0.9934,
+          "stats": {
+            "fps": 43,
+            "active": 2,
+            "total": 2,
+            "tier": "balanced",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 6,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "planning",
+          "fps": 60,
+          "diff": 0.9928,
+          "stats": {
+            "fps": 60,
+            "active": 2,
+            "total": 2,
+            "tier": "balanced",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 7,
+            "step": 1,
+            "stepTotal": 2,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "perception",
+          "fps": 60,
+          "diff": 0.9927,
+          "stats": {
+            "fps": 60,
+            "active": 2,
+            "total": 2,
+            "tier": "balanced",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 1,
+              "secondary": 0,
+              "ambient": 1,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 5,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        },
+        {
+          "id": "roadmap",
+          "fps": 61,
+          "diff": 0.9923,
+          "stats": {
+            "fps": 60,
+            "active": 3,
+            "total": 3,
+            "tier": "balanced",
+            "enabled": true,
+            "reduced": false,
+            "timeScale": 1,
+            "layers": {
+              "primary": 0,
+              "secondary": 1,
+              "ambient": 2,
+              "interaction": 0
+            }
+          },
+          "state": {
+            "index": 11,
+            "step": 0,
+            "stepTotal": 0,
+            "ambient": 1,
+            "canvases": 2,
+            "motionEnabled": true
+          }
+        }
+      ],
+      "errors": [],
+      "slideIds": [
+        "cover",
+        "mission",
+        "architecture",
+        "hardware",
+        "sensors",
+        "perception",
+        "slam",
+        "planning",
+        "control",
+        "timing",
+        "validation",
+        "roadmap"
+      ]
+    }
+  ],
+  "gallery": {
+    "cards": 15,
+    "fps": 61,
+    "controls": {
+      "play": 15,
+      "pause": 15,
+      "reset": 15,
+      "params": 28,
+      "details": 15,
+      "live": 6,
+      "sim": 3
+    },
+    "errors": []
+  },
+  "memory": {
+    "beforeMB": 9.746341705322266,
+    "afterMB": 19.92853546142578,
+    "growthMB": 10.182193756103516
+  },
+  "reducedMotion": {
+    "reduced": true,
+    "ambient": 0,
+    "stats": {
+      "fps": 60,
+      "active": 0,
+      "total": 0,
+      "tier": "lite",
+      "enabled": true,
+      "reduced": true,
+      "timeScale": 1,
+      "layers": {
+        "primary": 0,
+        "secondary": 0,
+        "ambient": 0,
+        "interaction": 0
+      }
+    },
+    "diff": 0
+  },
+  "lite": {
+    "tier": "lite",
+    "ambient": 0,
+    "canvases": 1,
+    "stats": {
+      "fps": 60,
+      "active": 1,
+      "total": 1,
+      "tier": "lite",
+      "enabled": true,
+      "reduced": false,
+      "timeScale": 1,
+      "layers": {
+        "primary": 1,
+        "secondary": 0,
+        "ambient": 0,
+        "interaction": 0
+      }
+    },
+    "fps": 60
+  },
+  "balanced": {
+    "tier": "balanced",
+    "ambient": 1,
+    "canvases": 3,
+    "stats": {
+      "fps": 60,
+      "active": 4,
+      "total": 4,
+      "tier": "balanced",
+      "enabled": true,
+      "reduced": false,
+      "timeScale": 1,
+      "layers": {
+        "primary": 1,
+        "secondary": 2,
+        "ambient": 1,
+        "interaction": 0
+      }
+    },
+    "fps": 61,
+    "diff": 0.719013853124785
+  },
+  "motionSwitch": {
+    "pausedDiff": 0,
+    "resumeDiff": 0.9937260677988305,
+    "state": {
+      "enabled": false,
+      "active": 0,
+      "dataset": "off"
+    }
+  },
+  "visibility": {
+    "runningHidden": false,
+    "runningVisible": true
+  },
+  "galleryPause": {
+    "pausedDiff": 0,
+    "resumeDiff": 0.9937794406004192,
+    "state": "live"
+  },
+  "verdict": "PASS"
+}

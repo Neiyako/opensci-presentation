@@ -1,11 +1,29 @@
-import { h, networkField, svg } from '../../../engine/src';
-import type { NetworkNode, SceneHandle, SlideMeta } from '../../../engine/src';
+import {
+  clamp,
+  h,
+  kineticText,
+  networkField,
+  networkLines,
+  svg,
+} from '../../../engine/src';
+import type {
+  KineticHandle,
+  MotionTicker,
+  NetworkNode,
+  SceneHandle,
+  SlideMeta,
+} from '../../../engine/src';
 import { ARCH_EDGES, ARCH_LAYERS, ARCH_NODES } from '../data';
 import type { ArchNode } from '../data';
 import { note, tag } from '../ui';
 
 const W = 1040;
 const H = 560;
+
+/** Seconds the overlay takes to draw itself in on enter. */
+const ENTER_SECONDS = 1.2;
+/** How long a node selection keeps the overlay at full strength. */
+const SELECT_PULSE_SECONDS = 1.4;
 
 /**
  * The same architecture graph, normalized into a 3D cloud: x/y keep the
@@ -19,6 +37,21 @@ const NET_NODES: NetworkNode[] = ARCH_NODES.map((node) => ({
 }));
 
 const NET_PALETTE = ['#5fd4e8', '#ffb454', '#5fd4e8', '#7ee0b8', '#6a9cff'];
+
+/** Flat 0..1 graph for the signal overlay; indices match ARCH_NODES. */
+const NODE_INDEX = new Map<string, number>(
+  ARCH_NODES.map((node, index) => [node.id, index]),
+);
+const OVERLAY_NODES = ARCH_NODES.map((node) => ({
+  x: (node.x + node.w / 2) / W,
+  y: (node.y + node.h / 2) / H,
+}));
+const OVERLAY_EDGES: Array<[number, number]> = [];
+for (const edge of ARCH_EDGES) {
+  const from = NODE_INDEX.get(edge.from);
+  const to = NODE_INDEX.get(edge.to);
+  if (from !== undefined && to !== undefined) OVERLAY_EDGES.push([from, to]);
+}
 
 function nodeCenter(node: ArchNode): { x: number; y: number } {
   return { x: node.x + node.w / 2, y: node.y + node.h / 2 };
@@ -36,12 +69,27 @@ export const architecture: SlideMeta = {
   chapter: '系统',
   title: '五层解耦的系统架构',
   kind: '交互架构图',
-  transition: 'mask',
+  transition: 'depth',
   notes:
     '本页约 120 秒，是唯一的“探索页”。先讲五层边界：感知、定位、决策、控制、执行；任何一层失效，都必须落到安全态。\n\n本页分 3 步：先出二维架构与可点击节点，再出五层带和右下角的三维拓扑（同一张图按层深展开），最后展开节点详情。\n\n点击任意节点查看输入、输出、时延与失效策略。重点讲 fusion 与 safety：fusion 负责连续性，safety 独立于主计算链。\n\n不要逐条念时延；让观众点两个节点，自己看到“每个模块都有失败方式”。',
   factory: (ctx) => {
     const { root } = ctx;
     let net: SceneHandle | null = null;
+    let overlay: ReturnType<typeof networkLines> | null = null;
+    let overlayTicker: MotionTicker | null = null;
+    let kinetic: KineticHandle | null = null;
+    let disposed = false;
+
+    let stepTarget = 0;
+    let overlayTarget = 0;
+    let overlayProgress = 0;
+    let enterLeft = ENTER_SECONDS;
+    let boostLeft = 0;
+    let selectedId: string | null = null;
+
+    const staticState = (): boolean =>
+      ctx.reducedMotion || ctx.motion.reduced || !ctx.motion.enabled;
+
     const detail = h('aside', {
       class: 'rb-detail',
       'data-step': '3',
@@ -125,16 +173,16 @@ export const architecture: SlideMeta = {
     }
 
     const nodesLayer = h('div', {
-      class: 'rb-arch__nodes',
+      class: 'rb-arch__nodes rb-arch__nodes--over',
       'data-step': '1',
       'data-step-anim': 'fade',
       'data-step-delay': '80',
     });
-    for (const node of ARCH_NODES) {
+    ARCH_NODES.forEach((node, index) => {
       const button = h(
         'button',
         {
-          class: 'rb-node',
+          class: 'rb-node rb-node--pulse',
           type: 'button',
           'data-id': node.id,
           'data-layer': String(node.layer + 1),
@@ -144,14 +192,16 @@ export const architecture: SlideMeta = {
             width: `${(node.w / W) * 100}%`,
             height: `${(node.h / H) * 100}%`,
           },
-          onclick: () => select(node.id),
+          onclick: () => select(node.id, true),
         },
         h('span', { class: 'rb-node__label' }, node.label),
         h('span', { class: 'rb-node__sub' }, node.sub),
       );
+      // Negative offsets start every ring mid-cycle, so the pulse reads as ambient.
+      button.style.setProperty('--node-pulse-delay', `${-(index * 0.23).toFixed(2)}s`);
       nodeEls.set(node.id, button);
       nodesLayer.append(button);
-    }
+    });
 
     const insetScene = h('div', { class: 'rb-arch__inset-scene' });
     const inset = h(
@@ -255,7 +305,7 @@ export const architecture: SlideMeta = {
       );
     }
 
-    function select(id: string): void {
+    function select(id: string, user = false): void {
       const node = ARCH_NODES.find((item) => item.id === id);
       if (!node) return;
       nodeEls.forEach((el, key) => {
@@ -268,7 +318,36 @@ export const architecture: SlideMeta = {
         el.classList.toggle('is-dim', !connected);
       });
       renderDetail(node);
+      if (user) {
+        // Briefly lift the whole overlay so the selected node's links read as live.
+        selectedId = id;
+        boostLeft = SELECT_PULSE_SECONDS;
+        if (staticState() && overlay) {
+          overlayProgress = 1;
+          overlay.setProgress(1);
+        }
+      }
     }
+
+    function teardown(): void {
+      if (disposed) return;
+      disposed = true;
+      ctx.signal.removeEventListener('abort', teardown);
+      overlayTicker?.dispose();
+      overlayTicker = null;
+      overlay?.dispose();
+      overlay = null;
+      kinetic?.dispose();
+      kinetic = null;
+      net?.dispose();
+      net = null;
+      nodeEls.clear();
+      edgeEls.length = 0;
+    }
+
+    ctx.signal.addEventListener('abort', teardown, { once: true });
+
+    const titleEl = h('h1', { class: 'rb-title' }, '五层解耦，任何一层都能落到安全态');
 
     root.append(
       h(
@@ -281,7 +360,7 @@ export const architecture: SlideMeta = {
             'div',
             { class: 'rb-head__left' },
             h('div', { class: 'rb-kicker' }, '02 / SYSTEM ARCHITECTURE'),
-            h('h1', { class: 'rb-title' }, '五层解耦，任何一层都能落到安全态'),
+            titleEl,
             h(
               'p',
               { class: 'rb-lede' },
@@ -316,6 +395,9 @@ export const architecture: SlideMeta = {
 
     return {
       enter: () => {
+        if (disposed) return;
+        const stepNow = clamp(ctx.deck.step / 3, 0, 1);
+        stepTarget = stepNow;
         net = networkField(ctx, insetScene, {
           nodes: NET_NODES,
           edges: ARCH_EDGES,
@@ -323,21 +405,85 @@ export const architecture: SlideMeta = {
           speed: 0.8,
           ariaLabel: '架构节点与连线的三维拓扑，按感知到执行的五层深度展开',
         });
-        const stepNow = ctx.deck.step;
-        net.setProgress(Math.max(0, Math.min(1, stepNow / 3)));
+        net.setProgress(stepNow);
         // Warm the renderer one step before the inset is visible at step 2.
-        net.setActive(stepNow >= 1);
+        net.setActive(ctx.deck.step >= 1);
+
+        // Faint signal network under the SVG edges and buttons.
+        overlay = networkLines(canvas, ctx.motion, {
+          nodes: OVERLAY_NODES,
+          edges: OVERLAY_EDGES,
+          palette: NET_PALETTE,
+          signals: true,
+          nodePulse: true,
+          linkOpacity: 0.28,
+          speed: 0.9,
+          className: 'rb-arch__links',
+          progress: 0,
+        });
+
+        overlayProgress = 0;
+        enterLeft = ENTER_SECONDS;
+        overlayTarget = 1;
+        if (ctx.reducedMotion || ctx.motion.reduced) {
+          overlayProgress = 1;
+          overlay.setProgress(1);
+        } else {
+          if (!ctx.motion.enabled) {
+            overlayProgress = 1;
+            overlay.setProgress(1);
+          }
+          overlayTicker = ctx.motion.add(
+            'architecture:signal',
+            (state) => {
+              if (state.reduced) {
+                overlayProgress = 1;
+                overlay?.setProgress(1);
+                return;
+              }
+              if (state.dt > 0) {
+                enterLeft = Math.max(0, enterLeft - state.dt);
+                boostLeft = Math.max(0, boostLeft - state.dt);
+              }
+              // Entrance draws 0 -> 1; after that the step target (or a
+              // temporary node-selection pulse) pulls the overlay.
+              const target = enterLeft > 0 || boostLeft > 0 ? 1 : overlayTarget;
+              overlayProgress +=
+                (target - overlayProgress) * (1 - Math.exp(-3.8 * state.dt));
+              overlay?.setProgress(overlayProgress);
+            },
+            { layer: 'secondary' },
+          );
+        }
+
+        kinetic = kineticText(titleEl, ctx.motion, {
+          split: 'word',
+          variant: 'blur',
+          stagger: 40,
+          duration: 680,
+        });
       },
       step: (step) => {
-        if (!net) return;
-        net.setProgress(Math.max(0, Math.min(1, step / 3)));
-        net.setActive(step >= 1);
+        stepTarget = clamp(step / 3, 0, 1);
+        boostLeft = 0;
+        // A selected node keeps the network at full strength for the next step.
+        overlayTarget = selectedId ? 1 : stepTarget;
+        if (net) {
+          // The 3D inset follows the same step progress as the overlay.
+          net.setProgress(stepTarget);
+          net.setActive(step >= 1);
+        }
+        if (overlay && staticState()) {
+          overlayProgress = 1;
+          overlay.setProgress(1);
+        }
       },
-      leave: () => net?.setActive(false),
-      dispose: () => {
-        net?.dispose();
-        net = null;
+      leave: () => {
+        net?.setActive(false);
+        overlayTicker?.pause();
+        overlay?.pause();
       },
+      dispose: teardown,
     };
   },
 };

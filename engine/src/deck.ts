@@ -7,7 +7,12 @@ import {
   revealAllSteps,
   revealStep,
 } from './steps';
-import { TRANSITIONS } from './transitions';
+import { CINEMATIC_OVERLAYS, TRANSITIONS } from './transitions';
+import { playCinematicTransition } from './motion/cinematic';
+import type { CinematicName, CinematicPlayback } from './motion/cinematic';
+import { MotionOrchestrator } from './motion/orchestrator';
+import { mountAmbient, type AmbientHandle } from './motion/background';
+import { detectQualityTier, persistMotionEnabled, readMotionEnabled } from './motion/quality';
 import type {
   DeckApi,
   DeckOptions,
@@ -27,20 +32,10 @@ interface Layer {
   abort: AbortController;
   steps: number;
   autoStep: number;
+  ambient: AmbientHandle | null;
 }
 
 const KEY = (id: string) => `opensci:${id}:slide`;
-
-function detectQuality(reduced: boolean): Quality {
-  const nav = navigator as Navigator & {
-    deviceMemory?: number;
-    connection?: { saveData?: boolean };
-  };
-  if (reduced || nav.connection?.saveData) return 'low';
-  if ((nav.hardwareConcurrency ?? 8) <= 4) return 'low';
-  if ((nav.deviceMemory ?? 8) <= 4) return 'low';
-  return 'high';
-}
 
 function pad(n: number): string {
   return String(n).padStart(2, '0');
@@ -74,6 +69,7 @@ export class Deck implements DeckApi {
   readonly signal: AbortSignal;
   readonly reducedMotion: boolean;
   readonly quality: Quality;
+  readonly motion: MotionOrchestrator;
   readonly canvas: HTMLElement;
 
   private readonly mount: HTMLElement;
@@ -87,6 +83,9 @@ export class Deck implements DeckApi {
   private currentLayer: Layer | null = null;
   private navQueue: Promise<void> = Promise.resolve();
   private transitioning = false;
+  private transitionPlayback: CinematicPlayback | null = null;
+  private transitionAnims: Animation[] = [];
+  private pendingNavs: Array<'next' | 'prev'> = [];
 
   private stepValue = 0;
   private stepTotal = 0;
@@ -122,6 +121,7 @@ export class Deck implements DeckApi {
   private blackBtn!: HTMLButtonElement;
   private blackEl!: HTMLElement;
   private mobileHint!: HTMLElement;
+  private motionBtn!: HTMLButtonElement;
 
   private timer: TimerState = { running: false, elapsed: 0, started: false };
   private timerT0 = 0;
@@ -139,7 +139,12 @@ export class Deck implements DeckApi {
     this.options = options;
     this.mount = mountEl;
     this.reducedMotion = prefersReducedMotion();
-    this.quality = detectQuality(this.reducedMotion);
+    this.quality = detectQualityTier(this.reducedMotion);
+    this.motion = new MotionOrchestrator({
+      tier: this.quality,
+      reduced: this.reducedMotion,
+      enabled: readMotionEnabled(),
+    });
     this.signal = this.lifetime.signal;
     this.printMode = new URLSearchParams(location.search).has('print');
 
@@ -150,6 +155,7 @@ export class Deck implements DeckApi {
         deckTheme: options.theme,
         animating: 'true',
         ready: 'false',
+        motion: this.motion.enabled ? 'on' : 'off',
       },
     });
     this.stage = h('main', {
@@ -233,6 +239,40 @@ export class Deck implements DeckApi {
     this.maybeShowMobileHint();
   }
 
+  get motionEnabled(): boolean {
+    return this.motion.enabled;
+  }
+
+  /** Global motion switch, persisted across sessions. */
+  setMotion(enabled?: boolean): void {
+    const next = enabled ?? !this.motion.enabled;
+    this.motion.setEnabled(next);
+    persistMotionEnabled(next);
+    this.root.dataset.motion = next ? 'on' : 'off';
+    this.syncMotionButton();
+    this.showToast(next ? '动态效果已开启' : '动态效果已关闭');
+  }
+
+  private syncMotionButton(): void {
+    if (!this.motionBtn) return;
+    const on = this.motion.enabled;
+    this.motionBtn.textContent = on ? '动态 ON' : '动态 OFF';
+    this.motionBtn.setAttribute('aria-pressed', String(on));
+  }
+
+  /** Finish the active page transition immediately. */
+  skipTransition(): void {
+    this.transitionPlayback?.skip();
+    this.transitionPlayback = null;
+    for (const anim of this.transitionAnims.splice(0)) {
+      try {
+        anim.finish();
+      } catch {
+        anim.cancel();
+      }
+    }
+  }
+
   go(index: number, opts: { user?: boolean } = {}): Promise<void> {
     return this.enqueue(() => this.switchTo(clamp(index, 0, this.total - 1), opts));
   }
@@ -254,23 +294,56 @@ export class Deck implements DeckApi {
   }
 
   async advance(opts: { user?: boolean } = {}): Promise<void> {
-    if (this.transitioning) return;
-    if (this.stepValue < this.stepTotal) {
-      const moved = await this.nextStep();
-      if (moved && opts.user) this.startTimer();
+    if (this.transitioning) {
+      this.skipTransition();
+      this.pendingNavs.push('next');
       return;
+    }
+    if (this.stepValue < this.stepTotal) {
+      // A repeated press completes the in-flight step instead of queueing
+      // behind its full animation; otherwise five quick presses only reveal
+      // one build step each and the deck feels stuck.
+      this.finishStepAnims();
+      const moved = await this.nextStep();
+      if (moved) {
+        if (opts.user) this.startTimer();
+        return;
+      }
+      // The queued step was already consumed by a faster repeated press;
+      // fall through so the extra press changes the slide instead of vanishing.
     }
     await this.next();
   }
 
   async retreat(opts: { user?: boolean } = {}): Promise<void> {
-    if (this.transitioning) return;
-    if (this.stepValue > 0) {
-      await this.prevStep();
-      if (opts.user) this.startTimer();
+    if (this.transitioning) {
+      this.skipTransition();
+      this.pendingNavs.push('prev');
       return;
     }
+    if (this.stepValue > 0) {
+      if (this.stepValue > (this.currentLayer?.autoStep ?? 0)) this.finishStepAnims();
+      const moved = await this.prevStep();
+      if (moved) {
+        if (opts.user) this.startTimer();
+        return;
+      }
+      // At the base step there is nothing left to hide; the press should
+      // leave the slide instead of being swallowed.
+    }
     await this.prev();
+  }
+
+  private finishStepAnims(): void {
+    const layer = this.currentLayer;
+    if (!layer) return;
+    for (const anim of layer.root.getAnimations({ subtree: true })) {
+      try {
+        anim.finish();
+      } catch {
+        // Infinite CSS animations cannot finish; leave them running.
+      }
+    }
   }
 
   nextStep(): Promise<boolean> {
@@ -294,10 +367,14 @@ export class Deck implements DeckApi {
   }
 
   private async revealNextStep(layer: Layer): Promise<boolean> {
+    if (this.currentLayer !== layer) return false;
     let target = this.stepValue + 1;
     let revealed = 0;
     while (target <= this.stepTotal && revealed === 0) {
       revealed = await revealStep(layer.root, target, { reduced: this.reducedMotion });
+      // Navigation may have replaced the slide while the step animation ran;
+      // the new slide owns stepValue now.
+      if (this.currentLayer !== layer) return false;
       this.stepValue = target;
       if (revealed > 0) {
         try {
@@ -305,15 +382,17 @@ export class Deck implements DeckApi {
         } catch (error) {
           console.error(`[opensci] slide "${layer.def.id}" step hook failed`, error);
         }
+        if (this.currentLayer !== layer) return false;
       }
       target += 1;
     }
     this.updateStepChrome();
     this.broadcastState();
-    return revealed > 0 || this.stepValue > 0;
+    return revealed > 0;
   }
 
   private async hideCurrentStep(layer: Layer): Promise<boolean> {
+    if (this.currentLayer !== layer) return false;
     const target = this.stepValue;
     hideStep(layer.root, target);
     this.stepValue = Math.max(0, target - 1);
@@ -322,6 +401,7 @@ export class Deck implements DeckApi {
     } catch (error) {
       console.error(`[opensci] slide "${layer.def.id}" step hook failed`, error);
     }
+    if (this.currentLayer !== layer) return false;
     this.updateStepChrome();
     this.broadcastState();
     return true;
@@ -424,6 +504,7 @@ export class Deck implements DeckApi {
 
   dispose(): void {
     this.lifetime.abort();
+    this.motion.dispose();
     this.scaleObserver?.disconnect();
     if (this.chromeTimer !== null) window.clearTimeout(this.chromeTimer);
     if (this.currentLayer) {
@@ -728,6 +809,7 @@ export class Deck implements DeckApi {
       ['F', '全屏演示'],
       ['B', '黑屏'],
       ['T', '开始 / 暂停计时'],
+      ['M', '动态效果开关'],
       ['?', '快捷键帮助'],
       ['Esc', '关闭黑屏或浮层'],
     ];
@@ -766,6 +848,7 @@ export class Deck implements DeckApi {
     if (!def) return;
 
     this.transitioning = true;
+    this.motion.acquirePause('navigation');
     this.canvas.dataset.animating = 'true';
 
     try {
@@ -810,9 +893,29 @@ export class Deck implements DeckApi {
           easing: spec.easing,
           fill: 'both',
         });
-        await Promise.allSettled([enterAnim.finished, leaveAnim.finished]);
+        this.transitionAnims = [enterAnim, leaveAnim];
+
+        let playback: CinematicPlayback | null = null;
+        if (CINEMATIC_OVERLAYS.has(transition) && this.motion.enabled) {
+          playback = playCinematicTransition({
+            host: this.canvas,
+            name: transition as CinematicName,
+            motion: this.motion,
+            duration: spec.duration,
+          });
+          this.transitionPlayback = playback;
+        }
+
+        await Promise.allSettled([
+          enterAnim.finished,
+          leaveAnim.finished,
+          playback?.done ?? Promise.resolve(),
+        ]);
+        this.transitionAnims = [];
+        this.transitionPlayback = null;
         enterAnim.cancel();
         leaveAnim.cancel();
+        playback?.dispose();
       }
 
       if (prevLayer) {
@@ -838,7 +941,17 @@ export class Deck implements DeckApi {
       this.broadcastState();
     } finally {
       this.transitioning = false;
+      this.motion.releasePause('navigation');
       this.canvas.dataset.animating = 'false';
+      if (this.pendingNavs.length) {
+        const queued = this.pendingNavs.splice(0);
+        queueMicrotask(() => {
+          for (const action of queued) {
+            if (action === 'next') void this.next();
+            else void this.prev();
+          }
+        });
+      }
     }
   }
 
@@ -863,6 +976,7 @@ export class Deck implements DeckApi {
       signal: abort.signal,
       reducedMotion: this.reducedMotion,
       quality: this.quality,
+      motion: this.motion,
       slide: def,
     };
 
@@ -875,12 +989,23 @@ export class Deck implements DeckApi {
       root.replaceChildren(this.errorPanel(error));
     }
 
+    let ambient: AmbientHandle | null = null;
+    if (def.ambient && !this.printMode && this.quality !== 'lite' && !this.reducedMotion) {
+      const host =
+        root.querySelector<HTMLElement>('.rb-slide, .slide-inner, [data-ambient-host]') ?? root;
+      try {
+        ambient = mountAmbient(host, this.motion, def.ambient);
+      } catch (error) {
+        console.error(`[opensci] ambient background failed on "${def.id}"`, error);
+      }
+    }
+
     prepareReveal(root);
     const model = prepareSteps(root, def.steps ?? 0, def.autoStep !== false);
     const steps = model.count;
     const autoStep = def.autoStep !== false && steps > 0 ? 1 : 0;
     layer.style.visibility = '';
-    return { def, layer, root, lifecycle, abort, steps, autoStep };
+    return { def, layer, root, lifecycle, abort, steps, autoStep, ambient };
   }
 
   private async runEnter(layer: Layer): Promise<void> {
@@ -892,6 +1017,8 @@ export class Deck implements DeckApi {
   }
 
   private async destroyLayer(layer: Layer): Promise<void> {
+    layer.ambient?.dispose();
+    layer.ambient = null;
     try {
       await layer.lifecycle.leave?.();
     } catch (error) {
@@ -1167,6 +1294,17 @@ export class Deck implements DeckApi {
         'div',
         { class: 'deck-menu__head' },
         h('span', { class: 'kicker' }, 'CHAPTERS / 章节'),
+        (this.motionBtn = h(
+          'button',
+          {
+            class: 'deck-mini-btn deck-motion-toggle',
+            type: 'button',
+            'aria-label': '开启动态效果',
+            title: '动态效果开关 (M)',
+            onclick: () => this.setMotion(),
+          },
+          '动态 ON',
+        )),
         h(
           'button',
           {
@@ -1610,6 +1748,9 @@ export class Deck implements DeckApi {
       case 't':
         this.toggleTimer();
         break;
+      case 'm':
+        this.setMotion();
+        break;
       case 'h':
         this.toggleChrome();
         break;
@@ -1723,7 +1864,8 @@ export class Deck implements DeckApi {
         deck: this,
         signal: abort.signal,
         reducedMotion: true,
-        quality: 'low',
+        quality: 'lite',
+        motion: this.motion,
         slide: def,
       };
 

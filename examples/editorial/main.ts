@@ -1,7 +1,14 @@
 import '../../design-system/typography/fonts.css';
 import '../../design-system/backgrounds/backgrounds.css';
 import '../../design-system/cards/cards.css';
+import '../../engine/src/styles/motion.css';
 import './report.css';
+import {
+  MotionOrchestrator,
+  createScrollMotion,
+  detectQualityTier,
+  readMotionEnabled,
+} from '../../engine/src';
 
 /* Reading progress ------------------------------------------------------- */
 
@@ -109,3 +116,23 @@ if (tabs.length > 0) {
     });
   }
 }
+
+
+/* Scroll-driven motion ---------------------------------------------------- */
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion = new MotionOrchestrator({
+  tier: detectQualityTier(reduced),
+  reduced,
+  enabled: readMotionEnabled(),
+});
+
+if (!reduced) {
+  const scrollMotion = createScrollMotion(motion);
+  scrollMotion.reveal('.s-title, .media, .timeline-panel', { stagger: 60, y: 22 });
+  for (const image of document.querySelectorAll<HTMLElement>('.media img')) {
+    scrollMotion.add(image, { parallax: 18, scale: [1.045, 1], start: 0.12, end: 0.9 });
+  }
+  window.addEventListener('pagehide', () => scrollMotion.dispose(), { once: true });
+}
+window.addEventListener('pagehide', () => motion.dispose(), { once: true });

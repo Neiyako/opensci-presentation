@@ -21,7 +21,10 @@
     "test": "playwright test",
     "check": "tsc --noEmit && node scripts/check-project.mjs && node scripts/check-assets.mjs --all && node scripts/build-style-atlas.mjs --check && node scripts/fetch-style-atlas-assets.mjs --check",
     "verify": "npm run check && npm run test && npm run build",
-    "install:skills": "bash scripts/install-skills.sh"
+    "install:skills": "bash scripts/install-skills.sh",
+    "motion:audit": "node scripts/motion-audit.mjs",
+    "motion:shots": "node scripts/motion-baseline.mjs --tag after",
+    "motion:compare": "node scripts/motion-compare.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

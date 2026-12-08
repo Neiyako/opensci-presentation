@@ -190,7 +190,7 @@ export const mission: SlideMeta = {
   chapter: '任务',
   title: '把巡检变成持续在场',
   kind: '任务与约束',
-  transition: 'fade',
+  transition: 'curtain',
   notes:
     '本页约 80 秒。先讲约束，不要先讲功能：时间预算、通道宽度、温度、闭环时延，这四件事决定了机器人能做成什么样。\n\n路线图是示意，不是地理精确图；42 个点位与 1.2 km 都是演示设定。强调“不改造既有通道”是设计前提。\n\n最后一句留给下一页：约束不是限制，而是系统架构的输入。',
   factory: ({ root }) => {

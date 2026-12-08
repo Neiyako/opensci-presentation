@@ -50,6 +50,17 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 - `interactions.md` and `scenes.md` own component/scene APIs, fallback and disposal.
 - `backgrounds.md`, `containers.md` and `performance.md` extend the visual-engine rules; when they conflict with `references/visual-engine/`, the visual-engine contract wins for composition, this directory wins for runtime behavior.
 
+## Motion Design Engine (V5)
+
+`references/presentation-engine/motion-engine.md` is the continuous-motion contract. One `MotionOrchestrator` per deck owns the clock, pointer, pause reasons, reduced-motion state and quality tier; every canvas, SVG and Three.js surface registers a ticker instead of starting its own loop.
+
+- Five visual layers: ambient background, geometric (particles/lines), content (kinetic type/scroll), spatial (Three.js), interaction. The scheduler runs four runtime priorities: primary, secondary, ambient, interaction.
+- Modules: `particles.ts` (ambient/flow/network/morph/interactive/scientific), `lines.ts` (SVG draw, flowing paths, network, radar/grid), `background.ts` (9 modes), `kinetic.ts` (CJK word segmentation), `scroll.ts`, `cinematic.ts`, `three-lines.ts`.
+- Three tiers (`high`/`balanced`/`lite`) gate particle count, DPR, ambient surfaces, WebGL and link density. `prefers-reduced-motion` renders static frames and disables ambient entirely.
+- Global switch: `M` in a deck or `deck.setMotion()`, persisted in `localStorage`. Page transitions can be skipped with Next; `deck.skipTransition()` is explicit.
+- `gallery.html` hosts 15 runnable demos with play/pause/reset/params; `npm run motion:audit` writes `qa/motion/REPORT.md`.
+- Do not stack decoration without a content job; at most one primary motion per slide.
+
 ## Routing table
 
 | Need | Skill |
@@ -63,7 +74,7 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 | Compose a single slide with hierarchy and rhythm | `layout-engine` |
 | Typography, CJK typesetting, font pairing | `typography` |
 | Color systems, contrast, semantic palettes | `color-design` |
-| Motion, transitions, choreography, fragments | `motion-design`; `references/presentation-engine/fragments.md` |
+| Motion, transitions, choreography, fragments | `motion-design`; `references/presentation-engine/motion-engine.md`, `fragments.md` |
 | Interaction models, state, discoverability | `interaction-design`; `references/presentation-engine/interactions.md` |
 | Charts, diagrams, scientific integrity | `scientific-visualization` |
 | Infographics and explanatory graphics | `infographic-design` |
@@ -143,7 +154,7 @@ A visual QA pass requires at least two screenshot/fix rounds and a final contact
 Load only what the current slide or decision needs:
 
 - `references/visual-engine/` — the Editorial Visual Engine contract: artifact modes, background systems, 5–15 type roles, card grammar, asset curation, STEP 1–9 and the C1–C10/A1–A10 gates. Read `README.md` first; it supersedes conflicting older rules.
-- `references/presentation-engine/` — the V3 runtime contract: fragments/steps, presenter mode and recovery, interaction components, Three.js scenes, V3 backgrounds, containers/layouts, performance budgets and audit verdicts. Read `README.md` first; it owns time, interaction and space.
+- `references/presentation-engine/` — the runtime contract: fragments/steps, presenter mode and recovery, interaction components, Three.js scenes, V3 backgrounds, containers/layouts, performance budgets, the V5 Motion Design Engine and audit verdicts. Read `README.md` first; it owns time, interaction and space.
 - `references/design-principles/` — anti-template tests, hierarchy, composition rhythm, narrative structure.
 - `references/visual-styles/` — 15 deep style families with rules, not mood boards.
 - `references/style-atlas/` — 30 compact style recipes (70/22/8 palettes, English prompt words, type voices, material, motion, fusion pairs), a rotation playbook, generated CSS, a visual preview and 30 openly licensed (PD/CC) reference images.

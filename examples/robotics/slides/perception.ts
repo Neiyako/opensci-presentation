@@ -1,5 +1,5 @@
-import { h } from '../../../engine/src';
-import type { SlideMeta } from '../../../engine/src';
+import { h, kineticText } from '../../../engine/src';
+import type { MotionTicker, SlideMeta } from '../../../engine/src';
 import { note, tag } from '../ui';
 
 const W = 760;
@@ -52,7 +52,7 @@ export const perception: SlideMeta = {
   chapter: '感知',
   title: '一帧点云如何变成事件',
   kind: '感知流水线',
-  transition: 'fade',
+  transition: 'wipe',
   notes:
     '本页约 130 秒。点击“下一阶段”，让观众看到同一帧点云如何被逐步处理：原始点云、地面剥离、聚类、检测与跟踪。\n\n不要把它讲成“AI 魔法”。强调每一步都有明确的输入、输出与失败方式；85 ms 是预算值，不是实测。\n\n最后指出：检测框不是结论，事件还需要规则与人工复核。',
   factory: (ctx) => {
@@ -79,6 +79,7 @@ export const perception: SlideMeta = {
       { class: 'rb-btn', type: 'button', onclick: () => setStage(0) },
       '重置',
     );
+    const titleEl = h('h1', { class: 'rb-title' }, '一帧点云，如何变成一条事件');
 
     const steps = PIPELINE.map((step, index) =>
       h(
@@ -111,7 +112,7 @@ export const perception: SlideMeta = {
             'div',
             { class: 'rb-head__left' },
             h('div', { class: 'rb-kicker' }, '05 / PERCEPTION PIPELINE'),
-            h('h1', { class: 'rb-title' }, '一帧点云，如何变成一条事件'),
+            titleEl,
             h(
               'p',
               { class: 'rb-lede' },
@@ -141,6 +142,12 @@ export const perception: SlideMeta = {
               h('span', null, h('em', null, 'LATENCY'), latencyOut),
             ),
             h('span', { class: 'rb-stage-label' }, 'PERCEPTION / 1 FRAME'),
+            h(
+              'span',
+              { class: 'rb-perception__scan-hud', 'aria-hidden': 'true' },
+              'SCANLINE / 模拟扫描',
+            ),
+            h('span', { class: 'motion-badge rb-perception__badge' }, 'SCAN / 模拟识别'),
           ),
           h(
             'aside',
@@ -176,10 +183,23 @@ export const perception: SlideMeta = {
       ),
     );
 
+    const titleMotion = reducedMotion
+      ? null
+      : kineticText(titleEl, ctx.motion, { variant: 'rise' });
+
     const paint = canvas.getContext('2d');
     let width = W;
     let height = H;
     let dpr = 1;
+
+    let staticMode = reducedMotion;
+    let scanPhase = 0;
+    let revealClock = 0;
+    let clock = 0;
+    const SCAN_PERIOD = 5.2;
+
+    const clamp01 = (value: number): number =>
+      value <= 0 ? 0 : value >= 1 ? 1 : value;
 
     const rand = rng(20261206);
     const points: Pt[] = [];
@@ -220,7 +240,7 @@ export const perception: SlideMeta = {
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, ctx.quality === 'low' ? 1 : 2);
+      dpr = Math.min(window.devicePixelRatio || 1, ctx.quality === 'lite' ? 1 : 2);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       paint?.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -268,6 +288,36 @@ export const perception: SlideMeta = {
       paint.lineTo(610, 60);
       paint.stroke();
       paint.setLineDash([]);
+    }
+
+    function drawScanBand(): void {
+      if (!paint) return;
+      const y = scanPhase * H;
+      const band = 96;
+      paint.save();
+      paint.globalCompositeOperation = 'lighter';
+      const gradient = paint.createLinearGradient(0, y - band, 0, y);
+      gradient.addColorStop(0, 'rgba(95,212,232,0)');
+      gradient.addColorStop(0.68, 'rgba(95,212,232,.035)');
+      gradient.addColorStop(1, 'rgba(95,212,232,.11)');
+      paint.fillStyle = gradient;
+      paint.fillRect(0, Math.max(0, y - band), W, Math.min(band, y));
+      paint.strokeStyle = 'rgba(160,236,248,.34)';
+      paint.lineWidth = 1;
+      paint.beginPath();
+      paint.moveTo(0, Math.round(y) + 0.5);
+      paint.lineTo(W, Math.round(y) + 0.5);
+      paint.stroke();
+      const tickStep = ctx.quality === 'lite' ? 80 : 40;
+      paint.strokeStyle = 'rgba(160,236,248,.26)';
+      for (let x = tickStep; x < W; x += tickStep) {
+        const tall = x % (tickStep * 3) === 0;
+        paint.beginPath();
+        paint.moveTo(x + 0.5, y - (tall ? 7 : 4));
+        paint.lineTo(x + 0.5, y);
+        paint.stroke();
+      }
+      paint.restore();
     }
 
     function drawRover(): void {
@@ -320,31 +370,53 @@ export const perception: SlideMeta = {
       paint.globalAlpha = 1;
     }
 
+    function boxGrow(index: number): number {
+      if (staticMode) return 1;
+      return clamp01((revealClock - index * 0.12) / 0.38);
+    }
+
+    function labelCount(index: number): number {
+      if (staticMode) return 1;
+      return clamp01((revealClock - 0.3 - index * 0.12) / 0.6);
+    }
+
     function drawBoxes(): void {
       if (!paint || stage < 2) return;
+      const pulse = staticMode ? 0.55 : 0.5 + 0.5 * Math.sin(clock * 1.25);
       clusters.forEach((cluster, index) => {
         const pad = 20;
         const x = cluster.cx - 45 - pad;
         const y = cluster.cy - 34 - pad;
         const w = 90 + pad * 2;
         const h = 68 + pad * 2;
+        const grow = boxGrow(index);
+        if (grow <= 0) return;
+        if (stage === 3) {
+          paint.save();
+          paint.globalCompositeOperation = 'lighter';
+          paint.globalAlpha = (0.04 + pulse * 0.08) * grow;
+          paint.fillStyle = cluster.color;
+          paint.fillRect(x - 8, y - 8, w + 16, h + 16);
+          paint.restore();
+        }
+        const perimeter = 2 * (w + h);
         paint.strokeStyle = cluster.color;
         paint.lineWidth = stage === 3 ? 1.6 : 1;
-        paint.setLineDash(stage === 3 ? [] : [5, 5]);
-        paint.globalAlpha = stage === 3 ? 0.95 : 0.55;
+        paint.globalAlpha = (stage === 3 ? 0.95 : 0.55) * (0.35 + 0.65 * grow);
+        paint.setLineDash([perimeter * grow, perimeter]);
         paint.strokeRect(x, y, w, h);
         paint.setLineDash([]);
         if (stage === 3) {
+          const count = labelCount(index);
+          const confValue = count >= 1 ? cluster.conf : cluster.conf * count;
+          paint.globalAlpha = 0.9 * grow;
           paint.fillStyle = cluster.color;
           paint.fillRect(x, y - 18, w, 18);
+          paint.globalAlpha = grow;
           paint.fillStyle = '#061118';
           paint.font = '10px "IBM Plex Mono", monospace';
           paint.textAlign = 'left';
-          paint.fillText(
-            `${cluster.label}  ${cluster.conf.toFixed(2)}`,
-            x + 6,
-            y - 5,
-          );
+          paint.fillText(`${cluster.label}  ${confValue.toFixed(2)}`, x + 6, y - 5);
           paint.fillStyle = cluster.color;
           paint.font = '9px "IBM Plex Mono", monospace';
           paint.fillText(`ID ${String(index + 1).padStart(2, '0')}`, x + 2, y + h + 13);
@@ -357,6 +429,7 @@ export const perception: SlideMeta = {
       if (!paint) return;
       paint.clearRect(0, 0, W, H);
       drawBackground();
+      drawScanBand();
       drawPoints();
       drawBoxes();
       drawRover();
@@ -397,6 +470,7 @@ export const perception: SlideMeta = {
 
     function setStage(next: number): void {
       stage = ((next % 4) + 4) % 4;
+      revealClock = 0;
       renderStage();
     }
 
@@ -404,7 +478,51 @@ export const perception: SlideMeta = {
 
     const observer = new ResizeObserver(() => resize());
     observer.observe(canvas);
-    ctx.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+
+    let ticker: MotionTicker | null = null;
+    if (!reducedMotion) {
+      ticker = ctx.motion.add(
+        'perception:scan',
+        (state) => {
+          staticMode = state.reduced;
+          if (staticMode) {
+            scanPhase = 0;
+            draw();
+            return;
+          }
+          scanPhase = (state.elapsed / SCAN_PERIOD) % 1;
+          clock = state.elapsed;
+          revealClock = Math.min(3, revealClock + state.dt);
+          draw();
+        },
+        { layer: 'primary' },
+      );
+    }
+
+    const onMotionChange = (): void => {
+      if (ctx.motion.reduced) {
+        staticMode = true;
+        scanPhase = 0;
+        draw();
+        ticker?.pause();
+        return;
+      }
+      staticMode = false;
+      ticker?.play();
+    };
+    if (ticker) window.addEventListener('opensci:motionchange', onMotionChange);
+
+    let cleanedUp = false;
+    function cleanup(): void {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      ticker?.dispose();
+      ticker = null;
+      observer.disconnect();
+      titleMotion?.dispose();
+      window.removeEventListener('opensci:motionchange', onMotionChange);
+    }
+    ctx.signal.addEventListener('abort', cleanup, { once: true });
 
     setStage(reducedMotion ? 3 : 0);
     requestAnimationFrame(resize);
@@ -413,6 +531,7 @@ export const perception: SlideMeta = {
       enter: () => {
         if (reducedMotion) setStage(3);
       },
+      dispose: cleanup,
     };
   },
 };

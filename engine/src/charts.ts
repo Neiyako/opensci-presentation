@@ -151,7 +151,7 @@ export function createChart(
   const chart = echarts.init(el, undefined, {
     renderer: 'canvas',
     devicePixelRatio:
-      ctx.quality === 'low' ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+      Math.min(window.devicePixelRatio || 1, ctx.quality === 'lite' ? 1 : 2),
     width: el.clientWidth || undefined,
     height: el.clientHeight || undefined,
   });

@@ -1,0 +1,25 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage();
+await page.goto('http://127.0.0.1:5173/examples/robotics/?motion=off#cover', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1200);
+const result = await page.evaluate(async () => {
+  const { MotionOrchestrator } = await import('/engine/src/motion/orchestrator.ts');
+  const raf = window.requestAnimationFrame.bind(window);
+  let calls = 0;
+  window.requestAnimationFrame = (cb) => raf((t) => { calls += 1; cb(t); });
+  const m = new MotionOrchestrator({ enabled: true });
+  const t = m.add('paused-only', () => {}, { paused: true });
+  calls = 0;
+  await new Promise((r) => setTimeout(r, 1000));
+  const withPausedTicker = calls;
+  t.dispose();
+  calls = 0;
+  await new Promise((r) => setTimeout(r, 1000));
+  const afterDispose = calls;
+  m.dispose();
+  window.requestAnimationFrame = raf;
+  return { withPausedTicker, afterDispose };
+});
+console.log(JSON.stringify(result, null, 2));
+await browser.close();

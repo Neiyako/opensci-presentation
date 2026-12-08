@@ -1,0 +1,55 @@
+/* architecture — motion additions (owner: architecture slide). */
+
+/* Signal overlay: above the SVG edges, below the clickable node buttons. */
+.rb-arch__links {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rb-arch__nodes--over {
+  z-index: 2;
+}
+
+/* Ring pulse on node buttons; each node carries --node-pulse-delay from TS. */
+.rb-node--pulse::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  opacity: 0;
+  pointer-events: none;
+  animation: rb-arch-node-pulse 3.4s var(--ease-out, ease-out) infinite;
+  animation-delay: var(--node-pulse-delay, 0s);
+}
+
+@keyframes rb-arch-node-pulse {
+  0%,
+  10% {
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.55;
+  }
+
+  46% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-node--pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.deck[data-motion="off"] .rb-node--pulse::after {
+  animation: none;
+  opacity: 0;
+}

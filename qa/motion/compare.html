@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Engine — Before / After</title>
+<style>
+  :root { color-scheme: dark; --bg:#04121a; --panel:#071c26; --line:#173846; --ink:#e6f1f4; --muted:#7e9aa8; --accent:#5fd4e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.55 Inter, system-ui, sans-serif; }
+  main { max-width: 1500px; margin: 0 auto; padding: 32px 28px 80px; }
+  h1 { font: 500 clamp(32px,4vw,58px)/1 Archivo, sans-serif; letter-spacing:-.04em; margin: 0 0 8px; }
+  h2 { margin: 40px 0 14px; font: 500 18px/1.2 "IBM Plex Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  .lede { color: var(--muted); margin: 0 0 22px; max-width: 780px; }
+  .verdict { display:inline-block; padding:4px 10px; border:1px solid var(--line); border-radius:999px; font: 11px "IBM Plex Mono", monospace; letter-spacing:.1em; color:var(--accent); }
+  .pairs { display:grid; gap:22px; }
+  .pair { border:1px solid var(--line); background:var(--panel); border-radius:6px; overflow:hidden; }
+  .pair header { display:flex; justify-content:space-between; padding:10px 14px; border-bottom:1px solid var(--line); font:10px "IBM Plex Mono", monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .frames { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); }
+  figure { margin:0; background:#050f16; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:8px 12px; font:9px "IBM Plex Mono", monospace; letter-spacing:.12em; color:var(--muted); }
+  .missing { display:grid; place-items:center; min-height:220px; color:var(--muted); font:10px "IBM Plex Mono", monospace; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font:10px "IBM Plex Mono", monospace; letter-spacing:.1em; color:var(--muted); }
+  td.PASS { color:#7ee0b8; } td.FAIL { color:#ff6459; } td.CONDITIONAL_PASS { color:#ffb454; } td.NOT_RUN { color:#7e9aa8; }
+  @media (max-width:900px) { .frames { grid-template-columns:1fr; } }
+</style>
+</head>
+<body><main>
+  <h1>Motion Engine — 升级前后对比</h1>
+  <p class="lede">真实 Chromium 截图；同一份 ORCA-1 内容、同一视口。升级后截图与 FPS 由 scripts/motion-baseline.mjs 与 scripts/motion-audit.mjs 生成。路径规划页为本次新增页面，没有升级前基线。</p>
+  <p><span class="verdict">VERDICT: PASS</span></p>
+  <section><h2>desktop-1440x900</h2>
+      <article class="pair">
+        <header><span class="slide">cover</span><span class="vp">desktop-1440x900</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/desktop-1440x900/cover.png" alt="cover before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/desktop-1440x900/cover.png" alt="cover after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">architecture</span><span class="vp">desktop-1440x900</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/desktop-1440x900/architecture.png" alt="architecture before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/desktop-1440x900/architecture.png" alt="architecture after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">slam</span><span class="vp">desktop-1440x900</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/desktop-1440x900/slam.png" alt="slam before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/desktop-1440x900/slam.png" alt="slam after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">planning</span><span class="vp">desktop-1440x900</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><div class="missing">无基线</div></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/desktop-1440x900/planning.png" alt="planning after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">mission</span><span class="vp">desktop-1440x900</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/desktop-1440x900/mission.png" alt="mission before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/desktop-1440x900/mission.png" alt="mission after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">perception</span><span class="vp">desktop-1440x900</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/desktop-1440x900/perception.png" alt="perception before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/desktop-1440x900/perception.png" alt="perception after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">roadmap</span><span class="vp">desktop-1440x900</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/desktop-1440x900/roadmap.png" alt="roadmap before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/desktop-1440x900/roadmap.png" alt="roadmap after"></figure>
+        </div>
+      </article></section><section><h2>stage-1920x1080</h2>
+      <article class="pair">
+        <header><span class="slide">cover</span><span class="vp">stage-1920x1080</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/stage-1920x1080/cover.png" alt="cover before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/stage-1920x1080/cover.png" alt="cover after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">architecture</span><span class="vp">stage-1920x1080</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/stage-1920x1080/architecture.png" alt="architecture before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/stage-1920x1080/architecture.png" alt="architecture after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">slam</span><span class="vp">stage-1920x1080</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/stage-1920x1080/slam.png" alt="slam before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/stage-1920x1080/slam.png" alt="slam after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">planning</span><span class="vp">stage-1920x1080</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><div class="missing">无基线</div></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/stage-1920x1080/planning.png" alt="planning after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">mission</span><span class="vp">stage-1920x1080</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/stage-1920x1080/mission.png" alt="mission before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/stage-1920x1080/mission.png" alt="mission after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">perception</span><span class="vp">stage-1920x1080</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/stage-1920x1080/perception.png" alt="perception before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/stage-1920x1080/perception.png" alt="perception after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">roadmap</span><span class="vp">stage-1920x1080</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/stage-1920x1080/roadmap.png" alt="roadmap before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/stage-1920x1080/roadmap.png" alt="roadmap after"></figure>
+        </div>
+      </article></section><section><h2>mobile-390x844</h2>
+      <article class="pair">
+        <header><span class="slide">cover</span><span class="vp">mobile-390x844</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/mobile-390x844/cover.png" alt="cover before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/mobile-390x844/cover.png" alt="cover after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">architecture</span><span class="vp">mobile-390x844</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/mobile-390x844/architecture.png" alt="architecture before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/mobile-390x844/architecture.png" alt="architecture after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">slam</span><span class="vp">mobile-390x844</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/mobile-390x844/slam.png" alt="slam before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/mobile-390x844/slam.png" alt="slam after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">planning</span><span class="vp">mobile-390x844</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><div class="missing">无基线</div></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/mobile-390x844/planning.png" alt="planning after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">mission</span><span class="vp">mobile-390x844</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/mobile-390x844/mission.png" alt="mission before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/mobile-390x844/mission.png" alt="mission after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">perception</span><span class="vp">mobile-390x844</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/mobile-390x844/perception.png" alt="perception before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/mobile-390x844/perception.png" alt="perception after"></figure>
+        </div>
+      </article>
+      <article class="pair">
+        <header><span class="slide">roadmap</span><span class="vp">mobile-390x844</span></header>
+        <div class="frames">
+          <figure><figcaption>升级前 / BEFORE</figcaption><img src="before/mobile-390x844/roadmap.png" alt="roadmap before"></figure>
+          <figure><figcaption>升级后 / AFTER</figcaption><img src="after/mobile-390x844/roadmap.png" alt="roadmap after"></figure>
+        </div>
+      </article></section>
+  <h2>验收检查</h2>
+  <table><thead><tr><th>检查</th><th>结论</th><th>证据</th></tr></thead><tbody><tr><td>快速连续翻页不卡死</td><td class="PASS">PASS</td><td>10 次快速方向键后 index=7, animating=false, motion.total=2</td></tr><tr><td>翻页响应（中位）</td><td class="PASS">PASS</td><td>中位 859 ms（含转场与页面入场）</td></tr><tr><td>循环切页后内存增长</td><td class="PASS">PASS</td><td>15 次切页后 JS 堆增长 10.18 MB（headless，advisory）</td></tr><tr><td>离场场景释放</td><td class="PASS">PASS</td><td>非当前层残留 3D canvas: 0</td></tr><tr><td>每页 Primary Motion ≤ 1</td><td class="PASS">PASS</td><td>采样 18 页，最大 primary ticker=1</td></tr><tr><td>reduced-motion 生效</td><td class="PASS">PASS</td><td>reduced=true, ambient=0, 画面差异=0.0000, active=0</td></tr><tr><td>Lite 档位降级</td><td class="PASS">PASS</td><td>tier=lite, ambient=0, canvases=1, fps=60</td></tr><tr><td>Balanced 档位</td><td class="PASS">PASS</td><td>tier=balanced, ambient=1, active=4, fps=61, 画面差异=0.7190</td></tr><tr><td>全局动态开关</td><td class="PASS">PASS</td><td>关闭后 active=0, 静止差异=0.0000, 恢复差异=0.9937</td></tr><tr><td>页面隐藏时暂停</td><td class="PASS">PASS</td><td>hidden 时 running=false，恢复后 running=true</td></tr><tr><td>Motion Gallery 组件库</td><td class="PASS">PASS</td><td>15 个可运行 demo，play/pause/reset 控件 15/15/15，fps=61</td></tr><tr><td>Gallery 参数与实现说明</td><td class="PASS">PASS</td><td>可调参数 28 个，实现说明 15/15，SIMULATED 标记 3</td></tr><tr><td>Gallery 暂停 / 恢复</td><td class="PASS">PASS</td><td>暂停后差异=0.0000，恢复后差异=0.9938，状态=live</td></tr><tr><td>Gallery 视口内自动播放</td><td class="PASS">PASS</td><td>进入视口后处于 LIVE 的卡片 6 个</td></tr></tbody></table>
+</main></body></html>

@@ -1,9 +1,9 @@
 # Presentation Engine — V3 module contract
 
 This directory documents the runtime that turns a deck from a sequence of pages
-into a live presentation: fragments (animation steps), presenter sync, scene
-library, interaction components, container systems, performance budgets and
-audit hooks.
+into a live presentation: fragments (animation steps), presenter sync, the
+Motion Design Engine (one clock for continuous motion), scene library,
+interaction components, container systems, performance budgets and audit hooks.
 
 `references/visual-engine/` remains the visual composition contract
 (backgrounds, type, cards, assets). This directory owns **time, interaction and
@@ -13,6 +13,7 @@ space**.
 |---|---|---|
 | Presentation Engine | `engine/src/deck.ts` | stage, layers, transitions, navigation, overview, notes, black screen, full screen, print, timer |
 | Animation Orchestration | `engine/src/steps.ts`, `engine/src/motion.ts` | `[data-step]` fragments, `[data-reveal]` entrance, step queue, skip |
+| Motion Design Engine | `engine/src/motion/` | one clock/pointer/pause model, quality tiers, particles, lines, ambient backgrounds, kinetic type, scroll motion, cinematic transitions, 3D curves |
 | Presenter Link | `engine/src/presenter.ts` | second-window state, notes, clock, step, black screen, commands |
 | Interaction Components | `engine/src/interact.ts` | tabs, disclosure, reveal, range, compare, hotspots, lightbox, stepper, timeline |
 | Three.js Scene Library | `engine/src/scenes.ts` | particle field, shader background, wire object, data sculpture, dot sphere, network |
@@ -38,6 +39,7 @@ A work may use fewer modules; it may not skip the gates owned by the ones it use
 | [backgrounds.md](backgrounds.md) | Choosing mesh/aurora/noise/liquid fields, layer counting, readability |
 | [containers.md](containers.md) | Choosing card shapes, grid structures and layout primitives |
 | [performance.md](performance.md) | Budgets, QA commands, audit verdicts, WebGL checklist |
+| [motion-engine.md](motion-engine.md) | Building continuous motion: orchestrator contract, particles, lines, backgrounds, kinetic type, scroll, transitions, gallery, audit |
 
 ## Minimal contract
 

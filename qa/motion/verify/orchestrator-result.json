@@ -1,0 +1,51 @@
+{
+  "errors": [],
+  "frameSchedulingWhilePlaying": true,
+  "rafScheduledAfterAllPaused": 19,
+  "statsAtPause": {
+    "fps": 60,
+    "active": 0,
+    "total": 1,
+    "tier": "high",
+    "enabled": true,
+    "reduced": false,
+    "timeScale": 1,
+    "layers": {
+      "primary": 0,
+      "secondary": 1,
+      "ambient": 0,
+      "interaction": 0
+    }
+  },
+  "statsAfterPause": {
+    "fps": 60,
+    "active": 0,
+    "total": 1,
+    "tier": "high",
+    "enabled": true,
+    "reduced": false,
+    "timeScale": 1,
+    "layers": {
+      "primary": 0,
+      "secondary": 1,
+      "ambient": 0,
+      "interaction": 0
+    }
+  },
+  "rafScheduledWithOnlyPausedTicker": 35,
+  "idleStats": {
+    "fps": 60,
+    "active": 0,
+    "total": 1,
+    "tier": "high",
+    "enabled": true,
+    "reduced": false,
+    "timeScale": 1,
+    "layers": {
+      "primary": 0,
+      "secondary": 1,
+      "ambient": 0,
+      "interaction": 0
+    }
+  }
+}

@@ -46,12 +46,14 @@ export default defineConfig({
     rollupOptions: {
       input: {
         landing: resolve(root, 'index.html'),
+        gallery: resolve(root, 'gallery.html'),
         scientific: resolve(root, 'examples/scientific/index.html'),
         robotics: resolve(root, 'examples/robotics/index.html'),
         product: resolve(root, 'examples/product/index.html'),
         journal: resolve(root, 'examples/journal/index.html'),
         signals: resolve(root, 'examples/signals/index.html'),
         editorial: resolve(root, 'examples/editorial/index.html'),
+        eastClimate: resolve(root, 'examples/east-climate/index.html'),
         presenter: resolve(root, 'presenter.html'),
       },
     },

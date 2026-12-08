@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { DeckSlideContext } from './types';
+import { dprCap } from './motion/quality';
+import type { MotionState, MotionTicker } from './motion/types';
 
 export interface StageOptions {
   fov?: number;
@@ -30,6 +32,8 @@ export interface Stage {
   dispose(): void;
 }
 
+let stageSerial = 0;
+
 export function webglAvailable(): boolean {
   try {
     const canvas = document.createElement('canvas');
@@ -56,9 +60,7 @@ export function createStage(
     alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, ctx.quality === 'low' ? 1 : 2),
-  );
+  renderer.setPixelRatio(dprCap(ctx.quality));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
@@ -88,6 +90,10 @@ export function createStage(
     controls.autoRotate = Boolean(options.autoRotate) && !ctx.reducedMotion;
     controls.autoRotateSpeed = options.autoRotateSpeed ?? 0.55;
     controls.update();
+    if (ctx.reducedMotion || ctx.quality === 'lite') {
+      // No ticker runs in static tiers; redraw when the user drags the camera.
+      controls.addEventListener('change', () => renderer.render(scene, camera));
+    }
   }
 
   let width = 1600;
@@ -102,6 +108,9 @@ export function createStage(
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    // Static tiers do not run a ticker, so a resize would otherwise leave the
+    // cleared canvas blank until the next enter.
+    if (ctx.reducedMotion || ctx.quality === 'lite') renderer.render(scene, camera);
   };
 
   const resizeObserver = new ResizeObserver(() => resize());
@@ -109,30 +118,36 @@ export function createStage(
   resize();
 
   let running = false;
-  let raf = 0;
-  const clock = new THREE.Clock();
+  let elapsed = 0;
+  let ticker: MotionTicker | null = null;
   let onFrame = options.onFrame;
+  const stageId = `stage-${++stageSerial}`;
 
-  const loop = (): void => {
-    if (!running) return;
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const elapsed = clock.elapsedTime;
-    onFrame?.(dt, elapsed);
+  const tick = (state: MotionState): void => {
+    // The orchestrator already clamps dt and applies the global time scale.
+    elapsed += state.dt;
+    onFrame?.(state.dt, elapsed);
     controls?.update();
     renderer.render(scene, camera);
-    raf = requestAnimationFrame(loop);
   };
 
   const start = (): void => {
     if (running) return;
     running = true;
-    clock.start();
-    loop();
+    if (ctx.reducedMotion || ctx.quality === 'lite') {
+      // Static tiers keep one representative frame instead of a live loop.
+      onFrame?.(0, 0);
+      controls?.update();
+      renderer.render(scene, camera);
+      return;
+    }
+    ticker = ctx.motion.add(stageId, tick, { layer: 'primary' });
   };
 
   const stop = (): void => {
     running = false;
-    cancelAnimationFrame(raf);
+    ticker?.dispose();
+    ticker = null;
   };
 
   const dispose = (): void => {

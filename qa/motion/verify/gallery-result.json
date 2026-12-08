@@ -1,0 +1,175 @@
+{
+  "url": "http://127.0.0.1:5173/gallery.html",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "exportCount": 15,
+  "exportIds": [
+    "ambient-particles",
+    "interactive-particles",
+    "flow-field",
+    "network-particles",
+    "morphing-particles",
+    "svg-lines",
+    "flowing-curves",
+    "dynamic-grid",
+    "radar-scan",
+    "fluid-background",
+    "network-3d",
+    "kinetic-type",
+    "scroll-timeline",
+    "particle-dissolve",
+    "camera-transition"
+  ],
+  "exportTitles": [
+    "Ambient Particle Field",
+    "Interactive Particle Field",
+    "Flow Field",
+    "Network Particles",
+    "Morphing Particles",
+    "Animated SVG Lines",
+    "Flowing Curves",
+    "Dynamic Grid",
+    "Radar Scan",
+    "Fluid Background",
+    "3D Connection Network",
+    "Kinetic Typography",
+    "Scroll-driven Timeline",
+    "Particle Dissolve Transition",
+    "3D Camera Transition"
+  ],
+  "exportSimulated": [
+    "network-particles",
+    "radar-scan",
+    "network-3d"
+  ],
+  "domCount": 15,
+  "domTitles": [
+    "Ambient Particle Field",
+    "Interactive Particle Field",
+    "Flow Field",
+    "Network Particles",
+    "Morphing Particles",
+    "Animated SVG Lines",
+    "Flowing Curves",
+    "Dynamic Grid",
+    "Radar Scan",
+    "Fluid Background",
+    "3D Connection Network",
+    "Kinetic Typography",
+    "Scroll-driven Timeline",
+    "Particle Dissolve Transition",
+    "3D Camera Transition"
+  ],
+  "domIds": [
+    "ambient-particles",
+    "interactive-particles",
+    "flow-field",
+    "network-particles",
+    "morphing-particles",
+    "svg-lines",
+    "flowing-curves",
+    "dynamic-grid",
+    "radar-scan",
+    "fluid-background",
+    "network-3d",
+    "kinetic-type",
+    "scroll-timeline",
+    "particle-dissolve",
+    "camera-transition"
+  ],
+  "docTitlesMatchExport": true,
+  "docTitlesMatchDom": true,
+  "idsMatchExpected": true,
+  "uniqueIds": 15,
+  "controls": {
+    "play": 15,
+    "pause": 15,
+    "reset": 15,
+    "details": 15,
+    "params": 28
+  },
+  "simulatedCards": [
+    "demo-network-particles",
+    "demo-radar-scan",
+    "demo-network-3d"
+  ],
+  "liveAfterScroll": 4,
+  "statuses": [
+    {
+      "id": "demo-ambient-particles",
+      "status": "LIVE",
+      "state": "live"
+    },
+    {
+      "id": "demo-interactive-particles",
+      "status": "LIVE",
+      "state": "live"
+    },
+    {
+      "id": "demo-flow-field",
+      "status": "LIVE",
+      "state": "live"
+    },
+    {
+      "id": "demo-network-particles",
+      "status": "LIVE",
+      "state": "live"
+    },
+    {
+      "id": "demo-morphing-particles",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-svg-lines",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-flowing-curves",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-dynamic-grid",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-radar-scan",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-fluid-background",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-network-3d",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-kinetic-type",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-scroll-timeline",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-particle-dissolve",
+      "status": "IDLE",
+      "state": "idle"
+    },
+    {
+      "id": "demo-camera-transition",
+      "status": "IDLE",
+      "state": "idle"
+    }
+  ],
+  "lede": "15 个真实运行的动态组件：每个都能独立启动、暂停、重置和调参；没有 GIF，没有录屏，没有静态截图冒充动画。"
+}

@@ -1,0 +1,368 @@
+{
+  "tag": "after",
+  "generatedAt": "2026-12-08T12:29:53.566Z",
+  "base": "http://127.0.0.1:5173",
+  "viewports": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 37,
+          "canvases": [
+            {
+              "width": 1600,
+              "height": 900,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 686,
+              "height": 618,
+              "className": "rb-cover__canvas"
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 184,
+              "height": 138,
+              "className": "scene__canvas"
+            },
+            {
+              "width": 964,
+              "height": 484,
+              "className": "motion-surface rb-arch__links"
+            }
+          ]
+        },
+        {
+          "id": "slam",
+          "fps": 45,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 760,
+              "height": 460,
+              "className": "rb-slam__canvas"
+            }
+          ]
+        },
+        {
+          "id": "planning",
+          "fps": 60,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 994,
+              "height": 478,
+              "className": "motion-surface rb-plan__canvas"
+            }
+          ]
+        },
+        {
+          "id": "mission",
+          "fps": 41,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            }
+          ]
+        },
+        {
+          "id": "perception",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 760,
+              "height": 480,
+              "className": "rb-perception__canvas"
+            }
+          ]
+        },
+        {
+          "id": "roadmap",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 665,
+              "height": 425,
+              "className": "motion-surface rb-road__particles"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "stage-1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 26,
+          "canvases": [
+            {
+              "width": 1600,
+              "height": 900,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 686,
+              "height": 618,
+              "className": "rb-cover__canvas"
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "fps": 26,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 184,
+              "height": 138,
+              "className": "scene__canvas"
+            },
+            {
+              "width": 964,
+              "height": 484,
+              "className": "motion-surface rb-arch__links"
+            }
+          ]
+        },
+        {
+          "id": "slam",
+          "fps": 38,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 760,
+              "height": 460,
+              "className": "rb-slam__canvas"
+            }
+          ]
+        },
+        {
+          "id": "planning",
+          "fps": 56,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 994,
+              "height": 478,
+              "className": "motion-surface rb-plan__canvas"
+            }
+          ]
+        },
+        {
+          "id": "mission",
+          "fps": 47,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            }
+          ]
+        },
+        {
+          "id": "perception",
+          "fps": 53,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 760,
+              "height": 480,
+              "className": "rb-perception__canvas"
+            }
+          ]
+        },
+        {
+          "id": "roadmap",
+          "fps": 44,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 665,
+              "height": 425,
+              "className": "motion-surface rb-road__particles"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 59,
+          "canvases": [
+            {
+              "width": 1600,
+              "height": 900,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 686,
+              "height": 618,
+              "className": "rb-cover__canvas"
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "fps": 60,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 184,
+              "height": 138,
+              "className": "scene__canvas"
+            },
+            {
+              "width": 964,
+              "height": 484,
+              "className": "motion-surface rb-arch__links"
+            }
+          ]
+        },
+        {
+          "id": "slam",
+          "fps": 44,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 760,
+              "height": 460,
+              "className": "rb-slam__canvas"
+            }
+          ]
+        },
+        {
+          "id": "planning",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 994,
+              "height": 478,
+              "className": "motion-surface rb-plan__canvas"
+            }
+          ]
+        },
+        {
+          "id": "mission",
+          "fps": 48,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            }
+          ]
+        },
+        {
+          "id": "perception",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 760,
+              "height": 480,
+              "className": "rb-perception__canvas"
+            }
+          ]
+        },
+        {
+          "id": "roadmap",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 1424,
+              "height": 758,
+              "className": "motion-surface ambient-canvas"
+            },
+            {
+              "width": 665,
+              "height": 425,
+              "className": "motion-surface rb-road__particles"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

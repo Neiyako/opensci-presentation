@@ -1,0 +1,358 @@
+{
+  "summary": {
+    "cardCount": 15,
+    "allMounted": true,
+    "mountedWithoutVisual": [],
+    "withCanvas": 10,
+    "withSvg": 2,
+    "withDomOnly": 3,
+    "allButtons": true,
+    "badButtons": [],
+    "allHaveParam": true,
+    "paramCounts": {
+      "demo-ambient-particles": 3,
+      "demo-interactive-particles": 3,
+      "demo-flow-field": 3,
+      "demo-network-particles": 3,
+      "demo-morphing-particles": 2,
+      "demo-svg-lines": 1,
+      "demo-flowing-curves": 1,
+      "demo-dynamic-grid": 2,
+      "demo-radar-scan": 2,
+      "demo-fluid-background": 2,
+      "demo-network-3d": 2,
+      "demo-kinetic-type": 1,
+      "demo-scroll-timeline": 1,
+      "demo-particle-dissolve": 1,
+      "demo-camera-transition": 1
+    },
+    "simLabelCount": 3,
+    "simIds": [
+      "demo-network-particles",
+      "demo-radar-scan",
+      "demo-network-3d"
+    ],
+    "pausedStatus": "PAUSED",
+    "playingStatus": "LIVE",
+    "pauseDiff": 0,
+    "playDiff": 0.0021346659253878397,
+    "measured": [
+      {
+        "id": "demo-ambient-particles",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 1,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 3,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-interactive-particles",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 1,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 3,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-flow-field",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 1,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 3,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-network-particles",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 1,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 3,
+        "simLabels": 1,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-morphing-particles",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 1,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 2,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-svg-lines",
+        "tag": "SVG",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 0,
+        "svgs": 1,
+        "domElements": 5,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 1,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-flowing-curves",
+        "tag": "SVG",
+        "mounted": true,
+        "hostChildren": 2,
+        "canvases": 0,
+        "svgs": 1,
+        "domElements": 25,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 1,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-dynamic-grid",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 1,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 2,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-radar-scan",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 2,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 3,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 2,
+        "simLabels": 1,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-fluid-background",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 2,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 6,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 2,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-network-3d",
+        "tag": "WEBGL",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 2,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 2,
+        "simLabels": 1,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-kinetic-type",
+        "tag": "DOM",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 0,
+        "svgs": 0,
+        "domElements": 18,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 1,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-scroll-timeline",
+        "tag": "DOM",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 0,
+        "svgs": 0,
+        "domElements": 25,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 1,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-particle-dissolve",
+        "tag": "CANVAS 2D",
+        "mounted": true,
+        "hostChildren": 1,
+        "canvases": 0,
+        "svgs": 0,
+        "domElements": 13,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 1,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      },
+      {
+        "id": "demo-camera-transition",
+        "tag": "WEBGL",
+        "mounted": true,
+        "hostChildren": 2,
+        "canvases": 1,
+        "svgs": 0,
+        "domElements": 5,
+        "buttons": [
+          "play",
+          "pause",
+          "reset"
+        ],
+        "params": 1,
+        "simLabels": 0,
+        "status": "LIVE",
+        "hostSize": {
+          "w": 659,
+          "h": 412
+        }
+      }
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,28 @@
+/* cover — motion additions (owner: cover slide). */
+
+/* Decorative signal paths from the copy block to the 3D stage. The child
+   selector outranks deck.css's `.rb-cover > *` stacking rule so the overlay
+   stays behind the content. */
+.rb-cover > .rb-cover__motion-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rb-cover__motion-line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+}
+
+.rb-cover__motion-line--main {
+  stroke: var(--accent);
+  opacity: 0.3;
+}

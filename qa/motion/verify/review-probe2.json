@@ -1,0 +1,32 @@
+{
+  "loopHarness": {
+    "controlRaf": 60,
+    "controlUpdates": 64,
+    "reproRaf": 120,
+    "reproSelf": 3,
+    "reproAfter": 122
+  },
+  "gallery": {
+    "cardCount": 15,
+    "afterParams": [],
+    "errors": [],
+    "stats": {
+      "chips": [
+        "FPS 12",
+        "TIER high",
+        "MOTION ON",
+        "REDUCED OFF"
+      ],
+      "cards": 15
+    }
+  },
+  "coverOff": {
+    "stageBox": {
+      "x": 693.942138671875,
+      "y": 170.0437469482422,
+      "width": 617.34375,
+      "height": 556.3125
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "headerTimeMatches": true,
+  "headerTime": "2026-12-08T11:30:08.500Z",
+  "metricsGeneratedAt": "2026-12-08T11:30:08.500Z",
+  "headerVerdictMatches": true,
+  "headerVerdict": "PASS",
+  "metricsVerdict": "PASS",
+  "reportChecks": 13,
+  "metricsChecks": 13,
+  "checkMismatches": [],
+  "reportViewports": 18,
+  "metricsViewports": 18,
+  "viewportMismatches": [],
+  "summaryLines": {
+    "memory": {
+      "report": "- 内存：1.81 MB / 15 次切页（13.0 → 14.8 MB）",
+      "expected": "- 内存：1.81 MB / 15 次切页（13.0 → 14.8 MB）",
+      "match": true
+    },
+    "switch": {
+      "report": "- 全局开关：关闭后差异 0.0000，恢复后差异 0.9935",
+      "expected": "- 全局开关：关闭后差异 0.0000，恢复后差异 0.9935",
+      "match": true
+    },
+    "reduced": {
+      "report": "- reduced-motion：ambient=0, 差异=0.0000",
+      "expected": "- reduced-motion：ambient=0, 差异=0.0000",
+      "match": true
+    },
+    "lite": {
+      "report": "- Lite 档位：tier=lite, ambient=0, fps=61",
+      "expected": "- Lite 档位：tier=lite, ambient=0, fps=61",
+      "match": true
+    },
+    "balanced": {
+      "report": "- Balanced 档位：tier=balanced, ambient=1, fps=61, 差异=0.7210",
+      "expected": "- Balanced 档位：tier=balanced, ambient=1, fps=61, 差异=0.7210",
+      "match": true
+    }
+  }
+}

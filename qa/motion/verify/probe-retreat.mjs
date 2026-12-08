@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors=[]; page.on('pageerror',e=>errors.push(String(e)));
+await page.goto('http://127.0.0.1:5173/examples/robotics/#architecture', { waitUntil:'networkidle' });
+await page.waitForTimeout(2000);
+const before = await page.evaluate(()=>({index: window.__OPENSCI_DECK__.index, step: window.__OPENSCI_DECK__.step, steps: window.__OPENSCI_DECK__.steps}));
+await page.keyboard.press('ArrowLeft');
+await page.waitForTimeout(1600);
+const after1 = await page.evaluate(()=>({index: window.__OPENSCI_DECK__.index, step: window.__OPENSCI_DECK__.step, hash: location.hash}));
+await page.keyboard.press('ArrowLeft');
+await page.waitForTimeout(1600);
+const after2 = await page.evaluate(()=>({index: window.__OPENSCI_DECK__.index, step: window.__OPENSCI_DECK__.step, hash: location.hash}));
+console.log(JSON.stringify({before, after1, after2, errors}, null, 2));
+await browser.close();

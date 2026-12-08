@@ -1,0 +1,114 @@
+/* roadmap — closing loop, ambient particle field, kinetic close line
+   (owner: roadmap slide; scoped to .rb-road-* only). */
+
+.rb-road__right {
+  position: relative;
+}
+
+/* Particle field sits behind the four phase cards. */
+.rb-road__field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.86;
+  -webkit-mask-image: radial-gradient(ellipse 80% 84% at 52% 44%, #000 28%, transparent 82%);
+  mask-image: radial-gradient(ellipse 80% 84% at 52% 44%, #000 28%, transparent 82%);
+}
+
+.rb-road__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Closed loop drawn through the phase markers, behind the timeline. */
+.rb-road__loop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rb-road__loop-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 70%, transparent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+
+.rb-road__loop-flow {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.rb-road__loop-node {
+  fill: var(--bg);
+  stroke: color-mix(in srgb, var(--accent) 55%, transparent);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.rb-road__loop-node--done {
+  stroke: var(--accent);
+}
+
+.rb-road__loop-node--current {
+  stroke: var(--accent-2);
+  fill: color-mix(in srgb, var(--accent-2) 18%, var(--bg));
+}
+
+.rb-road__loop-node--current.is-current {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rb-road-loop-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes rb-road-loop-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.2;
+    transform: scale(1.6);
+  }
+}
+
+.rb-road__timeline,
+.rb-road__log {
+  position: relative;
+  z-index: 2;
+}
+
+.rb-road__line {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-road__loop-node--current.is-current {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.deck[data-motion='off'] .rb-road__loop-node--current.is-current {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}

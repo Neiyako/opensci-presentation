@@ -75,6 +75,55 @@ export const TRANSITIONS: Record<Exclude<TransitionName, 'none'>, TransitionSpec
     duration: 700,
     easing: EASE_OUT,
   },
+  crossfade: {
+    enter: [
+      { opacity: 0, transform: 'scale(1.012)' },
+      { opacity: 1, transform: 'scale(1)' },
+    ],
+    leave: [{ opacity: 1 }, { opacity: 0 }],
+    duration: 560,
+    easing: EASE_OUT,
+  },
+  depth: {
+    enter: [
+      {
+        transform: 'perspective(1400px) translateZ(-260px) scale(0.96)',
+        filter: 'blur(10px)',
+        opacity: 0,
+      },
+      { transform: 'perspective(1400px) translateZ(0) scale(1)', filter: 'blur(0px)', opacity: 1 },
+    ],
+    leave: [
+      { transform: 'perspective(1400px) translateZ(0) scale(1)', filter: 'blur(0px)', opacity: 1 },
+      { transform: 'perspective(1400px) translateZ(180px) scale(1.04)', filter: 'blur(8px)', opacity: 0 },
+    ],
+    duration: 780,
+    easing: EASE_IN_OUT,
+  },
+  curtain: {
+    enter: [{ opacity: 0.35 }, { opacity: 1 }],
+    leave: [{ opacity: 1 }, { opacity: 0.4 }],
+    duration: 700,
+    easing: EASE_IN_OUT,
+  },
+  dissolve: {
+    enter: [{ opacity: 0 }, { opacity: 1 }],
+    leave: [{ opacity: 1 }, { opacity: 0.5 }],
+    duration: 720,
+    easing: EASE_IN_OUT,
+  },
+  lines: {
+    enter: [{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }],
+    leave: [{ opacity: 1 }, { opacity: 0.35 }],
+    duration: 720,
+    easing: EASE_IN_OUT,
+  },
+  wipe: {
+    enter: [{ opacity: 0.6, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }],
+    leave: [{ opacity: 1 }, { opacity: 0.5 }],
+    duration: 680,
+    easing: EASE_IN_OUT,
+  },
   spatial: {
     enter: [
       {
@@ -100,3 +149,6 @@ export const TRANSITIONS: Record<Exclude<TransitionName, 'none'>, TransitionSpec
     easing: EASE_IN_OUT,
   },
 };
+
+/** Transitions whose visual is rendered by the cinematic overlay engine. */
+export const CINEMATIC_OVERLAYS = new Set(['curtain', 'dissolve', 'lines', 'wipe']);

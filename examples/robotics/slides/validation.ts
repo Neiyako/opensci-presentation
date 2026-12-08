@@ -21,7 +21,7 @@ export const validation: SlideMeta = {
   chapter: '验证',
   title: '先说明边界，再展示结果',
   kind: '验证矩阵',
-  transition: 'fade',
+  transition: 'dissolve',
   notes:
     '本页约 130 秒，是可信度的核心。先读顶部的仿真声明，再读结果；不要把仿真说成现场验证。\n\n测试矩阵里有两项“有条件通过”和一项“未通过”，这是故意的：真实工程答辩必须留下失败项。\n\n最后讲三条限制，尤其是热管理未闭环；它决定了系统还不能宣称可连续运行。',
   factory: (ctx) => {

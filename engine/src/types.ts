@@ -1,14 +1,23 @@
 export type TransitionName =
   | 'none'
   | 'fade'
+  | 'crossfade'
   | 'push-left'
   | 'push-up'
   | 'mask'
   | 'zoom'
   | 'blur'
-  | 'spatial';
+  | 'spatial'
+  | 'depth'
+  | 'curtain'
+  | 'dissolve'
+  | 'lines'
+  | 'wipe';
 
-export type Quality = 'high' | 'low';
+import type { MotionRuntime, QualityTier } from './motion/types';
+import type { AmbientMode } from './motion/background';
+
+export type Quality = QualityTier;
 
 export interface SlideLifecycle {
   enter?(): void | Promise<void>;
@@ -25,12 +34,22 @@ export interface DeckSlideContext {
   signal: AbortSignal;
   reducedMotion: boolean;
   quality: Quality;
+  /** Shared clock, pointer, quality tier and pause controller. */
+  motion: MotionRuntime;
   slide: SlideMeta;
 }
 
 export type SlideFactory = (
   ctx: DeckSlideContext,
 ) => void | SlideLifecycle | Promise<void | SlideLifecycle>;
+
+export interface SlideAmbient {
+  mode: AmbientMode;
+  opacity?: number;
+  speed?: number;
+  density?: number;
+  palette?: string[];
+}
 
 export interface SlideMeta {
   id: string;
@@ -40,6 +59,8 @@ export interface SlideMeta {
   transition?: TransitionName;
   /** Short label shown in the overview, e.g. "数据图版". */
   kind?: string;
+  /** Continuous ambient background for this slide (skipped on lite tier). */
+  ambient?: SlideAmbient;
   /**
    * Declared animation steps. Normally auto-detected from `[data-step]`
    * attributes; declare here when a slide needs step events (e.g. a 3D camera
@@ -73,6 +94,10 @@ export interface DeckApi {
   readonly canvas: HTMLElement;
   readonly reducedMotion: boolean;
   readonly quality: Quality;
+  readonly motion: MotionRuntime;
+  readonly motionEnabled: boolean;
+  /** Global motion switch, persisted across sessions. */
+  setMotion(enabled?: boolean): void;
   readonly signal: AbortSignal;
   /** Current animation step (0 = base content, before the first fragment). */
   readonly step: number;
@@ -86,6 +111,8 @@ export interface DeckApi {
   advance(opts?: { user?: boolean }): Promise<void>;
   /** Rewind one fragment, or change slide when at step 0. */
   retreat(opts?: { user?: boolean }): Promise<void>;
+  /** Finish the active page transition immediately. */
+  skipTransition(): void;
   nextStep(): Promise<boolean>;
   prevStep(): Promise<boolean>;
   finishSteps(): void;

@@ -1,0 +1,206 @@
+{
+  "tag": "before",
+  "generatedAt": "2026-12-08T06:07:30.290Z",
+  "base": "http://127.0.0.1:5173",
+  "viewports": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 31,
+          "canvases": [
+            {
+              "width": 686,
+              "height": 618,
+              "className": "rb-cover__canvas"
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 184,
+              "height": 138,
+              "className": "scene__canvas"
+            }
+          ]
+        },
+        {
+          "id": "slam",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 760,
+              "height": 460,
+              "className": "rb-slam__canvas"
+            }
+          ]
+        },
+        {
+          "id": "planning",
+          "skipped": true
+        },
+        {
+          "id": "mission",
+          "fps": 61,
+          "canvases": []
+        },
+        {
+          "id": "perception",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 760,
+              "height": 480,
+              "className": "rb-perception__canvas"
+            }
+          ]
+        },
+        {
+          "id": "roadmap",
+          "fps": 61,
+          "canvases": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "stage-1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 48,
+          "canvases": [
+            {
+              "width": 686,
+              "height": 618,
+              "className": "rb-cover__canvas"
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 184,
+              "height": 138,
+              "className": "scene__canvas"
+            }
+          ]
+        },
+        {
+          "id": "slam",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 760,
+              "height": 460,
+              "className": "rb-slam__canvas"
+            }
+          ]
+        },
+        {
+          "id": "planning",
+          "skipped": true
+        },
+        {
+          "id": "mission",
+          "fps": 60,
+          "canvases": []
+        },
+        {
+          "id": "perception",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 760,
+              "height": 480,
+              "className": "rb-perception__canvas"
+            }
+          ]
+        },
+        {
+          "id": "roadmap",
+          "fps": 61,
+          "canvases": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "slides": [
+        {
+          "id": "cover",
+          "fps": 58,
+          "canvases": [
+            {
+              "width": 686,
+              "height": 618,
+              "className": "rb-cover__canvas"
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 184,
+              "height": 138,
+              "className": "scene__canvas"
+            }
+          ]
+        },
+        {
+          "id": "slam",
+          "fps": 61,
+          "canvases": [
+            {
+              "width": 760,
+              "height": 460,
+              "className": "rb-slam__canvas"
+            }
+          ]
+        },
+        {
+          "id": "planning",
+          "skipped": true
+        },
+        {
+          "id": "mission",
+          "fps": 62,
+          "canvases": []
+        },
+        {
+          "id": "perception",
+          "fps": 62,
+          "canvases": [
+            {
+              "width": 760,
+              "height": 480,
+              "className": "rb-perception__canvas"
+            }
+          ]
+        },
+        {
+          "id": "roadmap",
+          "fps": 61,
+          "canvases": []
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/* Per-slide motion styles. Each file is owned by one slide. */
+
+@import "./motion/cover.css";
+@import "./motion/architecture.css";
+@import "./motion/slam.css";
+@import "./motion/planning.css";
+@import "./motion/perception.css";
+@import "./motion/roadmap.css";

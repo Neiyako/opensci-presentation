@@ -1,5 +1,5 @@
-import { h } from '../../../engine/src';
-import type { SlideMeta } from '../../../engine/src';
+import { dprCap, h, kineticText, scaleCount } from '../../../engine/src';
+import type { MotionState, MotionTicker, SlideMeta } from '../../../engine/src';
 import { note, tag } from '../ui';
 
 const W = 760;
@@ -9,6 +9,15 @@ const OX = 50;
 const OY = 10;
 const CX = 60;
 const CY = 40;
+
+const TAU = Math.PI * 2;
+const RAYS = 72;
+const RAY_STEP = 0.45;
+const RAY_MAX = 19;
+const BEAM_SPEED = 1.7;
+const TRAVEL_SPEED = 7.5;
+const PULSE_LIFE = 0.85;
+const HIT_LIFE = 1.35;
 
 const PATH: Array<[number, number]> = [
   [8, 32],
@@ -26,6 +35,19 @@ const PATH: Array<[number, number]> = [
   [8, 32],
 ];
 
+interface HitPoint {
+  x: number;
+  y: number;
+  life: number;
+  max: number;
+}
+
+interface Pose {
+  x: number;
+  y: number;
+  heading: number;
+}
+
 function index(x: number, y: number): number {
   return y * CX + x;
 }
@@ -35,11 +57,12 @@ export const slam: SlideMeta = {
   chapter: '感知',
   title: '先知道自己在哪，再决定往哪走',
   kind: 'SLAM 建图',
-  transition: 'push-up',
+  transition: 'depth',
   notes:
     '本页约 130 秒。先让观众看地图如何从“未知”变成“已知”，再解释回环与漂移。\n\n播放/暂停不是装饰：它把 SLAM 的时间过程展开。强调这是二维占用栅格示意，不是实际建图精度。\n\n如果时间紧，只讲三件事：射线清空、障碍标记、回环把误差拉回来。',
   factory: (ctx) => {
     const { root, reducedMotion } = ctx;
+    const glow = ctx.quality === 'high';
 
     const canvas = h('canvas', {
       class: 'rb-slam__canvas',
@@ -51,7 +74,7 @@ export const slam: SlideMeta = {
     const cellsOut = h('strong', null, '0');
     const playButton = h(
       'button',
-      { class: 'rb-btn rb-btn--amber', type: 'button' },
+      { class: 'rb-btn rb-btn--amber', type: 'button', 'aria-pressed': 'false' },
       '播放',
     );
     const resetButton = h(
@@ -59,18 +82,42 @@ export const slam: SlideMeta = {
       { class: 'rb-btn', type: 'button' },
       '重置',
     );
+    const beamOut = h('span', { class: 'rb-slam__hud-mono' }, '052°');
+    const scrubOut = h('em', { class: 'rb-slam__scrub-value' }, '0%');
+    const scrub = h('input', {
+      class: 'rb-slam__range',
+      type: 'range',
+      min: '0',
+      max: '100',
+      step: '1',
+      value: '0',
+      'aria-label': '扫描进度',
+    }) as HTMLInputElement;
 
     const paint = canvas.getContext('2d');
     const map = new Int8Array(CX * CY).fill(-1);
+    const particles: HitPoint[] = [];
+    const pulses = new Map<number, number>();
+    const particleLimit = scaleCount(260, ctx.quality, 60, 260);
+
     let dpr = 1;
     let distance = 0;
+    let mapDistance = 0;
     let playing = false;
-    let raf = 0;
-    let last = 0;
+    let scanPhase = 0.9;
     let raysDrawn: Array<[number, number, number, number]> = [];
+    let lastWallHits = new Set<number>();
+    let statsClock = 0;
+    let beamLabel = '';
+    let scrubbing = false;
+    let resumeAfterScrub = false;
+    let disposed = false;
+    let ticker: MotionTicker | null = null;
+    let observer: ResizeObserver | null = null;
+    let titleMotion: ReturnType<typeof kineticText> | null = null;
 
-    const total = PATH.slice(1).reduce((sum, point, index) => {
-      const prev = PATH[index];
+    const total = PATH.slice(1).reduce((sum, point, i) => {
+      const prev = PATH[i];
       return sum + Math.hypot(point[0] - prev[0], point[1] - prev[1]);
     }, 0);
 
@@ -84,6 +131,7 @@ export const slam: SlideMeta = {
 
     function resetMap(): void {
       map.fill(-1);
+      lastWallHits.clear();
       for (let x = 4; x <= 55; x += 1) {
         map[index(x, 4)] = 1;
         map[index(x, 35)] = 1;
@@ -100,7 +148,7 @@ export const slam: SlideMeta = {
 
     resetMap();
 
-    function poseAt(value: number): { x: number; y: number; heading: number } {
+    function poseAt(value: number): Pose {
       let travelled = 0;
       for (let i = 0; i < PATH.length - 1; i += 1) {
         const [x1, y1] = PATH[i];
@@ -120,16 +168,34 @@ export const slam: SlideMeta = {
       return { x, y, heading: 0 };
     }
 
-    function castRays(): void {
+    function pulse(cell: number): void {
+      if (pulses.size > 520) {
+        const oldest = pulses.keys().next().value;
+        if (oldest !== undefined) pulses.delete(oldest);
+      }
+      pulses.set(cell, 1);
+    }
+
+    function spawnHit(x: number, y: number): void {
+      particles.push({ x, y, life: HIT_LIFE, max: HIT_LIFE });
+      if (particles.length > particleLimit) {
+        particles.splice(0, particles.length - particleLimit);
+      }
+    }
+
+    /** Cast the 72 occupancy rays; particles and pulses come from these real hits. */
+    function castRays(spawn: boolean): void {
       const pose = poseAt(distance);
+      const wallHits = new Set<number>();
       raysDrawn = [];
-      for (let ray = 0; ray < 72; ray += 1) {
-        const angle = (ray / 72) * Math.PI * 2;
+      for (let ray = 0; ray < RAYS; ray += 1) {
+        const angle = (ray / RAYS) * TAU;
         const dx = Math.cos(angle);
         const dy = Math.sin(angle);
         let hitX = pose.x;
         let hitY = pose.y;
-        for (let r = 0.4; r < 19; r += 0.45) {
+        let wall = false;
+        for (let r = 0.4; r < RAY_MAX; r += RAY_STEP) {
           const x = pose.x + dx * r;
           const y = pose.y + dy * r;
           const cx = Math.floor(x);
@@ -138,11 +204,40 @@ export const slam: SlideMeta = {
           hitX = x;
           hitY = y;
           const cell = index(cx, cy);
-          if (map[cell] === 1) break;
-          map[cell] = 0;
+          if (map[cell] === 1) {
+            wall = true;
+            wallHits.add(cell);
+            if (!lastWallHits.has(cell)) pulse(cell);
+            break;
+          }
+          if (map[cell] === -1) {
+            map[cell] = 0;
+            pulse(cell);
+          }
         }
         if (ray % 3 === 0) raysDrawn.push([pose.x, pose.y, hitX, hitY]);
+        if (spawn && wall && ray % 12 === 0) spawnHit(hitX, hitY);
       }
+      lastWallHits = wallHits;
+    }
+
+    /** Walk the path from the current map state to an arbitrary distance. */
+    function rebuildTo(target: number): void {
+      if (target < mapDistance) {
+        resetMap();
+        pulses.clear();
+        particles.length = 0;
+        mapDistance = 0;
+      }
+      const stride = ctx.quality === 'lite' ? 1 : 0.5;
+      while (mapDistance < target - 1e-6) {
+        distance = Math.min(target, mapDistance + stride);
+        castRays(false);
+        mapDistance = distance;
+      }
+      distance = target;
+      pulses.clear();
+      castRays(true);
     }
 
     function coverage(): number {
@@ -158,13 +253,129 @@ export const slam: SlideMeta = {
     }
 
     function resize(): void {
-      const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, ctx.quality === 'low' ? 1 : 2);
+      dpr = dprCap(ctx.quality);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       paint?.setTransform(dpr, 0, 0, dpr, 0, 0);
-      void rect;
       draw();
+    }
+
+    function beamEnd(px: number, py: number, angle: number): { x: number; y: number; wall: boolean } {
+      const dx = Math.cos(angle);
+      const dy = Math.sin(angle);
+      let x = px;
+      let y = py;
+      for (let r = 0.3; r < RAY_MAX; r += 0.26) {
+        x = px + dx * r;
+        y = py + dy * r;
+        const cx = Math.floor(x);
+        const cy = Math.floor(y);
+        if (cx < 0 || cx >= CX || cy < 0 || cy >= CY) return { x, y, wall: true };
+        if (map[index(cx, cy)] === 1) return { x, y, wall: true };
+      }
+      return { x, y, wall: false };
+    }
+
+    function drawScanBeam(pose: Pose): void {
+      if (!paint) return;
+      const rx = OX + pose.x * CELL + CELL / 2;
+      const ry = OY + pose.y * CELL + CELL / 2;
+
+      for (let back = 4; back >= 1; back -= 1) {
+        const angle = scanPhase - back * 0.085;
+        const end = beamEnd(pose.x, pose.y, angle);
+        paint.strokeStyle = `rgba(95, 212, 232, ${(0.16 / back).toFixed(3)})`;
+        paint.lineWidth = 1;
+        paint.beginPath();
+        paint.moveTo(rx, ry);
+        paint.lineTo(OX + end.x * CELL + CELL / 2, OY + end.y * CELL + CELL / 2);
+        paint.stroke();
+      }
+
+      const end = beamEnd(pose.x, pose.y, scanPhase);
+      const ex = OX + end.x * CELL + CELL / 2;
+      const ey = OY + end.y * CELL + CELL / 2;
+      const beam = paint.createLinearGradient(rx, ry, ex, ey);
+      beam.addColorStop(0, 'rgba(206, 250, 255, 0.9)');
+      beam.addColorStop(0.45, 'rgba(95, 212, 232, 0.42)');
+      beam.addColorStop(1, 'rgba(95, 212, 232, 0)');
+      paint.save();
+      if (glow) {
+        paint.shadowColor = 'rgba(95, 212, 232, 0.8)';
+        paint.shadowBlur = 10;
+      }
+      paint.strokeStyle = beam;
+      paint.lineWidth = 2.2;
+      paint.beginPath();
+      paint.moveTo(rx, ry);
+      paint.lineTo(ex, ey);
+      paint.stroke();
+      paint.restore();
+
+      for (let i = -2; i <= 2; i += 1) {
+        const angle = scanPhase + i * 0.055;
+        const hit = beamEnd(pose.x, pose.y, angle);
+        if (!hit.wall) continue;
+        const hx = OX + hit.x * CELL + CELL / 2;
+        const hy = OY + hit.y * CELL + CELL / 2;
+        const nx = Math.cos(angle + Math.PI / 2) * 3.4;
+        const ny = Math.sin(angle + Math.PI / 2) * 3.4;
+        paint.strokeStyle = `rgba(255, 210, 140, ${(0.8 - Math.abs(i) * 0.16).toFixed(3)})`;
+        paint.lineWidth = 1.6;
+        paint.beginPath();
+        paint.moveTo(hx - nx, hy - ny);
+        paint.lineTo(hx + nx, hy + ny);
+        paint.stroke();
+        paint.fillStyle = 'rgba(255, 226, 176, 0.9)';
+        paint.beginPath();
+        paint.arc(hx, hy, 1.5, 0, TAU);
+        paint.fill();
+      }
+    }
+
+    function drawComet(pose: Pose): void {
+      if (!paint) return;
+      for (let i = 7; i >= 1; i -= 1) {
+        const at = distance - i * 1.1;
+        if (at < 0) continue;
+        const ghost = poseAt(at);
+        const alpha = 0.26 * (1 - i / 9);
+        paint.fillStyle = `rgba(255, 180, 84, ${alpha.toFixed(3)})`;
+        paint.beginPath();
+        paint.arc(
+          OX + ghost.x * CELL + CELL / 2,
+          OY + ghost.y * CELL + CELL / 2,
+          Math.max(0.8, 2.6 - i * 0.22),
+          0,
+          TAU,
+        );
+        paint.fill();
+      }
+      const px = OX + pose.x * CELL + CELL / 2;
+      const py = OY + pose.y * CELL + CELL / 2;
+      paint.save();
+      if (glow) {
+        paint.shadowColor = '#ffb454';
+        paint.shadowBlur = 16;
+      }
+      paint.fillStyle = 'rgba(255, 180, 84, 0.16)';
+      paint.beginPath();
+      paint.arc(px, py, 12, 0, TAU);
+      paint.fill();
+      paint.fillStyle = 'rgba(255, 226, 176, 0.95)';
+      paint.beginPath();
+      paint.arc(px, py, 3, 0, TAU);
+      paint.fill();
+      paint.restore();
+    }
+
+    function syncBeamHud(): void {
+      const deg = ((Math.round((scanPhase * 180) / Math.PI) % 360) + 360) % 360;
+      const label = `${String(deg).padStart(3, '0')}°`;
+      if (label !== beamLabel) {
+        beamLabel = label;
+        beamOut.textContent = label;
+      }
     }
 
     function draw(): void {
@@ -184,6 +395,13 @@ export const slam: SlideMeta = {
             cell === 1 ? 'rgba(255,180,84,.82)' : 'rgba(95,212,232,.16)';
           paint.fillRect(OX + x * CELL, OY + y * CELL, CELL - 1, CELL - 1);
         }
+      }
+
+      for (const [cell, life] of pulses) {
+        const x = cell % CX;
+        const y = Math.floor(cell / CX);
+        paint.fillStyle = `rgba(158, 244, 255, ${(life * 0.32).toFixed(3)})`;
+        paint.fillRect(OX + x * CELL, OY + y * CELL, CELL - 1, CELL - 1);
       }
 
       paint.strokeStyle = 'rgba(95,212,232,.07)';
@@ -212,7 +430,7 @@ export const slam: SlideMeta = {
       });
       paint.stroke();
 
-      const travelled = poseAt(distance);
+      const pose = poseAt(distance);
       paint.strokeStyle = 'rgba(95,212,232,.9)';
       paint.lineWidth = 1.8;
       paint.beginPath();
@@ -244,11 +462,29 @@ export const slam: SlideMeta = {
         paint.stroke();
       }
 
-      const px = OX + travelled.x * CELL + CELL / 2;
-      const py = OY + travelled.y * CELL + CELL / 2;
+      for (const point of particles) {
+        const alpha = Math.max(0, point.life / point.max);
+        if (alpha <= 0) continue;
+        paint.fillStyle = `rgba(126, 224, 184, ${(alpha * 0.72).toFixed(3)})`;
+        paint.beginPath();
+        paint.arc(
+          OX + point.x * CELL + CELL / 2,
+          OY + point.y * CELL + CELL / 2,
+          1.2 + alpha * 1.3,
+          0,
+          TAU,
+        );
+        paint.fill();
+      }
+
+      drawScanBeam(pose);
+      drawComet(pose);
+
+      const px = OX + pose.x * CELL + CELL / 2;
+      const py = OY + pose.y * CELL + CELL / 2;
       paint.save();
       paint.translate(px, py);
-      paint.rotate(travelled.heading);
+      paint.rotate(pose.heading);
       paint.fillStyle = '#ffb454';
       paint.beginPath();
       paint.moveTo(8, 0);
@@ -264,6 +500,8 @@ export const slam: SlideMeta = {
       paint.fillText('2D OCCUPANCY / 1 CELL = 0.5 m', 24, 28);
       paint.textAlign = 'right';
       paint.fillText(`TRAVEL ${(distance * 0.5).toFixed(1)} m`, W - 24, 28);
+
+      syncBeamHud();
     }
 
     function updateStats(): void {
@@ -272,63 +510,92 @@ export const slam: SlideMeta = {
       let known = 0;
       for (let i = 0; i < map.length; i += 1) if (map[i] !== -1) known += 1;
       cellsOut.textContent = String(known);
+      const percent = total === 0 ? 0 : Math.round((distance / total) * 100);
+      scrubOut.textContent = `${percent}%`;
+      if (!scrubbing) {
+        const next = String(percent);
+        if (scrub.value !== next) scrub.value = next;
+      }
     }
 
-    function step(): void {
-      if (distance >= total) {
-        playing = false;
-        playButton.textContent = '重播';
-        updateStats();
-        draw();
-        return;
+    function decay(dt: number): void {
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
+        particles[i].life -= dt;
+        if (particles[i].life <= 0) particles.splice(i, 1);
       }
-      distance = Math.min(total, distance + 0.16);
-      castRays();
+      for (const [cell, life] of pulses) {
+        const next = life - dt / PULSE_LIFE;
+        if (next <= 0) pulses.delete(cell);
+        else pulses.set(cell, next);
+      }
+    }
+
+    function finish(): void {
+      playing = false;
+      playButton.textContent = '重播';
+      playButton.setAttribute('aria-pressed', 'false');
+      ticker?.pause();
       updateStats();
       draw();
-      if (playing) raf = requestAnimationFrame(loop);
     }
 
-    function loop(now: number): void {
-      if (!playing) return;
-      const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
-      last = now;
-      distance = Math.min(total, distance + dt * 7.5);
-      castRays();
-      if (Math.round(now / 120) % 2 === 0) updateStats();
-      draw();
-      if (distance >= total) {
-        playing = false;
-        playButton.textContent = '重播';
-        updateStats();
-        return;
+    function update(state: MotionState): void {
+      if (disposed || state.reduced || !playing) return;
+      scanPhase = (scanPhase + state.dt * BEAM_SPEED) % TAU;
+      decay(state.dt);
+      if (distance < total) {
+        distance = Math.min(total, distance + state.dt * TRAVEL_SPEED);
+        castRays(true);
+        mapDistance = distance;
+        statsClock += state.dt;
+        if (statsClock >= 0.12) {
+          statsClock = 0;
+          updateStats();
+        }
       }
-      raf = requestAnimationFrame(loop);
+      draw();
+      if (distance >= total) finish();
     }
 
     function start(): void {
-      if (playing) return;
+      if (playing || disposed) return;
       if (distance >= total) reset();
+      if (reducedMotion) {
+        rebuildTo(total);
+        updateStats();
+        draw();
+        playButton.textContent = '重播';
+        return;
+      }
       playing = true;
+      statsClock = 0;
       playButton.textContent = '暂停';
-      last = performance.now();
-      raf = requestAnimationFrame(loop);
+      playButton.setAttribute('aria-pressed', 'true');
+      ticker?.play();
     }
 
     function pause(): void {
       playing = false;
-      cancelAnimationFrame(raf);
+      ticker?.pause();
       playButton.textContent = '播放';
+      playButton.setAttribute('aria-pressed', 'false');
     }
 
     function reset(): void {
       pause();
       resetMap();
+      pulses.clear();
+      particles.length = 0;
       distance = 0;
-      castRays();
+      mapDistance = 0;
+      scanPhase = 0.9;
+      scrubbing = false;
+      resumeAfterScrub = false;
+      castRays(true);
       updateStats();
       draw();
       playButton.textContent = '播放';
+      playButton.setAttribute('aria-pressed', 'false');
     }
 
     playButton.addEventListener('click', () => {
@@ -336,6 +603,30 @@ export const slam: SlideMeta = {
       else start();
     });
     resetButton.addEventListener('click', reset);
+
+    scrub.addEventListener('input', () => {
+      if (!scrubbing) {
+        scrubbing = true;
+        resumeAfterScrub = playing;
+        if (playing) pause();
+      }
+      distance = (Number(scrub.value) / 100) * total;
+      rebuildTo(distance);
+      updateStats();
+      draw();
+    });
+    scrub.addEventListener('change', () => {
+      if (!scrubbing) return;
+      scrubbing = false;
+      if (resumeAfterScrub && !reducedMotion && distance < total) {
+        start();
+      } else {
+        playButton.textContent = distance >= total ? '重播' : '播放';
+        playButton.setAttribute('aria-pressed', 'false');
+      }
+      resumeAfterScrub = false;
+      updateStats();
+    });
 
     root.append(
       h(
@@ -373,6 +664,13 @@ export const slam: SlideMeta = {
             h('span', { class: 'rb-stage-label' }, 'SLAM / LIVE MAP'),
             h(
               'div',
+              { class: 'rb-slam__hud' },
+              h('span', { class: 'rb-slam__hud-key' }, 'LIDAR SWEEP'),
+              beamOut,
+            ),
+            h('span', { class: 'motion-badge rb-slam__sim' }, 'SIMULATED LIDAR'),
+            h(
+              'div',
               { class: 'rb-slam__legend' },
               h('span', null, h('i', { class: 'rb-legend-swatch rb-legend-swatch--free' }), 'FREE'),
               h('span', null, h('i', { class: 'rb-legend-swatch rb-legend-swatch--wall' }), 'WALL'),
@@ -390,6 +688,17 @@ export const slam: SlideMeta = {
               h('div', { class: 'rb-slam__metric' }, h('span', { class: 'rb-kicker' }, 'KNOWN CELLS'), cellsOut),
             ),
             h('div', { class: 'rb-slam__controls' }, playButton, resetButton),
+            h(
+              'label',
+              { class: 'rb-slam__scrub' },
+              h(
+                'span',
+                { class: 'rb-slam__scrub-head' },
+                h('span', null, '扫描进度'),
+                scrubOut,
+              ),
+              scrub,
+            ),
             h(
               'ol',
               { class: 'rb-slam__steps' },
@@ -424,20 +733,45 @@ export const slam: SlideMeta = {
       ),
     );
 
+    const titleEl = root.querySelector<HTMLElement>('.rb-title');
+    if (titleEl) {
+      titleMotion = kineticText(titleEl, ctx.motion, { variant: 'rise' });
+    }
+
     resize();
+    castRays(true);
+    mapDistance = distance;
     updateStats();
-    castRays();
     draw();
 
-    const observer = new ResizeObserver(() => resize());
+    observer = new ResizeObserver(() => resize());
     observer.observe(canvas);
-    ctx.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+
+    if (!reducedMotion) {
+      ticker = ctx.motion.add('slam:scan', update, { layer: 'primary', paused: true });
+    }
+
+    function cleanup(): void {
+      if (disposed) return;
+      disposed = true;
+      ticker?.dispose();
+      ticker = null;
+      observer?.disconnect();
+      observer = null;
+      titleMotion?.dispose();
+      titleMotion = null;
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
+    ctx.signal.addEventListener('abort', cleanup, { once: true });
 
     return {
       enter: () => {
         if (reducedMotion) {
-          distance = total * 0.62;
-          castRays();
+          rebuildTo(total * 0.62);
+          particles.length = 0;
+          pulses.clear();
           updateStats();
           draw();
           playButton.textContent = '播放';
@@ -446,10 +780,7 @@ export const slam: SlideMeta = {
         }
       },
       leave: () => pause(),
-      dispose: () => {
-        pause();
-        observer.disconnect();
-      },
+      dispose: cleanup,
     };
   },
 };

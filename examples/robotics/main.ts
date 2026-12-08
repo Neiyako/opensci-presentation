@@ -8,6 +8,8 @@ import '../../design-system/spacing/utilities.css';
 import '../../layouts/layouts.css';
 import '../../components/styles/components.css';
 import './deck.css';
+import '../../engine/src/styles/motion.css';
+import './motion.css';
 import { mountDeck } from '../../engine/src';
 import { roboticsDeck } from './deck';
 

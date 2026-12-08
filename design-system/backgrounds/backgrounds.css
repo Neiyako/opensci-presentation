@@ -296,3 +296,148 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------------- */
+/* V3 spatial backgrounds                                                     */
+/* ------------------------------------------------------------------------- */
+
+/* Mesh gradient field: four independently drifting radial fields over a
+   ground. Use .ve-bg--mesh on any section; set --ve-bg-base/-field/-glow and
+   two extra hues so the work keeps one hue thread. */
+.ve-bg--mesh {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ve-bg-base, #0d1a18);
+  color: var(--ve-bg-ink, #f2ead8);
+  overflow: hidden;
+}
+
+.ve-bg--mesh::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: -2;
+  background-image:
+    radial-gradient(38% 42% at 22% 24%, var(--ve-bg-glow, rgba(201, 138, 46, 0.45)), transparent 70%),
+    radial-gradient(46% 40% at 78% 18%, var(--ve-bg-glow-2, rgba(94, 196, 216, 0.3)), transparent 72%),
+    radial-gradient(44% 52% at 66% 84%, var(--ve-bg-glow-3, rgba(220, 57, 114, 0.22)), transparent 70%),
+    radial-gradient(52% 48% at 12% 88%, var(--ve-bg-field, #123a47), transparent 76%);
+  filter: blur(6px) saturate(1.06);
+  animation: ve-mesh-drift 26s var(--ease-in-out, ease-in-out) infinite alternate;
+}
+
+.ve-bg--mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--ve-grain-tile);
+  background-size: 240px 240px;
+  opacity: var(--ve-bg-grain, 0.12);
+  mix-blend-mode: soft-light;
+}
+
+@keyframes ve-mesh-drift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1.02);
+    filter: blur(6px) hue-rotate(0deg) saturate(1.04);
+  }
+  50% {
+    transform: translate3d(1.2%, 1.4%, 0) scale(1.05);
+    filter: blur(8px) hue-rotate(6deg) saturate(1.1);
+  }
+  100% {
+    transform: translate3d(2%, -1.6%, 0) scale(1.03);
+    filter: blur(7px) hue-rotate(-5deg) saturate(1.06);
+  }
+}
+
+/* Aurora: one conic ribbon plus two radial lights. */
+.ve-bg--aurora {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ve-bg-base, #08110f);
+  color: var(--ve-bg-ink, #eef5f1);
+  overflow: hidden;
+}
+
+.ve-bg--aurora::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -2;
+  background:
+    conic-gradient(
+      from 210deg at 52% 58%,
+      transparent 0deg,
+      var(--ve-bg-glow, rgba(126, 224, 184, 0.45)) 48deg,
+      transparent 92deg,
+      var(--ve-bg-glow-2, rgba(255, 180, 84, 0.28)) 168deg,
+      transparent 220deg,
+      var(--ve-bg-glow-3, rgba(94, 150, 216, 0.32)) 300deg,
+      transparent 360deg
+    );
+  filter: blur(54px);
+  animation: ve-aurora-turn 34s linear infinite;
+}
+
+.ve-bg--aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(60% 60% at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.42) 100%),
+    var(--ve-grain-tile);
+  background-size: auto, 240px 240px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@keyframes ve-aurora-turn {
+  to {
+    transform: rotate(360deg) scale(1.08);
+  }
+}
+
+/* Noise/atmosphere only: the section supplies its own base. */
+.ve-bg--noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--ve-grain-tile);
+  background-size: 180px 180px;
+  opacity: var(--ve-bg-grain, 0.2);
+  mix-blend-mode: overlay;
+}
+
+/* Liquid distortion frame: a slow-filtered SVG field under the content. */
+.ve-bg--liquid::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -2;
+  background:
+    radial-gradient(42% 48% at 28% 32%, var(--ve-bg-glow, rgba(201, 138, 46, 0.4)), transparent 70%),
+    radial-gradient(48% 46% at 74% 68%, var(--ve-bg-glow-2, rgba(94, 196, 216, 0.28)), transparent 70%),
+    var(--ve-bg-base, #0d1a18);
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='2' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='34'/%3E%3C/filter%3E%3C/svg%3E%23l");
+  animation: ve-liquid-breathe 18s ease-in-out infinite alternate;
+}
+
+@keyframes ve-liquid-breathe {
+  to {
+    transform: scale(1.04) rotate(0.6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-bg--mesh::before,
+  .ve-bg--aurora::before,
+  .ve-bg--liquid::before {
+    animation: none;
+  }
+}

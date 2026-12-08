@@ -1,0 +1,224 @@
+{
+  "deck": "robotics",
+  "url": "http://127.0.0.1:5173/examples/robotics/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.316Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "desktopViewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "gpuNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  },
+  "generatedAt": "2026-12-07T14:44:05.911Z",
+  "rubric": {
+    "readyBudgetMs": 6000,
+    "switchBudgetMs": 1200,
+    "overflowBudgetPx": 2,
+    "fpsAdvisory": ">=30 PASS, 15–30 note, <15 warn; never changes the verdict"
+  },
+  "raw": {
+    "readyMs": 871,
+    "slideCount": 11,
+    "slides": [
+      {
+        "id": "cover",
+        "title": "ORCA-1 自主巡检机器人"
+      },
+      {
+        "id": "mission",
+        "title": "把巡检变成持续在场"
+      },
+      {
+        "id": "architecture",
+        "title": "五层解耦的系统架构"
+      },
+      {
+        "id": "hardware",
+        "title": "硬件平台与可维护性"
+      },
+      {
+        "id": "sensors",
+        "title": "四类传感器，互相补盲"
+      },
+      {
+        "id": "perception",
+        "title": "一帧点云如何变成事件"
+      },
+      {
+        "id": "slam",
+        "title": "先知道自己在哪，再决定往哪走"
+      },
+      {
+        "id": "control",
+        "title": "把速度指令变成稳定运动"
+      },
+      {
+        "id": "timing",
+        "title": "200 毫秒的闭环"
+      },
+      {
+        "id": "validation",
+        "title": "先说明边界，再展示结果"
+      },
+      {
+        "id": "roadmap",
+        "title": "先失效安全，再追求性能"
+      }
+    ],
+    "goTimes": [
+      {
+        "index": 1,
+        "id": "mission",
+        "ms": 597.4
+      },
+      {
+        "index": 2,
+        "id": "architecture",
+        "ms": 813.2
+      },
+      {
+        "index": 3,
+        "id": "hardware",
+        "ms": 1230.8
+      },
+      {
+        "index": 4,
+        "id": "sensors",
+        "ms": 714.6
+      },
+      {
+        "index": 5,
+        "id": "perception",
+        "ms": 550.3
+      },
+      {
+        "index": 6,
+        "id": "slam",
+        "ms": 706.1
+      },
+      {
+        "index": 7,
+        "id": "control",
+        "ms": 598.8
+      },
+      {
+        "index": 8,
+        "id": "timing",
+        "ms": 726.8
+      },
+      {
+        "index": 9,
+        "id": "validation",
+        "ms": 575.6
+      },
+      {
+        "index": 10,
+        "id": "roadmap",
+        "ms": 832.7
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "ms": 45.5
+      }
+    ],
+    "switchMedianMs": 706.1,
+    "switchMaxMs": 1230.8,
+    "fpsSamples": [
+      {
+        "index": 2,
+        "id": "architecture",
+        "frames": 91,
+        "elapsedMs": 1504.7,
+        "fps": 60.5
+      },
+      {
+        "index": 3,
+        "id": "hardware",
+        "frames": 88,
+        "elapsedMs": 1503.4,
+        "fps": 58.5
+      },
+      {
+        "index": 5,
+        "id": "perception",
+        "frames": 92,
+        "elapsedMs": 1507.7,
+        "fps": 61
+      },
+      {
+        "index": 6,
+        "id": "slam",
+        "frames": 91,
+        "elapsedMs": 1504.2,
+        "fps": 60.5
+      },
+      {
+        "index": 7,
+        "id": "control",
+        "frames": 91,
+        "elapsedMs": 1510.4,
+        "fps": 60.2
+      },
+      {
+        "index": 9,
+        "id": "validation",
+        "frames": 91,
+        "elapsedMs": 1510.6,
+        "fps": 60.2
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "frames": 90,
+        "elapsedMs": 1502.2,
+        "fps": 59.9
+      }
+    ],
+    "fpsMedian": 60.2,
+    "webglContexts": 12,
+    "memory": {
+      "before": {
+        "usedJSHeapSize": 31529133,
+        "totalJSHeapSize": 38567309,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "after": {
+        "usedJSHeapSize": 41063494,
+        "totalJSHeapSize": 49295310,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "usedDeltaBytes": 9534361
+    },
+    "consoleErrors": [],
+    "failedRequests": [],
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "documentPx": 0,
+        "bodyPx": 0,
+        "deckPx": 0
+      },
+      "overflowPx": 0
+    }
+  },
+  "verdict": {
+    "value": "PASS",
+    "reasons": [],
+    "budgetFailures": [],
+    "hardFailures": [],
+    "fpsAdvisory": "PASS",
+    "environmentNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  }
+}

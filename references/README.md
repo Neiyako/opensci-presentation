@@ -81,6 +81,23 @@ The engine is the binding layer for composition, type, cards and assets. Read `v
 
 Scripts: `node scripts/check-assets.mjs --all` (static manifest audit) and `node scripts/audit-visual.mjs --url <url> --name <work>` (browser audit: backgrounds, faces, cards, asset hashes, mobile overflow). The browser audit writes `qa/visual/<work>/audit.json` plus screenshots.
 
+## Presentation engine (V3 runtime)
+
+The runtime contract for time, interaction and space. Read `presentation-engine/README.md` first; the visual-engine contract still wins for composition, this one wins for runtime behavior.
+
+| File | Load when | Cost |
+|---|---|---|
+| `presentation-engine/README.md` | any deck with fragments, presenter, scenes or interactions; module map and minimal contract | ~9 KB |
+| `presentation-engine/fragments.md` | defining `[data-step]`, wiring `lifecycle.step`, debugging skip/queue | ~7 KB |
+| `presentation-engine/presentation.md` | fullscreen HUD, overview, black screen, presenter link, timer, print, recovery | ~8 KB |
+| `presentation-engine/interactions.md` | choosing or auditing tabs, disclosure, reveal, range, compare, hotspots, lightbox, stepper, timeline | ~9 KB |
+| `presentation-engine/scenes.md` | mounting a Three.js scene, content-purpose test, fallback, progress, disposal | ~8 KB |
+| `presentation-engine/backgrounds.md` | mesh/aurora/noise/liquid fields, 2–3 systems, layer counting, readability | ~7 KB |
+| `presentation-engine/containers.md` | card shapes (organic/hex/layered/type-panel/image/borderless) and free/diagonal/radial/overlap/masonry/bento layouts | ~8 KB |
+| `presentation-engine/performance.md` | budgets, QA commands, perf/deck audit contracts, verdict reading, WebGL checklist | ~8 KB |
+
+QA commands: `npm run qa`, `npm run perf`, `npm run audit:deck`, `node scripts/shots.mjs all`, `node scripts/interact.mjs`, `node scripts/inspect.mjs <url> <out>`. Performance and deck audit evidence lands in `qa/perf/` and `qa/deck-audit/`; see `presentation-engine/performance.md` for the rubric.
+
 ## Design-language references (companion track)
 
 If present in this repository, load these for art direction, composition, palette, and type decisions:

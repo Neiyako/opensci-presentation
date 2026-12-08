@@ -717,6 +717,13 @@
   pointer-events: none;
 }
 
+.rb-cover__stage-labels {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+}
+
 .rb-fallback {
   position: absolute;
   inset: 0;
@@ -1394,6 +1401,49 @@
   background: var(--accent-2);
 }
 
+.rb-arch__inset {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  bottom: 12px;
+  width: clamp(150px, 21%, 230px);
+  margin: 0;
+  padding: 6px 7px 7px;
+  border: 1px solid rgba(125, 180, 199, 0.3);
+  background: rgba(4, 16, 23, 0.9);
+  pointer-events: none;
+}
+
+.rb-arch__inset figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(125, 180, 199, 0.2);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rb-arch__inset figcaption em {
+  color: var(--fg-3);
+  font-style: normal;
+  font-size: 6.5px;
+  letter-spacing: 0.08em;
+}
+
+.rb-arch__inset-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: 5px;
+  border: 1px solid rgba(125, 180, 199, 0.16);
+  overflow: hidden;
+}
+
 /* Hardware ------------------------------------------------------------------ */
 
 .rb-hw-slide {
@@ -1444,6 +1494,13 @@
   right: 10px;
   bottom: 10px;
   border-width: 0 1px 1px 0;
+}
+
+.rb-hw__view-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
 }
 
 .rb-hw__canvas {
@@ -2560,6 +2617,39 @@
   border-top: 0;
   padding-top: 0;
   font-size: 7.5px;
+}
+
+.rb-control__panel .ix-reveal {
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(16, 32, 41, 0.2);
+}
+
+.rb-control__panel .ix-reveal__hint {
+  margin: 0;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.rb-control__panel .ix-reveal__button {
+  padding: 5px 11px;
+  font-family: var(--font-kai);
+  font-size: 10.5px;
+}
+
+.rb-control__panel .ix-reveal__panel {
+  padding: 8px 11px;
+  font-family: var(--font-kai);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.rb-control__panel .ix-reveal__panel p {
+  margin: 0 0 5px;
+}
+
+.rb-control__panel .ix-reveal__panel p:last-child {
+  margin-bottom: 0;
 }
 
 /* Timing -------------------------------------------------------------------- */

@@ -158,6 +158,11 @@ export function createStage(
       }
     });
     renderer.dispose();
+    try {
+      renderer.forceContextLoss();
+    } catch {
+      /* context may already be lost */
+    }
   };
 
   ctx.signal.addEventListener('abort', dispose, { once: true });

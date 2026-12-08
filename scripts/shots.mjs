@@ -8,6 +8,8 @@ const decks = [
   { id: 'scientific', path: '/examples/scientific/', expectedMin: 10 },
   { id: 'robotics', path: '/examples/robotics/', expectedMin: 10 },
   { id: 'product', path: '/examples/product/', expectedMin: 9 },
+  { id: 'journal', path: '/examples/journal/', expectedMin: 8 },
+  { id: 'signals', path: '/examples/signals/', expectedMin: 8 },
 ].filter((deck) => requested === 'all' || requested === deck.id);
 
 await mkdir('qa/screenshots', { recursive: true });
@@ -108,6 +110,7 @@ for (const deck of decks) {
           const rect = el.getBoundingClientRect();
           const style = getComputedStyle(el);
           if (style.display === 'none' || style.visibility === 'hidden') continue;
+          if (el.closest('[data-bleed="decorative"]')) continue;
           if (rect.width < 2 || rect.height < 2) continue;
           if (
             rect.left < slideRect.left - 2 ||
@@ -168,7 +171,8 @@ for (const deck of decks) {
     const interaction = {};
     await page.evaluate(async () => window.__OPENSCI_DECK__?.go(0));
     await page.waitForTimeout(200);
-    await page.keyboard.press('ArrowRight');
+    // Shift skips fragments on decks whose cover declares [data-step] content.
+    await page.keyboard.press('Shift+ArrowRight');
     await page.waitForTimeout(700);
     interaction.keyboardNext = await page.evaluate(
       () => document.querySelector('.deck-canvas')?.getAttribute('data-slide'),
@@ -193,6 +197,50 @@ for (const deck of decks) {
     );
     await page.screenshot({ path: join('qa/screenshots', deck.id, 'notes.png'), animations: 'disabled' });
     await page.keyboard.press('Escape');
+
+    // One stable, demo-specific interaction per upgraded demo.
+    if (deck.id === 'journal') {
+      await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('qa'));
+      await page.waitForTimeout(500);
+      await page.click('.deck-layer.is-current .pf-verdict .pf-verdict__btn');
+      await page.waitForTimeout(250);
+      interaction.journalVerdict = await page
+        .locator('.deck-layer.is-current .pf-verdict-big')
+        .textContent();
+      interaction.journalVerdictPressed = await page
+        .locator('.deck-layer.is-current .pf-verdict .pf-verdict__btn')
+        .first()
+        .getAttribute('aria-pressed');
+      interaction.journalVerdictOk =
+        interaction.journalVerdict === 'PASS' && interaction.journalVerdictPressed === 'true';
+      await page.screenshot({
+        path: join('qa/screenshots', deck.id, 'interaction-verdict.png'),
+        animations: 'disabled',
+      });
+    }
+
+    if (deck.id === 'signals') {
+      await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('sampling'));
+      await page.waitForTimeout(500);
+      await page.locator('.deck-layer.is-current .sx-slider').first().evaluate((el) => {
+        el.value = '8';
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await page.waitForTimeout(300);
+      interaction.signalsState = await page
+        .locator('.deck-layer.is-current .sx-state')
+        .textContent();
+      interaction.signalsReadout = await page
+        .locator('.deck-layer.is-current .sx-sampling__read')
+        .first()
+        .textContent();
+      interaction.signalsSamplingOk = interaction.signalsState === '可重建';
+      await page.screenshot({
+        path: join('qa/screenshots', deck.id, 'interaction-sampling.png'),
+        animations: 'disabled',
+      });
+    }
+
     deckResult.checks.interaction = interaction;
 
     // Reload restores hash state

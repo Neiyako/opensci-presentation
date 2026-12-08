@@ -23,7 +23,7 @@ export const hardware: SlideMeta = {
   kind: '三维分解',
   transition: 'zoom',
   notes:
-    '本页约 120 秒。先让观众拖动模型，再解释为什么这样分件：激光雷达、相机、电池、驱动模块都能独立更换。\n\n分解滑块不是装饰：它把“可维护性”变成可看的空间关系。强调尺寸与质量为设计目标，不是实测。\n\n如果时间紧，只讲三个部件：LiDAR、电池、驱动模块。',
+    '本页约 120 秒。先让观众拖动模型，再解释为什么这样分件：激光雷达、相机、电池、驱动模块都能独立更换。\n\n本页分 4 步：整机 → 自动分解（第 1 步会把模型展开）→ 设计规格 → 选中部件详情 → 开放分解滑块自己调。\n\n分解滑块不是装饰：它把“可维护性”变成可看的空间关系。强调尺寸与质量为设计目标，不是实测。\n\n如果时间紧，只讲三个部件：LiDAR、电池、驱动模块。',
   factory: (ctx) => {
     const { root, reducedMotion } = ctx;
     let stage: Stage | null = null;
@@ -38,22 +38,35 @@ export const hardware: SlideMeta = {
       'figure',
       { class: 'rb-hw__view' },
       canvas,
-      h('span', { class: 'rb-stage-label' }, 'EXPLODED VIEW / 3D'),
-      h('span', { class: 'rb-stage-hint' }, '拖动旋转 · 点击标注'),
-      h('span', { class: 'rb-stage-axis', 'aria-hidden': 'true' }, 'Y / 620 mm'),
-      h('div', { class: 'rb-hw__dim rb-hw__dim--w' }, '980 mm'),
-      h('div', { class: 'rb-hw__dim rb-hw__dim--h' }, '620 mm'),
+      h(
+        'div',
+        {
+          class: 'rb-hw__view-overlay',
+          'data-step': '1',
+          'data-step-anim': 'fade',
+        },
+        h('span', { class: 'rb-stage-label' }, 'EXPLODED VIEW / 3D'),
+        h('span', { class: 'rb-stage-hint' }, '拖动旋转 · 点击标注'),
+        h('span', { class: 'rb-stage-axis', 'aria-hidden': 'true' }, 'Y / 620 mm'),
+        h('div', { class: 'rb-hw__dim rb-hw__dim--w' }, '980 mm'),
+        h('div', { class: 'rb-hw__dim rb-hw__dim--h' }, '620 mm'),
+      ),
     );
 
-    const detail = h('div', { class: 'rb-hw__detail', 'aria-live': 'polite' });
-    const percent = h('span', { class: 'rb-range__value' }, '35%');
+    const detail = h('div', {
+      class: 'rb-hw__detail',
+      'aria-live': 'polite',
+      'data-step': '3',
+      'data-step-anim': 'up',
+    });
+    const percent = h('span', { class: 'rb-range__value' }, '0%');
     const slider = h('input', {
       class: 'rb-range__input',
       type: 'range',
       min: '0',
       max: '1',
       step: '0.01',
-      value: '0.35',
+      value: '0',
       'aria-label': '硬件分解程度',
     }) as HTMLInputElement;
 
@@ -118,6 +131,11 @@ export const hardware: SlideMeta = {
       });
     }
 
+    const legal = note('尺寸、质量与防护等级为设计目标；三维模型为程序化几何，不是 CAD 数据。');
+    legal.dataset.step = '4';
+    legal.dataset.stepAnim = 'fade';
+    legal.dataset.stepDelay = '120';
+
     root.append(
       h(
         'div',
@@ -153,7 +171,11 @@ export const hardware: SlideMeta = {
             { class: 'rb-hw__side' },
             h(
               'div',
-              { class: 'rb-hw__specs' },
+              {
+                class: 'rb-hw__specs',
+                'data-step': '2',
+                'data-step-anim': 'up',
+              },
               h('div', { class: 'rb-spec__head' }, h('span', { class: 'rb-kicker' }, 'SPEC / 设计目标'), h('span', { class: 'rb-mono' }, 'REV 3.2')),
               ...SPECS.map(([key, value]) =>
                 h('div', { class: 'rb-spec__row' }, h('span', null, key), h('strong', null, value)),
@@ -162,7 +184,11 @@ export const hardware: SlideMeta = {
             detail,
             h(
               'div',
-              { class: 'rb-hw__controls' },
+              {
+                class: 'rb-hw__controls',
+                'data-step': '4',
+                'data-step-anim': 'up',
+              },
               h(
                 'label',
                 { class: 'rb-range' },
@@ -172,7 +198,7 @@ export const hardware: SlideMeta = {
               ),
               h('div', { class: 'rb-hw__buttons' }, assemble, explode),
             ),
-            note('尺寸、质量与防护等级为设计目标；三维模型为程序化几何，不是 CAD 数据。'),
+            legal,
           ),
         ),
         h(
@@ -203,7 +229,7 @@ export const hardware: SlideMeta = {
         maxDistance: 14,
       });
       rover = buildRover();
-      rover.setExplode(0.35);
+      setExplode(ctx.deck.step >= 1 ? 0.92 : 0);
       rover.scanRing.visible = false;
       stage.scene.add(rover.group);
       addEnvironment(stage.scene);
@@ -253,6 +279,10 @@ export const hardware: SlideMeta = {
 
     return {
       enter: mount,
+      step: (step) => {
+        // Step 1 is “拆开看结构”: the same update function the slider uses.
+        setExplode(step >= 1 ? 0.92 : 0);
+      },
       leave: () => stage?.stop(),
     };
   },

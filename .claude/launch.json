@@ -14,6 +14,13 @@
       "runtimeArgs": ["-m", "http.server", "5174", "--bind", "127.0.0.1"],
       "port": 5174,
       "url": "http://127.0.0.1:5174"
+    },
+    {
+      "name": "opensci-signals",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "5180", "--strictPort"],
+      "port": 5180,
+      "url": "http://127.0.0.1:5180"
     }
   ]
 }

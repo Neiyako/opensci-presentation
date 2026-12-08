@@ -178,3 +178,86 @@
   writing-mode: vertical-rl;
   text-orientation: mixed;
 }
+
+/* ------------------------------------------------------------------------- */
+/* V3 composition primitives                                                  */
+/* ------------------------------------------------------------------------- */
+
+/* Freeform absolute composition: place children with inline grid-area or
+   left/top/width/height; the canvas provides the only frame. */
+.l-free {
+  position: absolute;
+  inset: 0;
+}
+
+.l-free > * {
+  position: absolute;
+}
+
+/* Diagonal register: items step down across the page, never on one baseline. */
+.l-diagonal {
+  display: grid;
+  gap: var(--sp-4, 24px);
+  align-items: start;
+}
+
+.l-diagonal > :nth-child(2n) {
+  transform: translateY(var(--diagonal-step, 42px));
+}
+
+.l-diagonal > :nth-child(3n) {
+  transform: translateY(calc(var(--diagonal-step, 42px) * 2));
+}
+
+/* Radial composition: one focal element at the centre, satellites around it. */
+.l-radial {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.l-radial > .l-radial__orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Overlap composition: children share space; z-order is intentional. */
+.l-overlap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+
+.l-overlap > * {
+  grid-area: 1 / 1 / -1 / -1;
+}
+
+/* Masonry: dense columns with uneven heights. */
+.l-masonry {
+  columns: var(--masonry-columns, 3);
+  column-gap: var(--sp-4, 24px);
+}
+
+.l-masonry > * {
+  break-inside: avoid;
+  margin-bottom: var(--sp-4, 24px);
+}
+
+/* Bento: explicit named areas; never a uniform 3×3. */
+.l-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--sp-4, 24px);
+}
+
+.l-bento > .l-bento__focal {
+  grid-column: span var(--focal-cols, 7);
+  grid-row: span var(--focal-rows, 4);
+}
+
+.l-bento > .l-bento__secondary {
+  grid-column: span var(--cols, 5);
+  grid-row: span var(--rows, 2);
+}

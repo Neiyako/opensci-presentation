@@ -1,0 +1,878 @@
+{
+  "generatedAt": "2026-12-07T10:30:09.061Z",
+  "tool": "scripts/audit-visual.mjs",
+  "url": "http://127.0.0.1:5199/",
+  "name": "landing",
+  "artifact": null,
+  "viewports": {
+    "desktop": "1440x1000",
+    "mobile": "390x844"
+  },
+  "warnOnly": true,
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "level": "fail",
+      "gate": "root.data-artifact",
+      "message": "missing data-artifact on <html> (expected \"report\" or \"deck\")"
+    },
+    {
+      "level": "fail",
+      "gate": "root.data-bg-systems",
+      "message": "missing data-bg-systems on <html> (declare 2–3 comma-separated background-system ids)"
+    },
+    {
+      "level": "fail",
+      "gate": "root.data-type-systems",
+      "message": "missing data-type-systems on <html> (declare 3–5 comma-separated font-color system ids)"
+    },
+    {
+      "level": "fail",
+      "gate": "root.data-font-count",
+      "message": "missing data-font-count on <html> (number of distinct rendered families)"
+    },
+    {
+      "level": "fail",
+      "gate": "backgrounds.sections",
+      "message": "no [data-bg-system] sections found; top-level sections must declare one"
+    },
+    {
+      "level": "fail",
+      "gate": "backgrounds.rendered-count",
+      "message": "0 distinct [data-bg-system] id(s) rendered (none); 2–3 required"
+    },
+    {
+      "level": "fail",
+      "gate": "type-systems.count",
+      "message": "0 distinct visible [data-type-system] id(s) (none); 3–5 required"
+    },
+    {
+      "level": "fail",
+      "gate": "type.body-size",
+      "message": "51/61 sampled body text(s) below 16px: \"ART DIRECTION SYSTEM FOR RESEARCH · ENGINEERING \" 10px; \"REFERENCE LIBRARY 所有条目都在 references/ 中按需读取，不常驻上下\" 12.5px; \"同一套引擎，不做同一套皮肤。每套案例都从内容自身的材料出发：论文的图版与样带、 机器人的测试台与\" 15.5px; (+17 more)"
+    },
+    {
+      "level": "fail",
+      "gate": "type.body-contrast",
+      "message": "1/61 sampled body text(s) below 4.5:1: \"PLATE 03 / PRODUCT\" 2.48:1"
+    },
+    {
+      "level": "fail",
+      "gate": "cards.present",
+      "message": "no [data-card] elements visible at desktop"
+    },
+    {
+      "level": "fail",
+      "gate": "cards.present",
+      "message": "no [data-card] elements visible at mobile"
+    },
+    {
+      "level": "fail",
+      "gate": "images.asset-id",
+      "message": "12 visible rendered asset(s) missing data-asset-id: (no data-asset-id) @ img#img; (no data-asset-id) @ img#img; (no data-asset-id) @ img#img; (no data-asset-id) @ img#img; (no data-asset-id) @ img#img; (+7 more)"
+    },
+    {
+      "level": "fail",
+      "gate": "images.duplicate-url",
+      "message": "same image URL rendered 2 times (one binary must appear once): http://127.0.0.1:5199/assets/previews/robotics-cover.webp — (no data-asset-id) @ img#img; (no data-asset-id) @ img#img"
+    },
+    {
+      "level": "fail",
+      "gate": "images.duplicate-url",
+      "message": "same image URL rendered 2 times (one binary must appear once): http://127.0.0.1:5199/assets/previews/product-cover.webp — (no data-asset-id) @ img#img; (no data-asset-id) @ img#img"
+    },
+    {
+      "level": "fail",
+      "gate": "images.duplicate-url",
+      "message": "same image URL rendered 2 times (one binary must appear once): http://127.0.0.1:5199/assets/previews/scientific-cover.webp — (no data-asset-id) @ img#img; (no data-asset-id) @ img#img"
+    }
+  ],
+  "metrics": {
+    "root": {
+      "artifact": null,
+      "bgSystems": null,
+      "typeSystems": null,
+      "fontCount": null,
+      "title": "OpenSci Presentation — 演示不是模板的复读"
+    },
+    "backgrounds": {
+      "declared": [],
+      "rendered": [],
+      "sections": []
+    },
+    "fonts": {
+      "faceCount": 7,
+      "declaredCount": null,
+      "faces": [
+        {
+          "family": "IBM Plex Mono",
+          "count": 161,
+          "samples": [
+            "PRESENTATION",
+            "ISSUE 01 · 2026",
+            "ART DIRECTION SYSTEM FOR RESEARCH · ENGI"
+          ]
+        },
+        {
+          "family": "Inter",
+          "count": 100,
+          "samples": [
+            "跳到案例",
+            "案例",
+            "系统"
+          ]
+        },
+        {
+          "family": "Newsreader",
+          "count": 47,
+          "samples": [
+            "OpenSci Presentation 是一套开源的 AI 原生演示系统。它先",
+            "同一套引擎，不做同一套皮肤。每套案例都从内容自身的材料出发：论文的图版与样带、 ",
+            "以海洋学期刊的图版语言为骨架，用字段标签、样带剖面与误差棒组织证据。 关键数字不"
+          ]
+        },
+        {
+          "family": "Fraunces",
+          "count": 34,
+          "samples": [
+            "OpenSci",
+            "演示不是 模板的复读。",
+            "模板的复读。"
+          ]
+        },
+        {
+          "family": "Caveat",
+          "count": 2,
+          "samples": [
+            "先论证，再排版。",
+            "先看误差棒，再看结论。"
+          ]
+        },
+        {
+          "family": "Archivo",
+          "count": 2,
+          "samples": [
+            "ORCA–1巡检机器人",
+            "INTERFACE / GROTESK"
+          ]
+        },
+        {
+          "family": "Comic Neue",
+          "count": 1,
+          "samples": [
+            "这里可以有一句人话。"
+          ]
+        }
+      ],
+      "documents": {
+        "entryCount": 41,
+        "statuses": {
+          "unloaded": 33,
+          "loaded": 8
+        },
+        "families": [
+          "Archivo Variable",
+          "Caveat Variable",
+          "Comic Neue",
+          "Fraunces Variable",
+          "IBM Plex Mono",
+          "Inter Variable",
+          "Newsreader Variable",
+          "Source Serif 4 Variable",
+          "Space Grotesk Variable"
+        ]
+      },
+      "checks": {
+        "IBM Plex Mono": true,
+        "Inter": true,
+        "Newsreader": true,
+        "Fraunces": true,
+        "Caveat": true,
+        "Archivo": true,
+        "Comic Neue": true
+      }
+    },
+    "typeSystems": {
+      "declared": [],
+      "used": [],
+      "allIds": []
+    },
+    "body": {
+      "candidateCount": 61,
+      "sampled": 61,
+      "threshold": 16,
+      "sizeFailures": 51,
+      "contrastFailures": 1,
+      "contrastUncomputable": 0,
+      "samples": [
+        {
+          "tag": "p",
+          "cls": "eyebrow",
+          "text": "ART DIRECTION SYSTEM FOR RESEARCH · ENGINEERING ",
+          "fontSize": 10,
+          "lineHeight": "16.2px",
+          "color": "rgb(109, 102, 87)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 4.75,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "hero__lede",
+          "text": "OpenSci Presentation 是一套开源的 AI 原生演示系统。它先问「这一页为什么",
+          "fontSize": 19.4,
+          "lineHeight": "33.4368px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "hero__hand",
+          "text": "先论证，再排版。",
+          "fontSize": 27,
+          "lineHeight": "28.35px",
+          "color": "rgb(184, 65, 42)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 4.57,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "spec__note",
+          "text": "REFERENCE LIBRARY 所有条目都在 references/ 中按需读取，不常驻上下",
+          "fontSize": 12.5,
+          "lineHeight": "20.25px",
+          "color": "rgb(147, 165, 168)",
+          "background": "rgb(23, 20, 14)",
+          "contrast": 7.16,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "section-head__desc",
+          "text": "同一套引擎，不做同一套皮肤。每套案例都从内容自身的材料出发：论文的图版与样带、 机器人的测试台与",
+          "fontSize": 15.5,
+          "lineHeight": "26.35px",
+          "color": "rgb(109, 102, 87)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 4.75,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__index mono",
+          "text": "PLATE 01 / RESEARCH",
+          "fontSize": 11,
+          "lineHeight": "17.82px",
+          "color": "rgb(13, 92, 80)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 6.57,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__kicker",
+          "text": "河口微塑料垂向迁移 · 科研汇报",
+          "fontSize": 11,
+          "lineHeight": "17.82px",
+          "color": "rgb(109, 102, 87)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 4.75,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__body",
+          "text": "以海洋学期刊的图版语言为骨架，用字段标签、样带剖面与误差棒组织证据。 关键数字不靠放大装饰，而靠",
+          "fontSize": 16,
+          "lineHeight": "28px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "01 误差棒与对数轴，区间可读",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "02 联动的多面板图与残差诊断",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "03 合成数据全程标注，不冒充结论",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__caption mono",
+          "text": "FIG. A — 封面 · 潮汐边缘的微塑料",
+          "fontSize": 9,
+          "lineHeight": "14.58px",
+          "color": "rgb(109, 102, 87)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 4.75,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__caption mono",
+          "text": "FIG. B — 封面 · ORCA-1",
+          "fontSize": 9,
+          "lineHeight": "14.58px",
+          "color": "rgb(147, 165, 168)",
+          "background": "rgb(6, 20, 32)",
+          "contrast": 7.25,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__index mono",
+          "text": "PLATE 02 / ENGINEERING",
+          "fontSize": 11,
+          "lineHeight": "17.82px",
+          "color": "rgb(100, 214, 232)",
+          "background": "rgb(6, 20, 32)",
+          "contrast": 10.92,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__kicker",
+          "text": "工程答辩 · 系统设计评审",
+          "fontSize": 11,
+          "lineHeight": "17.82px",
+          "color": "rgb(147, 165, 168)",
+          "background": "rgb(6, 20, 32)",
+          "contrast": 7.25,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__body",
+          "text": "控制室蓝本与电影级工程图的混合：深海军蓝的夜场与米色日场交替， 青色表示信号、琥珀色表示安全边界",
+          "fontSize": 16,
+          "lineHeight": "28px",
+          "color": "rgba(236, 229, 212, 0.78)",
+          "background": "rgb(6, 20, 32)",
+          "contrast": 14.82,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "01 程序化三维车体 · 爆炸视图",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgba(236, 229, 212, 0.8)",
+          "background": "rgb(6, 20, 32)",
+          "contrast": 14.82,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "02 传感器视场、SLAM 栅格可交互",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgba(236, 229, 212, 0.8)",
+          "background": "rgb(6, 20, 32)",
+          "contrast": 14.82,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "03 PID 滑杆改变超调，而非播放预录",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgba(236, 229, 212, 0.8)",
+          "background": "rgb(6, 20, 32)",
+          "contrast": 14.82,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__index mono",
+          "text": "PLATE 03 / PRODUCT",
+          "fontSize": 11,
+          "lineHeight": "17.82px",
+          "color": "rgb(197, 138, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 2.48,
+          "belowSize": true,
+          "belowContrast": true
+        },
+        {
+          "tag": "p",
+          "cls": "plate__kicker",
+          "text": "产品叙事 · 原型路演",
+          "fontSize": 11,
+          "lineHeight": "17.82px",
+          "color": "rgb(109, 102, 87)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 4.75,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "p",
+          "cls": "plate__body",
+          "text": "暖黑、奶油纸、朱砂与鼠尾草绿。编辑衬线负责主张，Grotesk 负责界面， 等宽体负责证据，手写",
+          "fontSize": 16,
+          "lineHeight": "28px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": false,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "01 知识图谱：筛选、搜索、关系回溯",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "02 READ / MAP / COMPOSE 三态演示",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": true,
+          "belowContrast": false
+        },
+        {
+          "tag": "li",
+          "cls": "",
+          "text": "03 定价切换与主观竞争图，假设明示",
+          "fontSize": 14.5,
+          "lineHeight": "23.49px",
+          "color": "rgb(59, 55, 46)",
+          "background": "rgb(241, 234, 217)",
+          "contrast": 9.88,
+          "belowSize": true,
+          "belowContrast": false
+        }
+      ],
+      "error": null
+    },
+    "cards": {
+      "desktop": {
+        "count": 0
+      },
+      "mobile": {
+        "count": 0,
+        "shapes": [],
+        "grids": [],
+        "adjacentDuplicates": 0,
+        "duplicateGroups": 0
+      }
+    },
+    "images": {
+      "usageCount": 12,
+      "httpUsageCount": 12,
+      "uniqueUrls": 9,
+      "uniqueHashes": 9,
+      "broken": 0,
+      "missingAssetId": 12,
+      "duplicateUrls": [
+        {
+          "url": "http://127.0.0.1:5199/assets/previews/robotics-cover.webp",
+          "usageCount": 2,
+          "usages": [
+            "(no data-asset-id) @ img#img",
+            "(no data-asset-id) @ img#img"
+          ]
+        },
+        {
+          "url": "http://127.0.0.1:5199/assets/previews/product-cover.webp",
+          "usageCount": 2,
+          "usages": [
+            "(no data-asset-id) @ img#img",
+            "(no data-asset-id) @ img#img"
+          ]
+        },
+        {
+          "url": "http://127.0.0.1:5199/assets/previews/scientific-cover.webp",
+          "usageCount": 2,
+          "usages": [
+            "(no data-asset-id) @ img#img",
+            "(no data-asset-id) @ img#img"
+          ]
+        }
+      ],
+      "duplicateHashes": [],
+      "resolutionFailures": [],
+      "resolutionWarnings": [],
+      "items": [
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/robotics-cover.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/robotics-cover.webp",
+          "hash": "sha256:e8ad2cfc7a14f5a0dc8de5d2ace62de42869fde966adee77399989bc4c6a7d86",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/product-cover.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/product-cover.webp",
+          "hash": "sha256:dcddf52132e01a467c51e78239b80304fc3e29455e942511224ca0c217dda6d8",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/scientific-cover.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/scientific-cover.webp",
+          "hash": "sha256:5ee2329ff7de6371654d859b1c42156be1b0770bd98cbdb9066cfccc5128b2c2",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/scientific-cover.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/scientific-cover.webp",
+          "hash": "sha256:5ee2329ff7de6371654d859b1c42156be1b0770bd98cbdb9066cfccc5128b2c2",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/scientific-data.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/scientific-data.webp",
+          "hash": "sha256:84da51befdaed4c60f9ef48dffc521235c1e4f3676eafebc0d21292eb237f435",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/scientific-mechanism.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/scientific-mechanism.webp",
+          "hash": "sha256:2a6cba1b6df119014c2b50bda6d607ebb0b56fd0ce1e543160398889b053457d",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/robotics-cover.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/robotics-cover.webp",
+          "hash": "sha256:e8ad2cfc7a14f5a0dc8de5d2ace62de42869fde966adee77399989bc4c6a7d86",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/robotics-hardware.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/robotics-hardware.webp",
+          "hash": "sha256:878e521391bde3693adfa30ad1a044ee46273d43af17e489b4b7943f4a8a808c",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/robotics-perception.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/robotics-perception.webp",
+          "hash": "sha256:509b6021f3bed75ba48adb0c87ab65057d3b12026816b6dee6ca78aeb22b07b4",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/product-cover.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/product-cover.webp",
+          "hash": "sha256:dcddf52132e01a467c51e78239b80304fc3e29455e942511224ca0c217dda6d8",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/product-insight.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/product-insight.webp",
+          "hash": "sha256:d1c871fe9e098710ca35d49a1e9836bb76e19bbf3fed0abcbd7961341fb383f2",
+          "remote": false,
+          "unresolved": null
+        },
+        {
+          "kind": "img",
+          "tag": "img",
+          "cls": "",
+          "pseudo": null,
+          "assetId": null,
+          "url": "http://127.0.0.1:5199/assets/previews/product-product.webp",
+          "visible": true,
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "natural": "1200×675",
+          "file": "assets/previews/product-product.webp",
+          "hash": "sha256:6d8d375fbbb89318f320e38c70ca4960f198ac4d0d5731f34cb2bb04db38d78b",
+          "remote": false,
+          "unresolved": null
+        }
+      ]
+    },
+    "overflow": {
+      "desktop": {
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "delta": 0,
+        "offenderCount": 2,
+        "offenders": [
+          {
+            "tag": "div",
+            "cls": "hero__halftone",
+            "text": "",
+            "left": 720,
+            "right": 1555,
+            "width": 835,
+            "position": "absolute"
+          },
+          {
+            "tag": "a",
+            "cls": "skip",
+            "text": "跳到案例",
+            "left": -9999,
+            "right": -9891,
+            "width": 108,
+            "position": "absolute"
+          }
+        ],
+        "error": null
+      },
+      "mobile": {
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "delta": 0,
+        "offenderCount": 2,
+        "offenders": [
+          {
+            "tag": "div",
+            "cls": "hero__halftone",
+            "text": "",
+            "left": 195,
+            "right": 421,
+            "width": 226,
+            "position": "absolute"
+          },
+          {
+            "tag": "a",
+            "cls": "skip",
+            "text": "跳到案例",
+            "left": -9999,
+            "right": -9895,
+            "width": 104,
+            "position": "absolute"
+          }
+        ],
+        "error": null
+      },
+      "headings": {
+        "desktop": {
+          "checked": 12,
+          "clippedCount": 0,
+          "clipped": [],
+          "error": null
+        },
+        "mobile": {
+          "checked": 12,
+          "clippedCount": 0,
+          "clipped": [],
+          "error": null
+        }
+      }
+    },
+    "runtime": {
+      "desktop": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "timings": {
+          "fontsReady": true,
+          "imagesComplete": true,
+          "networkIdle": true
+        }
+      },
+      "mobile": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "timings": {
+          "fontsReady": true,
+          "imagesComplete": true,
+          "networkIdle": true
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "desktopFull": "qa/visual/landing/desktop-full.png",
+    "desktopHero": "qa/visual/landing/desktop-hero.png",
+    "desktopMid": "qa/visual/landing/desktop-mid.png",
+    "desktopFooter": "qa/visual/landing/desktop-footer.png",
+    "mobileFull": "qa/visual/landing/mobile-full.png"
+  }
+}

@@ -1,0 +1,1107 @@
+{
+  "deck": "scientific",
+  "url": "http://127.0.0.1:5173/examples/scientific/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.317Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "reducedMotion": "reduce"
+  },
+  "generatedAt": "2026-12-07T14:43:33.758Z",
+  "slides": [
+    {
+      "index": 0,
+      "id": "cover",
+      "title": "潮汐边缘的微塑料",
+      "screenshot": "qa/deck-audit/scientific/01-cover.png",
+      "hash": "375a2913ea8f9c49157a9ed5d3ed7bdaad19c05dc68f4c846fa5c7e1ab111469",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 3,
+        "elementValues": [
+          "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
+          "linear-gradient(100deg, rgb(216, 239, 106) 0%, rgb(242, 238, 139) 48%, rgb(217, 164, 65) 100%)",
+          "linear-gradient(165deg, rgb(247, 241, 227) 0%, rgb(239, 228, 204) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "0–40 CM",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            110,
+            29
+          ],
+          "client": [
+            110,
+            26
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "h1",
+          "cls": "display sci-cover__h1",
+          "text": "潮汐边缘的微塑料",
+          "delta": [
+            0,
+            31
+          ],
+          "scroll": [
+            814,
+            284
+          ],
+          "client": [
+            814,
+            253
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "em",
+          "cls": "",
+          "text": "微塑料",
+          "delta": [
+            0,
+            31
+          ],
+          "scroll": [
+            470,
+            159
+          ],
+          "client": [
+            470,
+            128
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 3,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 1,
+      "id": "problem",
+      "title": "真正的问题是：它停在哪里",
+      "screenshot": "qa/deck-audit/scientific/02-problem.png",
+      "hash": "51b99e458e7b9d83b3bb9ade903cdf8b521ff0517f4e9ea682310c720bb40e4c",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 1,
+        "elementValues": [
+          "linear-gradient(160deg, rgb(247, 241, 227) 0%, rgb(239, 228, 204) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h1 sci-problem__title",
+          "text": "塑料进入水体之后，真正的问题是：它停在哪里？",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            698,
+            181
+          ],
+          "client": [
+            698,
+            174
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "div",
+          "cls": "stat__value",
+          "text": "982",
+          "delta": [
+            0,
+            10
+          ],
+          "scroll": [
+            258,
+            58
+          ],
+          "client": [
+            258,
+            48
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "div",
+          "cls": "stat__value",
+          "text": "10–15",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            202,
+            36
+          ],
+          "client": [
+            202,
+            29
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "div",
+          "cls": "stat__value",
+          "text": "1.6–2.8×",
+          "delta": [
+            0,
+            5
+          ],
+          "scroll": [
+            213,
+            34
+          ],
+          "client": [
+            213,
+            29
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 4,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 2,
+      "id": "system",
+      "title": "河口—潮滩—陆架系统",
+      "screenshot": "qa/deck-audit/scientific/03-system.png",
+      "hash": "0206fd51cc3274cd6ba5da26c546dd79cd36d3ba75abc4db949c1545b6a23ddd",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 1,
+        "elementValues": [
+          "linear-gradient(160deg, rgb(247, 241, 227) 0%, rgb(236, 224, 199) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h2",
+          "text": "把河口看作一台颗粒分选机",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            662,
+            61
+          ],
+          "client": [
+            662,
+            55
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-detail__loop-mark",
+          "text": "↻",
+          "delta": [
+            0,
+            5
+          ],
+          "scroll": [
+            16,
+            26
+          ],
+          "client": [
+            16,
+            21
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-detail__value",
+          "text": "4 → 3",
+          "delta": [
+            0,
+            8
+          ],
+          "scroll": [
+            290,
+            63
+          ],
+          "client": [
+            290,
+            55
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 3,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 3,
+      "id": "methods",
+      "title": "采样、分离与模型",
+      "screenshot": "qa/deck-audit/scientific/04-methods.png",
+      "hash": "2f93dfa989e682024091fb6010cbf24c097bc9380ef3044b4d2090fde830c07b",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 2,
+        "elementValues": [
+          "linear-gradient(145deg, rgb(18, 26, 23) 0%, rgb(10, 18, 16) 100%)",
+          "linear-gradient(110deg, rgb(229, 246, 122) 0%, rgb(216, 239, 106) 55%, rgb(207, 227, 90) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h2",
+          "text": "从一条河，到一根沉积柱",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            782,
+            63
+          ],
+          "client": [
+            782,
+            56
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-methods__sample-num",
+          "text": "60",
+          "delta": [
+            0,
+            13
+          ],
+          "scroll": [
+            71,
+            63
+          ],
+          "client": [
+            71,
+            50
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-step__num",
+          "text": "01",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            66,
+            53
+          ],
+          "client": [
+            66,
+            46
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-step__num",
+          "text": "02",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            66,
+            53
+          ],
+          "client": [
+            66,
+            46
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-step__num",
+          "text": "03",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            66,
+            53
+          ],
+          "client": [
+            66,
+            46
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-step__num",
+          "text": "04",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            66,
+            53
+          ],
+          "client": [
+            66,
+            46
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "div",
+          "cls": "sci-methods__quote",
+          "text": "空间换时间：用四个站点替代一条长时间序列。",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            492,
+            72
+          ],
+          "client": [
+            492,
+            69
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 7,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 4,
+      "id": "data",
+      "title": "粒径、聚合物与空间分布并不一致",
+      "screenshot": "qa/deck-audit/scientific/05-data.png",
+      "hash": "c395e4ba875cf3461102dc22d8a50cb84f4da3518176b246bd0243d8a69e2ba6",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 1,
+        "elementValues": [
+          "linear-gradient(165deg, rgba(95, 212, 232, 0.055) 0%, rgba(0, 0, 0, 0) 46%, rgba(255, 122, 85, 0.035) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h2",
+          "text": "粒径、聚合物与空间分布并不一致",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            813,
+            60
+          ],
+          "client": [
+            813,
+            54
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 5,
+      "id": "profile",
+      "title": "垂向剖面：峰值随潮汐相位移动",
+      "screenshot": "qa/deck-audit/scientific/06-profile.png",
+      "hash": "647a6cdb6197e0db28b6082a41ffdb8f4690ce6f57ee1baad4106eb9c12ffef1",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 2,
+        "elementValues": [
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(239, 228, 204, 0.4) 100%)",
+          "linear-gradient(165deg, rgb(247, 241, 227) 0%, rgb(239, 228, 204) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h2",
+          "text": "峰值随潮汐相位移动",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            443,
+            55
+          ],
+          "client": [
+            443,
+            49
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "15 cm",
+          "delta": [
+            0,
+            5
+          ],
+          "scroll": [
+            159,
+            47
+          ],
+          "client": [
+            159,
+            42
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "742",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            159,
+            31
+          ],
+          "client": [
+            159,
+            27
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 3,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 6,
+      "id": "mechanism",
+      "title": "粒径、密度与剪切如何改变沉降",
+      "screenshot": "qa/deck-audit/scientific/07-mechanism.png",
+      "hash": "c94d5d91d94afe9ff4800abd4e6a8b22a7ac6490aa618819ac05191ac5c3233b",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 3,
+        "elementValues": [
+          "linear-gradient(165deg, rgb(247, 241, 227) 0%, rgb(239, 228, 204) 100%)",
+          "linear-gradient(rgb(247, 241, 227) 0%, rgb(239, 228, 204) 100%)",
+          "linear-gradient(rgba(95, 212, 232, 0.08) 0%, rgba(5, 15, 24, 0.1) 42%, rgba(255, 180, 84, 0.08) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h2",
+          "text": "粒径、密度与剪切如何改变沉降",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            728,
+            57
+          ],
+          "client": [
+            728,
+            51
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "150",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            213,
+            34
+          ],
+          "client": [
+            213,
+            31
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "1.76",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            213,
+            34
+          ],
+          "client": [
+            213,
+            31
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "0.25",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            213,
+            34
+          ],
+          "client": [
+            213,
+            31
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 4,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 7,
+      "id": "model",
+      "title": "模型是否解释了观测？",
+      "screenshot": "qa/deck-audit/scientific/08-model.png",
+      "hash": "b7aa7791dab69fb66dbab094982abe3264b9d930288db6343468fe80ce635271",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 1,
+        "elementValues": [
+          "linear-gradient(165deg, rgb(247, 241, 227) 0%, rgb(239, 228, 204) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h2",
+          "text": "模型解释了多数方差，但没有解释所有站点",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            702,
+            104
+          ],
+          "client": [
+            702,
+            98
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "div",
+          "cls": "sci-model__r2",
+          "text": "0.96",
+          "delta": [
+            17,
+            34
+          ],
+          "scroll": [
+            486,
+            149
+          ],
+          "client": [
+            469,
+            115
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "47.5",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            150,
+            26
+          ],
+          "client": [
+            150,
+            23
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "+0.0",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            150,
+            26
+          ],
+          "client": [
+            150,
+            23
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "1.03",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            150,
+            26
+          ],
+          "client": [
+            150,
+            23
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 5,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 8,
+      "id": "limits",
+      "title": "边界、假设与不确定性",
+      "screenshot": "qa/deck-audit/scientific/09-limits.png",
+      "hash": "1c2c4eac63f4947f66d5a18527f3d1496c34640f840c0d665a20a06dd5299288",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 1,
+        "elementValues": [
+          "linear-gradient(100deg, rgb(226, 176, 85) 0%, rgb(217, 164, 65) 55%, rgb(200, 143, 51) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "span",
+          "cls": "sci-limit__num",
+          "text": "01",
+          "delta": [
+            10,
+            0
+          ],
+          "scroll": [
+            84,
+            61
+          ],
+          "client": [
+            74,
+            61
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-limit__num",
+          "text": "02",
+          "delta": [
+            10,
+            0
+          ],
+          "scroll": [
+            84,
+            61
+          ],
+          "client": [
+            74,
+            61
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-limit__num",
+          "text": "03",
+          "delta": [
+            10,
+            0
+          ],
+          "scroll": [
+            84,
+            61
+          ],
+          "client": [
+            74,
+            61
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-limit__num",
+          "text": "04",
+          "delta": [
+            10,
+            0
+          ],
+          "scroll": [
+            84,
+            61
+          ],
+          "client": [
+            74,
+            61
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 4,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 9,
+      "id": "conclusions",
+      "title": "三条可检验的结论",
+      "screenshot": "qa/deck-audit/scientific/10-conclusions.png",
+      "hash": "2c3c619883045b8d5938e81d46e767b9cfef788c55deacb920713fca682681a2",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 0,
+        "elementValues": [],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h1",
+          "text": "三条可检验的结论",
+          "delta": [
+            0,
+            15
+          ],
+          "scroll": [
+            669,
+            92
+          ],
+          "client": [
+            669,
+            77
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-finding__num",
+          "text": "01",
+          "delta": [
+            18,
+            8
+          ],
+          "scroll": [
+            84,
+            58
+          ],
+          "client": [
+            66,
+            50
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-finding__metric",
+          "text": "10–15 cm",
+          "delta": [
+            0,
+            12
+          ],
+          "scroll": [
+            260,
+            63
+          ],
+          "client": [
+            260,
+            51
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-finding__num",
+          "text": "02",
+          "delta": [
+            18,
+            8
+          ],
+          "scroll": [
+            84,
+            58
+          ],
+          "client": [
+            66,
+            50
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-finding__metric",
+          "text": "1.6–2.8×",
+          "delta": [
+            0,
+            8
+          ],
+          "scroll": [
+            260,
+            59
+          ],
+          "client": [
+            260,
+            51
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-finding__num",
+          "text": "03",
+          "delta": [
+            18,
+            8
+          ],
+          "scroll": [
+            84,
+            58
+          ],
+          "client": [
+            66,
+            50
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "sci-finding__metric",
+          "text": "6–10 h",
+          "delta": [
+            0,
+            11
+          ],
+          "scroll": [
+            260,
+            50
+          ],
+          "client": [
+            260,
+            39
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "p",
+          "cls": "sci-findings__statement",
+          "text": "把微塑料当作沉积动力学问题，而不是一张分布图。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            1472,
+            112
+          ],
+          "client": [
+            1472,
+            106
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 8,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 10,
+      "id": "repro",
+      "title": "数据、代码与边界",
+      "screenshot": "qa/deck-audit/scientific/11-repro.png",
+      "hash": "3aeca38b4583525530c7f103797f6de66214e7e4c816811bae01b70a5a0e0ce8",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 1,
+        "elementValues": [
+          "linear-gradient(110deg, rgb(226, 176, 85) 0%, rgb(217, 164, 65) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "h2",
+          "text": "数据、代码与边界",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            770,
+            64
+          ],
+          "client": [
+            770,
+            57
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "text": "可复现，不等于可外推。",
+          "delta": [
+            0,
+            12
+          ],
+          "scroll": [
+            770,
+            144
+          ],
+          "client": [
+            770,
+            132
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 2,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    }
+  ],
+  "checks": {
+    "screenshotCount": 11,
+    "duplicateHashes": [],
+    "distinctRootBackgrounds": 0,
+    "distinctElementBackgrounds": 13,
+    "clippedTextCount": 0,
+    "visibleOverflowCount": 44,
+    "zeroOpacityCount": 0,
+    "consoleErrors": []
+  },
+  "verdict": {
+    "value": "CONDITIONAL_PASS",
+    "reasons": [
+      "44 soft text overflow warning(s)"
+    ],
+    "hardFailures": []
+  }
+}

@@ -16,13 +16,19 @@ page.on('console', (message) => {
   if (message.type() === 'error') errors.push(message.text());
 });
 
+async function gotoSlide(slide) {
+  await page.evaluate(async (target) => {
+    await window.__OPENSCI_DECK__?.goTo(target);
+    // Reveal all fragments so [data-step] controls are no longer inert.
+    window.__OPENSCI_DECK__?.finishSteps();
+  }, slide);
+  await page.waitForTimeout(500);
+}
+
 async function open(path, slide) {
   await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
   await page.waitForSelector('.deck[data-ready="true"]');
-  if (slide) {
-    await page.evaluate(async (target) => window.__OPENSCI_DECK__?.goTo(target), slide);
-    await page.waitForTimeout(500);
-  }
+  if (slide) await gotoSlide(slide);
 }
 
 // Product: modes, map filters, pricing, graph node, flow steps.
@@ -36,30 +42,26 @@ await page.waitForTimeout(300);
 const composeVisible = await page.isVisible('.ap-preview--compose.is-visible');
 await page.screenshot({ path: 'qa/interaction/product-compose.png' });
 
-await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('map'));
-await page.waitForTimeout(500);
+await gotoSlide('map');
 await page.click('.ap-filter[data-type="method"]');
 await page.fill('.ap-explorer__search', '记忆');
 await page.waitForTimeout(300);
 const nodeCount = await page.locator('.ap-xnode:not(.is-hidden)').count();
 await page.screenshot({ path: 'qa/interaction/product-map-filtered.png' });
 
-await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('business'));
-await page.waitForTimeout(400);
+await gotoSlide('business');
 await page.click('.ap-billing__btn:nth-of-type(2)');
 await page.waitForTimeout(200);
 const annualPrices = await page.locator('.ap-price__value').allTextContents();
 await page.screenshot({ path: 'qa/interaction/product-business-annual.png' });
 
-await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('insight'));
-await page.waitForTimeout(400);
+await gotoSlide('insight');
 await page.click('.ap-node[data-id="counter"]');
 await page.waitForTimeout(250);
 const detailTitle = await page.locator('.ap-graph__detail-title').textContent();
 await page.screenshot({ path: 'qa/interaction/product-insight-counter.png' });
 
-await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('flow'));
-await page.waitForTimeout(300);
+await gotoSlide('flow');
 await page.click('.ap-step:nth-of-type(3)');
 await page.waitForTimeout(300);
 const flowStep = await page.locator('.ap-flow__stage').getAttribute('data-step');
@@ -72,27 +74,49 @@ await page.waitForTimeout(250);
 const archTitle = await page.locator('.rb-detail__title').textContent();
 await page.screenshot({ path: 'qa/interaction/robotics-architecture-safety.png' });
 
-await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('hardware'));
-await page.waitForTimeout(700);
+await gotoSlide('hardware');
 await page.click('.rb-hw__buttons .rb-btn--amber');
 await page.waitForTimeout(600);
 const explodeValue = await page.locator('.rb-range__value').textContent();
 await page.screenshot({ path: 'qa/interaction/robotics-hardware-exploded.png' });
 
-await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('sensors'));
-await page.waitForTimeout(400);
+await gotoSlide('sensors');
 await page.click('.rb-fov__toggles .rb-chip:nth-of-type(1)');
 await page.waitForTimeout(200);
 const sensorActive = await page.locator('.rb-fov__toggles .rb-chip:nth-of-type(1)').getAttribute('aria-pressed');
 await page.screenshot({ path: 'qa/interaction/robotics-sensors-lidar-off.png' });
 
-await page.evaluate(async () => window.__OPENSCI_DECK__?.goTo('control'));
-await page.waitForTimeout(600);
+await gotoSlide('control');
 const slider = page.locator('.rb-control__sliders .rb-range__input').first();
 await slider.fill('5.2');
 await page.waitForTimeout(400);
 const overshoot = await page.locator('.rb-control__metric strong').first().textContent();
 await page.screenshot({ path: 'qa/interaction/robotics-control-high-kp.png' });
+
+// Journal: five-verdict switch on the QA slide.
+await open('/examples/journal/', 'qa');
+await page.click('.pf-verdict .pf-verdict__btn');
+await page.waitForTimeout(250);
+const journalVerdict = await page.locator('.pf-verdict-big').first().textContent();
+const journalVerdictPressed = await page
+  .locator('.pf-verdict .pf-verdict__btn')
+  .first()
+  .getAttribute('aria-pressed');
+await page.screenshot({ path: 'qa/interaction/journal-verdict-pass.png' });
+
+// Signals: sampling-rate slider switches the aliasing verdict.
+await open('/examples/signals/', 'sampling');
+await page.locator('.deck-layer.is-current .sx-slider').first().evaluate((el) => {
+  el.value = '8';
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+});
+await page.waitForTimeout(300);
+const signalsState = await page.locator('.deck-layer.is-current .sx-state').textContent();
+const signalsReadout = await page
+  .locator('.deck-layer.is-current .sx-sampling__read')
+  .first()
+  .textContent();
+await page.screenshot({ path: 'qa/interaction/signals-sampling-reconstruct.png' });
 
 console.log(JSON.stringify({
   mapVisible,
@@ -105,6 +129,11 @@ console.log(JSON.stringify({
   explodeValue,
   sensorActive,
   overshoot,
+  journalVerdict,
+  journalVerdictOk: journalVerdict === 'PASS' && journalVerdictPressed === 'true',
+  signalsState,
+  signalsReadout,
+  signalsSamplingOk: signalsState === '可重建',
   errors,
 }, null, 2));
 

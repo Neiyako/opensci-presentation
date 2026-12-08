@@ -75,8 +75,21 @@ Skills load these on demand; they are not all read at once.
 | `references/frontend-engineering/` | Runtime architecture, performance/offline, accessibility |
 | `references/visual-assets/` | Sources, licenses, attribution |
 | `references/visual-engine/` | Editorial visual engine contract: artifact modes, background/type systems, card grammar, asset curation, audit hooks |
+| `references/presentation-engine/` | V3 runtime contract: fragments/steps, presenter, interactions, Three.js scenes, V3 backgrounds/containers, performance budgets and audit verdicts |
 
-Eight skills encode that engine: `presentation-director` (mode choice and release gate), `art-direction` (Visual Style Profile), `design-language` (background and type systems), `typography` (5–15 roles and font-color systems), `style-atlas` (style families and rotation), `layout-engine` (card grammar and variance), `visual-assets` (manifest, scoring, uniqueness) and `visual-qa` (audits and browser evidence).
+Eight skills encode the visual engine: `presentation-director` (mode choice and release gate), `art-direction` (Visual Style Profile), `design-language` (background and type systems), `typography` (5–15 roles and font-color systems), `style-atlas` (style families and rotation), `layout-engine` (card grammar and variance), `visual-assets` (manifest, scoring, uniqueness) and `visual-qa` (audits and browser evidence).
+
+The V3 presentation runtime maps onto these skills:
+
+| Module | Skill | Reference |
+| --- | --- | --- |
+| `deck.ts` stage, navigation, print | `presentation-director`, `presentation-navigation` | `presentation-engine/presentation.md` |
+| `steps.ts` fragments, skip, `lifecycle.step` | `motion-design` | `presentation-engine/fragments.md` |
+| `presenter.ts` second-window protocol | `presentation-navigation` | `presentation-engine/presentation.md` |
+| `interact.ts` components and states | `interaction-design`, `accessibility` | `presentation-engine/interactions.md` |
+| `scenes.ts` / `three.ts` WebGL | `three-dimensional` | `presentation-engine/scenes.md` |
+| backgrounds, containers, layouts | `design-language`, `layout-engine` | `presentation-engine/backgrounds.md`, `containers.md` |
+| `qa.mjs`, `perf-audit`, `deck-audit` | `frontend-engineering`, `visual-qa` | `presentation-engine/performance.md` |
 
 ## Routing examples
 
@@ -87,6 +100,11 @@ Eight skills encode that engine: `presentation-director` (mode choice and releas
 | “这页太空了” | layout-engine → color-design (field) → visual-assets if needed |
 | “图表看着不诚实” | scientific-visualization (integrity) → layout-engine |
 | “加一个能点的图谱” | interaction-design → image/diagram engineering → accessibility → visual-qa |
+| “按步骤讲，别一上来全亮” | motion-design (`presentation-engine/fragments.md`) → layout-engine → visual-qa |
+| “现场双屏：备注、计时、黑屏” | presentation-navigation (`presentation-engine/presentation.md`) → accessibility |
+| “这个 3D 场景到底证明了什么” | three-dimensional (`presentation-engine/scenes.md`) → scientific-visualization |
+| “交互能不能只用键盘” | accessibility (`presentation-engine/interactions.md`) → visual-qa |
+| “WebGL 会不会卡” | frontend-engineering (`presentation-engine/performance.md`) → visual-qa |
 | “答辩现场没网” | deployment-delivery → frontend-engineering (offline) → visual-qa |
 | “这套 deck 一股 AI 味” | art-direction (anti-template) → typography/color → design-language |
 | “每一章换一种风格，但整体要统一” | style-atlas (spine + act + hinge) → design-language (tokens) → art-direction (anti-template) |

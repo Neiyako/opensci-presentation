@@ -1,0 +1,187 @@
+{
+  "deck": "journal",
+  "url": "http://127.0.0.1:5173/examples/journal/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.316Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "desktopViewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "gpuNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  },
+  "generatedAt": "2026-12-07T14:44:23.947Z",
+  "rubric": {
+    "readyBudgetMs": 6000,
+    "switchBudgetMs": 1200,
+    "overflowBudgetPx": 2,
+    "fpsAdvisory": ">=30 PASS, 15–30 note, <15 warn; never changes the verdict"
+  },
+  "raw": {
+    "readyMs": 1381,
+    "slideCount": 10,
+    "slides": [
+      {
+        "id": "cover",
+        "title": "演示不是模板"
+      },
+      {
+        "id": "statement",
+        "title": "模板的问题不是丑"
+      },
+      {
+        "id": "anti-template",
+        "title": "反模板测试"
+      },
+      {
+        "id": "pipeline",
+        "title": "一条七段流水线"
+      },
+      {
+        "id": "numbers",
+        "title": "系统规模"
+      },
+      {
+        "id": "benchmarks",
+        "title": "三套基准 deck"
+      },
+      {
+        "id": "evidence",
+        "title": "证据账本"
+      },
+      {
+        "id": "qa",
+        "title": "NOT_RUN 不是 PASS"
+      },
+      {
+        "id": "runtime",
+        "title": "按一个键，整条论证向前走"
+      },
+      {
+        "id": "close",
+        "title": "下一套 deck，从论点开始"
+      }
+    ],
+    "goTimes": [
+      {
+        "index": 1,
+        "id": "statement",
+        "ms": 883.3
+      },
+      {
+        "index": 2,
+        "id": "anti-template",
+        "ms": 586.3
+      },
+      {
+        "index": 3,
+        "id": "pipeline",
+        "ms": 767.4
+      },
+      {
+        "index": 4,
+        "id": "numbers",
+        "ms": 746.9
+      },
+      {
+        "index": 5,
+        "id": "benchmarks",
+        "ms": 696.5
+      },
+      {
+        "index": 6,
+        "id": "evidence",
+        "ms": 779
+      },
+      {
+        "index": 7,
+        "id": "qa",
+        "ms": 829
+      },
+      {
+        "index": 8,
+        "id": "runtime",
+        "ms": 1065.3
+      },
+      {
+        "index": 9,
+        "id": "close",
+        "ms": 811.2
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "ms": 948
+      }
+    ],
+    "switchMedianMs": 795.1,
+    "switchMaxMs": 1065.3,
+    "fpsSamples": [
+      {
+        "index": 1,
+        "id": "statement",
+        "frames": 63,
+        "elapsedMs": 1506.8,
+        "fps": 41.8
+      },
+      {
+        "index": 8,
+        "id": "runtime",
+        "frames": 90,
+        "elapsedMs": 1515.9,
+        "fps": 59.4
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "frames": 86,
+        "elapsedMs": 1516.8,
+        "fps": 56.7
+      }
+    ],
+    "fpsMedian": 56.7,
+    "webglContexts": 12,
+    "memory": {
+      "before": {
+        "usedJSHeapSize": 29914320,
+        "totalJSHeapSize": 34867620,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "after": {
+        "usedJSHeapSize": 29946335,
+        "totalJSHeapSize": 36184563,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "usedDeltaBytes": 32015
+    },
+    "consoleErrors": [],
+    "failedRequests": [],
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "documentPx": 0,
+        "bodyPx": 0,
+        "deckPx": 0
+      },
+      "overflowPx": 0
+    }
+  },
+  "verdict": {
+    "value": "PASS",
+    "reasons": [],
+    "budgetFailures": [],
+    "hardFailures": [],
+    "fpsAdvisory": "PASS",
+    "environmentNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  }
+}

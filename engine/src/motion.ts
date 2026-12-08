@@ -56,7 +56,9 @@ export function prefersReducedMotion(): boolean {
 }
 
 export function prepareReveal(root: HTMLElement): HTMLElement[] {
-  const els = qsa<HTMLElement>(root, '[data-reveal]');
+  // Step-driven elements are hidden and revealed by steps.ts; revealing them
+  // here would play the whole slide before the speaker asks for it.
+  const els = qsa<HTMLElement>(root, '[data-reveal]:not([data-step])');
   for (const el of els) {
     el.style.opacity = '0';
     el.style.willChange = 'opacity, transform, clip-path, filter';
@@ -68,7 +70,7 @@ export async function runReveal(
   root: HTMLElement,
   options: { reduced?: boolean; baseDelay?: number; stagger?: number } = {},
 ): Promise<void> {
-  const els = qsa<HTMLElement>(root, '[data-reveal]');
+  const els = qsa<HTMLElement>(root, '[data-reveal]:not([data-step])');
   if (!els.length) return;
 
   const reduced = options.reduced ?? prefersReducedMotion();
@@ -81,7 +83,7 @@ export async function runReveal(
   }
 
   const baseDelay = options.baseDelay ?? 40;
-  const stagger = options.stagger ?? 58;
+  const stagger = options.stagger ?? 44;
   const jobs: Promise<void>[] = [];
   let order = 0;
 
@@ -89,8 +91,10 @@ export async function runReveal(
     const variant = (el.dataset.reveal || 'up') as Variant;
     const frames = VARIANTS[variant] ?? VARIANTS.up;
     const customDelay = Number(el.dataset.delay ?? Number.NaN);
-    const delay = Number.isFinite(customDelay) ? customDelay : baseDelay + order * stagger;
-    const duration = Number(el.dataset.dur ?? 760);
+    const delay = Number.isFinite(customDelay)
+      ? customDelay
+      : Math.min(baseDelay + order * stagger, 420);
+    const duration = Number(el.dataset.dur ?? 620);
     el.style.opacity = '';
     el.style.transformOrigin = variant === 'line' ? 'left center' : 'center';
 

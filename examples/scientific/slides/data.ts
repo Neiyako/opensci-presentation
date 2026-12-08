@@ -4,6 +4,7 @@ import {
   axisStyle,
   chartTokens,
   createChart,
+  rangeControl,
   tooltipStyle,
 } from '../../../engine/src';
 import type { ChartInstance } from '../../../engine/src';
@@ -19,17 +20,22 @@ export const dataSlide: SlideMeta = {
   kind: '多面板图',
   transition: 'fade',
   notes:
-    '本页约 150 秒，是数据密度最高的一页。先读三个面板的“不一致”：丰度峰值在潮滩，粒径中位数在浑浊带，聚合物组成在口门最均衡。\n\n点击站点筛选，让三张图同步聚焦到同一个站点；这比逐图解释更有效。\n\n不要逐条念图例。挑一个反例：如果只看丰度，会以为潮滩是唯一热点；但粒径和聚合物说明来源与输运路径不同。所有数值为合成演示数据。',
+    '本页约 150 秒，是数据密度最高的一页。先读三个面板的“不一致”：丰度峰值在潮滩，粒径中位数在浑浊带，聚合物组成在口门最均衡。\n\n点击站点筛选，让三张图同步聚焦到同一个站点；这比逐图解释更有效。右下角的丰度阈值只作用于柱状图与读数：拖动它，把高于阈值的站点列出来。\n\n不要逐条念图例。挑一个反例：如果只看丰度，会以为潮滩是唯一热点；但粒径和聚合物说明来源与输运路径不同。所有数值为合成演示数据。',
   factory: (ctx) => {
     const { root } = ctx;
     const tokens = chartTokens(root);
     let activeSite: string | null = null;
+    let threshold = 600;
 
     const barEl = h('div', { class: 'chart' });
     const boxEl = h('div', { class: 'chart' });
     const polyEl = h('div', { class: 'chart' });
 
-    const filter = h('div', { class: 'cluster cluster-2' });
+    const filter = h('div', {
+      class: 'cluster cluster-2 sci-data__filter',
+      'data-step': '4',
+      'data-step-anim': 'up',
+    });
     const chips = [
       h(
         'button',
@@ -58,14 +64,36 @@ export const dataSlide: SlideMeta = {
     ];
     filter.append(...chips);
 
-    const insight = h('div', { class: 'sci-insight' });
+    const insight = h('div', {
+      class: 'sci-insight',
+      'data-step': '4',
+      'data-step-anim': 'up',
+    });
+    const thresholdHost = h('div', { class: 'sci-insight__threshold' });
+    const insightBody = h('div', { class: 'sci-insight__body' });
+    insight.append(thresholdHost, insightBody);
+
+    const thresholdControl = rangeControl({
+      label: '丰度阈值 / particles kg⁻¹',
+      min: 400,
+      max: 1000,
+      step: 20,
+      value: threshold,
+      format: (value) => String(value),
+      onInput: (value) => {
+        threshold = value;
+        updateCharts();
+        renderInsight();
+      },
+    });
+    thresholdHost.append(thresholdControl.el);
 
     const grid = h(
       'div',
       { class: 'sci-data__grid' },
       h(
         'figure',
-        { class: 'sci-panel sci-data__bar' },
+        { class: 'sci-panel sci-data__bar', 'data-step': '1', 'data-step-anim': 'up' },
         h(
           'div',
           { class: 'sci-panel__head' },
@@ -76,7 +104,7 @@ export const dataSlide: SlideMeta = {
       ),
       h(
         'figure',
-        { class: 'sci-panel sci-data__box' },
+        { class: 'sci-panel sci-data__box', 'data-step': '2', 'data-step-anim': 'up' },
         h(
           'div',
           { class: 'sci-panel__head' },
@@ -87,7 +115,7 @@ export const dataSlide: SlideMeta = {
       ),
       h(
         'figure',
-        { class: 'sci-panel sci-data__poly' },
+        { class: 'sci-panel sci-data__poly', 'data-step': '3', 'data-step-anim': 'up' },
         h(
           'div',
           { class: 'sci-panel__head' },
@@ -161,6 +189,7 @@ export const dataSlide: SlideMeta = {
 
     function renderInsight(): void {
       const site = activeSite ? SITES.find((item) => item.id === activeSite) : null;
+      const above = SITES.filter((item) => item.abundance >= threshold);
       const bullets = site
         ? [
             `${site.id} ${site.name}：丰度 ${site.abundance} ± ${site.sd} particles kg⁻¹。`,
@@ -173,7 +202,7 @@ export const dataSlide: SlideMeta = {
             '粒径分布变宽与聚合物组成的均衡化同时发生，提示来源混合。',
           ];
 
-      insight.replaceChildren(
+      insightBody.replaceChildren(
         h('div', { class: 'kicker' }, site ? `READOUT / ${site.id}` : 'READOUT / 三条线索'),
         h(
           'div',
@@ -190,6 +219,13 @@ export const dataSlide: SlideMeta = {
               polymer,
             ),
           ),
+        ),
+        h(
+          'p',
+          { class: 'small sci-insight__threshold-readout' },
+          above.length
+            ? `阈值 ≥ ${threshold}：${above.map((item) => `${item.id} ${item.abundance}`).join(' · ')}`
+            : `阈值 ≥ ${threshold}：没有站点高于该值`,
         ),
         ...bullets.map((text) => h('p', { class: 'small' }, text)),
         h('p', { class: 'mono' }, '合成演示数据 · 非真实观测'),
@@ -240,6 +276,19 @@ export const dataSlide: SlideMeta = {
               fontFamily: tokens.mono,
               fontSize: 10,
               formatter: '{c}',
+            },
+            markLine: {
+              silent: true,
+              symbol: 'none',
+              lineStyle: { color: tokens.accent2, width: 1, type: 'dashed' },
+              label: {
+                formatter: `≥ ${threshold}`,
+                position: 'insideEndTop',
+                color: tokens.accent2,
+                fontFamily: tokens.mono,
+                fontSize: 9,
+              },
+              data: [{ yAxis: threshold }],
             },
           },
           errorBarSeries(

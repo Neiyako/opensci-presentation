@@ -1696,3 +1696,73 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* Threshold control inside the data readout (engine rangeControl) */
+.sci-insight__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sci-insight__threshold {
+  padding: 4px 0 8px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.sci-insight__threshold .ix-range {
+  gap: 3px;
+}
+
+.sci-insight__threshold .ix-range__head {
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+}
+
+.sci-insight__threshold .ix-range__value {
+  font-size: 11px;
+}
+
+.sci-insight__threshold-readout {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Methods: site-abundance sculpture (engine dataSculpture) */
+.sci-methods__scene {
+  position: relative;
+  flex: none;
+  height: 148px;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: #0b100f;
+  box-shadow: 6px 6px 0 rgba(18, 26, 23, 0.16);
+}
+
+.sci-methods__scene .scene {
+  position: absolute;
+  inset: 0;
+}
+
+.sci-methods__scene-tag,
+.sci-methods__scene-values {
+  position: absolute;
+  z-index: 2;
+  left: 9px;
+  color: rgba(242, 236, 221, 0.78);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.sci-methods__scene-tag {
+  top: 8px;
+}
+
+.sci-methods__scene-values {
+  bottom: 8px;
+  color: rgba(242, 236, 221, 0.6);
+  letter-spacing: 0.04em;
+}

@@ -16,11 +16,13 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. The landing page links to the three benchmark decks:
+Open `http://127.0.0.1:5173`. The landing page links to five demos:
 
 - `/examples/scientific/` — research talk
 - `/examples/robotics/` — engineering defense
 - `/examples/product/` — product narrative
+- `/examples/journal/` — journal figure showcase
+- `/examples/signals/` — concept teaching deck
 
 ## Install as an Agent Skill
 

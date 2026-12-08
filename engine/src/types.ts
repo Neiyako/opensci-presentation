@@ -14,6 +14,8 @@ export interface SlideLifecycle {
   enter?(): void | Promise<void>;
   leave?(): void | Promise<void>;
   resize?(size: { width: number; height: number }): void;
+  /** Called after a step is revealed or rewound; `step` is 0-based progress. */
+  step?(step: number, direction: 'forward' | 'back'): void | Promise<void>;
   dispose?(): void;
 }
 
@@ -38,6 +40,17 @@ export interface SlideMeta {
   transition?: TransitionName;
   /** Short label shown in the overview, e.g. "数据图版". */
   kind?: string;
+  /**
+   * Declared animation steps. Normally auto-detected from `[data-step]`
+   * attributes; declare here when a slide needs step events (e.g. a 3D camera
+   * move) without hiding DOM content.
+   */
+  steps?: number;
+  /**
+   * Reveal the first fragment together with the slide transition (default
+   * true). Set false when step 1 must be a deliberate surprise.
+   */
+  autoStep?: boolean;
   factory: SlideFactory;
 }
 
@@ -61,9 +74,23 @@ export interface DeckApi {
   readonly reducedMotion: boolean;
   readonly quality: Quality;
   readonly signal: AbortSignal;
+  /** Current animation step (0 = base content, before the first fragment). */
+  readonly step: number;
+  /** Total animation steps on the current slide. */
+  readonly steps: number;
+  readonly black: boolean;
   go(index: number, opts?: { user?: boolean }): Promise<void>;
   next(): Promise<void>;
   prev(): Promise<void>;
+  /** Advance one fragment, or change slide when the slide is complete. */
+  advance(opts?: { user?: boolean }): Promise<void>;
+  /** Rewind one fragment, or change slide when at step 0. */
+  retreat(opts?: { user?: boolean }): Promise<void>;
+  nextStep(): Promise<boolean>;
+  prevStep(): Promise<boolean>;
+  finishSteps(): void;
+  jumpStep(step: number): Promise<void>;
+  toggleBlack(force?: boolean): void;
   goTo(id: string): Promise<void>;
   toggleNotes(force?: boolean): void;
   toggleOverview(force?: boolean): void;
@@ -91,9 +118,15 @@ export interface PresenterState {
   elapsed: number;
   running: boolean;
   timerStarted: boolean;
+  step: number;
+  steps: number;
+  black: boolean;
+  clock: string;
 }
 
 export type PresenterCommand =
   | { type: 'cmd'; cmd: 'next' | 'prev' | 'first' | 'last' }
+  | { type: 'cmd'; cmd: 'advance' | 'retreat' | 'black' | 'toggle-notes' }
+  | { type: 'cmd'; cmd: 'jump-step'; step: number }
   | { type: 'cmd'; cmd: 'timer:start' | 'timer:pause' | 'timer:reset' }
   | { type: 'hello' };

@@ -1,6 +1,12 @@
 import { clamp, formatTime, h, parseHashIndex, qs } from './dom';
 import { icon, type IconName } from './icons';
 import { prepareReveal, prefersReducedMotion, runReveal } from './motion';
+import {
+  hideStep,
+  prepareSteps,
+  revealAllSteps,
+  revealStep,
+} from './steps';
 import { TRANSITIONS } from './transitions';
 import type {
   DeckApi,
@@ -19,6 +25,8 @@ interface Layer {
   root: HTMLElement;
   lifecycle: SlideLifecycle;
   abort: AbortController;
+  steps: number;
+  autoStep: number;
 }
 
 const KEY = (id: string) => `opensci:${id}:slide`;
@@ -36,6 +44,11 @@ function detectQuality(reduced: boolean): Quality {
 
 function pad(n: number): string {
   return String(n).padStart(2, '0');
+}
+
+function clockNow(): string {
+  const d = new Date();
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
 function notesBlocks(notes: string): HTMLElement[] {
@@ -75,11 +88,23 @@ export class Deck implements DeckApi {
   private navQueue: Promise<void> = Promise.resolve();
   private transitioning = false;
 
+  private stepValue = 0;
+  private stepTotal = 0;
+  private stepQueue: Promise<boolean> = Promise.resolve(true);
+  private blackValue = false;
+  private readonly thumbs = new Map<number, HTMLElement>();
+  private chromeTimer: number | null = null;
+  private pointerStart: { x: number; y: number; t: number } | null = null;
+  private suppressClickUntil = 0;
+
   private chapterBtn!: HTMLButtonElement;
   private chapterIndexEl!: HTMLElement;
   private chapterNameEl!: HTMLElement;
   private counterEl!: HTMLElement;
   private timerEl!: HTMLElement;
+  private stepEl!: HTMLElement;
+  private stepDotsEl!: HTMLElement;
+  private stepLabelEl!: HTMLElement;
   private progressBar!: HTMLElement;
   private progressEl!: HTMLElement;
   private notesPanel!: HTMLElement;
@@ -94,6 +119,8 @@ export class Deck implements DeckApi {
   private helpEl!: HTMLElement;
   private toastEl!: HTMLElement;
   private fullscreenBtn!: HTMLButtonElement;
+  private blackBtn!: HTMLButtonElement;
+  private blackEl!: HTMLElement;
   private mobileHint!: HTMLElement;
 
   private timer: TimerState = { running: false, elapsed: 0, started: false };
@@ -168,6 +195,18 @@ export class Deck implements DeckApi {
     return this.options.slides[this.indexValue] ?? null;
   }
 
+  get step(): number {
+    return this.stepValue;
+  }
+
+  get steps(): number {
+    return this.stepTotal;
+  }
+
+  get black(): boolean {
+    return this.blackValue;
+  }
+
   async start(): Promise<void> {
     if (this.printMode) {
       await this.mountPrint();
@@ -214,6 +253,124 @@ export class Deck implements DeckApi {
     });
   }
 
+  async advance(opts: { user?: boolean } = {}): Promise<void> {
+    if (this.transitioning) return;
+    if (this.stepValue < this.stepTotal) {
+      const moved = await this.nextStep();
+      if (moved && opts.user) this.startTimer();
+      return;
+    }
+    await this.next();
+  }
+
+  async retreat(opts: { user?: boolean } = {}): Promise<void> {
+    if (this.transitioning) return;
+    if (this.stepValue > 0) {
+      await this.prevStep();
+      if (opts.user) this.startTimer();
+      return;
+    }
+    await this.prev();
+  }
+
+  nextStep(): Promise<boolean> {
+    if (!this.currentLayer || this.stepValue >= this.stepTotal) {
+      return Promise.resolve(false);
+    }
+    const layer = this.currentLayer;
+    const run = (): Promise<boolean> => this.revealNextStep(layer);
+    this.stepQueue = this.stepQueue.then(run, run);
+    return this.stepQueue;
+  }
+
+  prevStep(): Promise<boolean> {
+    if (!this.currentLayer || this.stepValue <= this.currentLayer.autoStep) {
+      return Promise.resolve(false);
+    }
+    const layer = this.currentLayer;
+    const run = (): Promise<boolean> => this.hideCurrentStep(layer);
+    this.stepQueue = this.stepQueue.then(run, run);
+    return this.stepQueue;
+  }
+
+  private async revealNextStep(layer: Layer): Promise<boolean> {
+    let target = this.stepValue + 1;
+    let revealed = 0;
+    while (target <= this.stepTotal && revealed === 0) {
+      revealed = await revealStep(layer.root, target, { reduced: this.reducedMotion });
+      this.stepValue = target;
+      if (revealed > 0) {
+        try {
+          await layer.lifecycle.step?.(target, 'forward');
+        } catch (error) {
+          console.error(`[opensci] slide "${layer.def.id}" step hook failed`, error);
+        }
+      }
+      target += 1;
+    }
+    this.updateStepChrome();
+    this.broadcastState();
+    return revealed > 0 || this.stepValue > 0;
+  }
+
+  private async hideCurrentStep(layer: Layer): Promise<boolean> {
+    const target = this.stepValue;
+    hideStep(layer.root, target);
+    this.stepValue = Math.max(0, target - 1);
+    try {
+      await layer.lifecycle.step?.(this.stepValue, 'back');
+    } catch (error) {
+      console.error(`[opensci] slide "${layer.def.id}" step hook failed`, error);
+    }
+    this.updateStepChrome();
+    this.broadcastState();
+    return true;
+  }
+
+  finishSteps(): void {
+    if (!this.currentLayer || this.stepValue >= this.stepTotal) return;
+    revealAllSteps(this.currentLayer.root);
+    this.stepValue = this.stepTotal;
+    this.updateStepChrome();
+    void this.currentLayer.lifecycle.step?.(this.stepValue, 'forward');
+    this.broadcastState();
+  }
+
+  async jumpStep(step: number): Promise<void> {
+    const layer = this.currentLayer;
+    if (!layer) return;
+    const target = clamp(
+      Math.floor(step),
+      layer.autoStep,
+      this.stepTotal,
+    );
+    if (target === this.stepValue) return;
+    const run = async (): Promise<boolean> => {
+      while (this.stepValue < target) {
+        if (this.currentLayer !== layer) return false;
+        await this.revealNextStep(layer);
+      }
+      while (this.stepValue > target) {
+        if (this.currentLayer !== layer) return false;
+        await this.hideCurrentStep(layer);
+      }
+      return true;
+    };
+    this.stepQueue = this.stepQueue.then(run, run);
+    await this.stepQueue;
+  }
+
+  toggleBlack(force?: boolean): void {
+    const active = force ?? !this.blackValue;
+    this.blackValue = active;
+    this.blackEl.classList.toggle('is-active', active);
+    this.blackEl.hidden = !active;
+    this.blackEl.setAttribute('aria-hidden', String(!active));
+    this.blackBtn?.setAttribute('aria-pressed', String(active));
+    if (active) this.closeOverlays();
+    this.broadcastState();
+  }
+
   goTo(id: string): Promise<void> {
     const index = this.options.slides.findIndex((slide) => slide.id === id);
     return index < 0 ? Promise.resolve() : this.go(index, { user: true });
@@ -227,6 +384,7 @@ export class Deck implements DeckApi {
       this.renderNotes();
       this.overviewEl.hidden = true;
       this.overviewBtn.setAttribute('aria-pressed', 'false');
+      this.bumpChrome();
     }
   }
 
@@ -237,7 +395,10 @@ export class Deck implements DeckApi {
     if (open) {
       this.notesPanel.hidden = true;
       this.notesBtn.setAttribute('aria-pressed', 'false');
+      if (this.currentLayer) this.captureThumb(this.currentLayer);
+      this.refreshThumbs();
       this.highlightOverview();
+      this.bumpChrome();
     }
   }
 
@@ -258,11 +419,13 @@ export class Deck implements DeckApi {
     this.helpEl.hidden = true;
     this.notesPanel.hidden = true;
     this.notesBtn.setAttribute('aria-pressed', 'false');
+    this.bumpChrome();
   }
 
   dispose(): void {
     this.lifetime.abort();
     this.scaleObserver?.disconnect();
+    if (this.chromeTimer !== null) window.clearTimeout(this.chromeTimer);
     if (this.currentLayer) {
       void this.destroyLayer(this.currentLayer);
       this.currentLayer = null;
@@ -304,22 +467,33 @@ export class Deck implements DeckApi {
 
     this.counterEl = h('span', { class: 'deck-counter', 'aria-live': 'polite' }, `01 / ${pad(this.total)}`);
     this.timerEl = h('span', { class: 'deck-timer', title: '演讲计时' }, '00:00');
+    this.stepDotsEl = h('span', { class: 'deck-stepdots' });
+    this.stepLabelEl = h('span', { class: 'deck-stepcount' });
+    this.stepEl = h(
+      'span',
+      { class: 'deck-steps', hidden: true, 'aria-label': '动画步骤' },
+      this.stepLabelEl,
+      this.stepDotsEl,
+    );
     const badge = this.options.badge
       ? h('span', { class: 'deck-badge' }, this.options.badge)
       : null;
-    const meta = h('div', { class: 'deck-meta' }, this.counterEl, this.timerEl, badge);
+    const meta = h('div', { class: 'deck-meta' }, this.counterEl, this.stepEl, this.timerEl, badge);
 
-    this.notesBtn = this.actionButton('notes', '演讲者备注 (S)', () => this.toggleNotes());
+    this.notesBtn = this.actionButton('notes', '演讲者备注 (N)', () => this.toggleNotes());
     this.overviewBtn = this.actionButton('grid', '页面总览 (G)', () => this.toggleOverview());
     this.fullscreenBtn = this.actionButton('fullscreen', '全屏 (F)', () => this.toggleFullscreen());
+    this.blackBtn = this.actionButton('black', '黑屏 (B)', () => this.toggleBlack());
+    this.blackBtn.setAttribute('aria-pressed', 'false');
     const actions = h(
       'div',
       { class: 'deck-actions' },
-      this.actionButton('prev', '上一页 (←)', () => this.prev()),
-      this.actionButton('next', '下一页 (→)', () => this.next()),
+      this.actionButton('prev', '上一页 (←)', () => void this.retreat({ user: true })),
+      this.actionButton('next', '下一页 (→)', () => void this.advance({ user: true })),
       this.overviewBtn,
       this.notesBtn,
       this.actionButton('presenter', '演讲者窗口 (P)', () => this.openPresenter()),
+      this.blackBtn,
       this.fullscreenBtn,
       this.actionButton('help', '快捷键 (?)', () => this.toggleHelp()),
     );
@@ -485,6 +659,13 @@ export class Deck implements DeckApi {
       hidden: true,
     });
 
+    this.blackEl = h('div', {
+      class: 'deck-black',
+      hidden: true,
+      'aria-hidden': 'true',
+      onclick: () => this.toggleBlack(false),
+    });
+
     this.mobileHint = h(
       'div',
       { class: 'deck-mobile-hint', hidden: true },
@@ -515,6 +696,7 @@ export class Deck implements DeckApi {
       this.overviewEl,
       this.menuEl,
       this.helpEl,
+      this.blackEl,
       this.mobileHint,
       this.toastEl,
     );
@@ -536,16 +718,18 @@ export class Deck implements DeckApi {
 
   private shortcutTable(): HTMLElement {
     const rows: Array<[string, string]> = [
-      ['→ / Space / PageDown', '下一页'],
-      ['← / PageUp', '上一页'],
+      ['→ / Space / PageDown', '下一步：先播完分步，再翻页'],
+      ['← / Backspace / PageUp', '上一步：先回退分步，再翻页'],
+      ['Shift + → / ←', '跳过动画直接翻页'],
       ['Home / End', '第一页 / 最后一页'],
       ['G', '页面总览'],
-      ['S', '演讲者备注'],
+      ['N', '演讲者备注'],
       ['P', '演讲者窗口'],
-      ['F', '全屏'],
+      ['F', '全屏演示'],
+      ['B', '黑屏'],
       ['T', '开始 / 暂停计时'],
       ['?', '快捷键帮助'],
-      ['Esc', '关闭浮层'],
+      ['Esc', '关闭黑屏或浮层'],
     ];
     return h(
       'dl',
@@ -597,12 +781,22 @@ export class Deck implements DeckApi {
 
       this.indexValue = target;
       this.currentLayer = nextLayer;
+      this.stepValue = nextLayer.autoStep;
+      this.stepTotal = nextLayer.steps;
       this.writeState();
       this.updateChrome();
 
       const transition = def.transition ?? 'fade';
       const useMotion =
         !opts.initial && !this.reducedMotion && transition !== 'none' && Boolean(prevLayer);
+
+      // Entrance choreography and reveal run alongside the page transition;
+      // waiting for them serially doubles perceived navigation latency.
+      const enterPromise = this.runEnter(nextLayer);
+      const revealPromise = runReveal(nextLayer.root, {
+        reduced: this.reducedMotion,
+        baseDelay: opts.initial ? 120 : 80,
+      });
 
       if (useMotion && prevLayer) {
         const spec = TRANSITIONS[transition as Exclude<typeof transition, 'none'>];
@@ -621,14 +815,20 @@ export class Deck implements DeckApi {
         leaveAnim.cancel();
       }
 
-      if (prevLayer) await this.destroyLayer(prevLayer);
+      if (prevLayer) {
+        this.captureThumb(prevLayer);
+        await this.destroyLayer(prevLayer);
+      }
 
-      await this.runEnter(nextLayer);
-      await runReveal(nextLayer.root, {
-        reduced: this.reducedMotion,
-        baseDelay: opts.initial ? 120 : 80,
-      });
-
+      await enterPromise;
+      if (nextLayer.autoStep > 0) {
+        try {
+          await nextLayer.lifecycle.step?.(nextLayer.autoStep, 'forward');
+        } catch (error) {
+          console.error(`[opensci] slide "${nextLayer.def.id}" step hook failed`, error);
+        }
+      }
+      await revealPromise;
       if (opts.user) this.startTimer();
 
       this.canvas.dataset.slide = def.id;
@@ -676,8 +876,11 @@ export class Deck implements DeckApi {
     }
 
     prepareReveal(root);
+    const model = prepareSteps(root, def.steps ?? 0, def.autoStep !== false);
+    const steps = model.count;
+    const autoStep = def.autoStep !== false && steps > 0 ? 1 : 0;
     layer.style.visibility = '';
-    return { def, layer, root, lifecycle, abort };
+    return { def, layer, root, lifecycle, abort, steps, autoStep };
   }
 
   private async runEnter(layer: Layer): Promise<void> {
@@ -792,8 +995,38 @@ export class Deck implements DeckApi {
     if (!this.notesPanel.hidden) this.renderNotes();
     this.highlightOverview();
     this.highlightMenu();
+    this.updateStepChrome();
     this.updateTimer();
     this.broadcastState();
+  }
+
+  private updateStepChrome(): void {
+    if (!this.stepEl) return;
+    const total = this.stepTotal;
+    this.stepEl.hidden = total <= 0;
+    this.stepLabelEl.textContent = total > 0 ? `STEP ${this.stepValue}/${total}` : '';
+    if (total <= 0 || total > 10) {
+      this.stepDotsEl.replaceChildren();
+      return;
+    }
+    const dots: HTMLElement[] = [];
+    for (let i = 1; i <= total; i += 1) {
+      const dot = h('button', {
+        class: 'deck-stepdot',
+        type: 'button',
+        'aria-label': `跳到第 ${i} 步`,
+        dataset: { step: String(i) },
+        onclick: (event: Event) => {
+          event.stopPropagation();
+          void this.jumpStep(i);
+        },
+      });
+      dot.classList.toggle('is-done', i <= this.stepValue);
+      dot.classList.toggle('is-current', i === this.stepValue);
+      if (i === this.stepValue) dot.setAttribute('aria-current', 'step');
+      dots.push(dot);
+    }
+    this.stepDotsEl.replaceChildren(...dots);
   }
 
   private renderNotes(): void {
@@ -850,6 +1083,7 @@ export class Deck implements DeckApi {
             void this.go(index, { user: true });
           },
         },
+        h('span', { class: 'deck-card__thumb', 'aria-hidden': 'true' }),
         h('span', { class: 'deck-card__num' }, pad(index + 1)),
         h('span', { class: 'deck-card__chapter' }, slide.chapter || this.options.title),
         h('strong', { class: 'deck-card__title' }, slide.title),
@@ -858,6 +1092,53 @@ export class Deck implements DeckApi {
       ),
     );
     this.overviewGrid.replaceChildren(...cards);
+    this.refreshThumbs();
+  }
+
+  private captureThumb(layer: Layer): void {
+    const index = this.options.slides.indexOf(layer.def);
+    if (index < 0) return;
+    const clone = layer.root.cloneNode(true) as HTMLElement;
+    clone.removeAttribute('id');
+    clone.removeAttribute('tabindex');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('inert', '');
+    for (const node of clone.querySelectorAll('canvas, video, iframe')) node.remove();
+    for (const node of clone.querySelectorAll('[id]')) node.removeAttribute('id');
+    for (const node of clone.querySelectorAll('button, a, input, select, textarea, [tabindex]')) {
+      node.setAttribute('tabindex', '-1');
+    }
+    const hasScene = Boolean(layer.root.querySelector('canvas'));
+    this.thumbs.set(
+      index,
+      h(
+        'span',
+        { class: 'deck-thumb__slide', dataset: { scene: hasScene ? 'true' : 'false' } },
+        clone,
+      ),
+    );
+  }
+
+  private refreshThumbs(): void {
+    const slots = Array.from(
+      this.overviewGrid.querySelectorAll<HTMLElement>('.deck-card__thumb'),
+    );
+    slots.forEach((slot, index) => {
+      const thumb = this.thumbs.get(index);
+      if (thumb) {
+        slot.replaceChildren(thumb);
+        return;
+      }
+      const slide = this.options.slides[index];
+      slot.replaceChildren(
+        h(
+          'span',
+          { class: 'deck-thumb__fallback' },
+          h('b', null, pad(index + 1)),
+          h('i', null, slide?.kind || '未预览'),
+        ),
+      );
+    });
   }
 
   private highlightOverview(): void {
@@ -952,6 +1233,7 @@ export class Deck implements DeckApi {
       this.overviewEl.hidden = true;
       this.overviewBtn.setAttribute('aria-pressed', 'false');
       this.highlightMenu();
+      this.bumpChrome();
     }
   }
 
@@ -962,6 +1244,7 @@ export class Deck implements DeckApi {
       this.overviewEl.hidden = true;
       this.menuEl.hidden = true;
       this.notesPanel.hidden = true;
+      this.bumpChrome();
     }
   }
 
@@ -1067,20 +1350,35 @@ export class Deck implements DeckApi {
 
   private onPresenterMessage(data: unknown): void {
     if (!data || typeof data !== 'object') return;
-    const message = data as { type?: string; cmd?: string };
+    const message = data as { type?: string; cmd?: string; step?: number };
+    if (message.type === 'hello') {
+      this.broadcastState();
+      return;
+    }
     if (message.type !== 'cmd') return;
     switch (message.cmd) {
       case 'next':
-        void this.next();
+      case 'advance':
+        void this.advance({ user: true });
         break;
       case 'prev':
-        void this.prev();
+      case 'retreat':
+        void this.retreat({ user: true });
         break;
       case 'first':
         void this.go(0, { user: true });
         break;
       case 'last':
         void this.go(this.total - 1, { user: true });
+        break;
+      case 'jump-step':
+        if (typeof message.step === 'number') void this.jumpStep(message.step);
+        break;
+      case 'black':
+        this.toggleBlack();
+        break;
+      case 'toggle-notes':
+        this.toggleNotes();
         break;
       case 'timer:start':
         this.startTimer();
@@ -1144,6 +1442,10 @@ export class Deck implements DeckApi {
       elapsed: this.elapsedNow(),
       running: this.timer.running,
       timerStarted: this.timer.started,
+      step: this.stepValue,
+      steps: this.stepTotal,
+      black: this.blackValue,
+      clock: clockNow(),
     };
     this.channel.postMessage(state);
   }
@@ -1161,6 +1463,9 @@ export class Deck implements DeckApi {
     this.stage.addEventListener('wheel', this.onWheel, { passive: true, signal });
     this.stage.addEventListener('touchstart', this.onTouchStart, { passive: true, signal });
     this.stage.addEventListener('touchend', this.onTouchEnd, { passive: true, signal });
+    this.stage.addEventListener('pointerdown', this.onPointerDown, { passive: true, signal });
+    this.stage.addEventListener('click', this.onStageClick, { signal });
+    this.root.addEventListener('pointermove', () => this.bumpChrome(), { passive: true, signal });
 
     document.addEventListener(
       'fullscreenchange',
@@ -1168,6 +1473,7 @@ export class Deck implements DeckApi {
         const active = Boolean(document.fullscreenElement);
         this.fullscreenBtn.setAttribute('aria-label', active ? '退出全屏 (F)' : '全屏 (F)');
         this.fullscreenBtn.replaceChildren(icon(active ? 'close' : 'fullscreen', 17));
+        this.setPresenting(active);
       },
       { signal },
     );
@@ -1182,18 +1488,70 @@ export class Deck implements DeckApi {
     );
   }
 
+  private isAnyOverlayOpen(): boolean {
+    return (
+      !this.overviewEl.hidden ||
+      !this.menuEl.hidden ||
+      !this.helpEl.hidden ||
+      !this.notesPanel.hidden
+    );
+  }
+
+  private setPresenting(active: boolean): void {
+    this.root.dataset.presenting = String(active);
+    if (this.chromeTimer !== null) {
+      window.clearTimeout(this.chromeTimer);
+      this.chromeTimer = null;
+    }
+    this.root.dataset.chrome = 'visible';
+    if (active) this.bumpChrome();
+  }
+
+  private bumpChrome(): void {
+    if (this.root.dataset.presenting !== 'true') return;
+    this.root.dataset.chrome = 'visible';
+    if (this.chromeTimer !== null) window.clearTimeout(this.chromeTimer);
+    this.chromeTimer = window.setTimeout(() => {
+      if (this.root.dataset.presenting === 'true' && !this.isAnyOverlayOpen()) {
+        this.root.dataset.chrome = 'hidden';
+      }
+    }, 2600);
+  }
+
+  private toggleChrome(): void {
+    if (this.root.dataset.presenting !== 'true') {
+      this.showToast('全屏演示时 HUD 会自动隐藏；按 F 进入全屏，按 H 手动切换');
+      return;
+    }
+    this.root.dataset.chrome =
+      this.root.dataset.chrome === 'hidden' ? 'visible' : 'hidden';
+  }
+
   private onKeyDown = (event: KeyboardEvent): void => {
     const target = event.target as HTMLElement | null;
     if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.repeat) return;
+    this.bumpChrome();
 
     if (event.key === 'Escape') {
+      if (this.blackValue) {
+        this.toggleBlack(false);
+        event.preventDefault();
+        return;
+      }
       this.closeOverlays();
       return;
     }
 
     if (!this.overviewEl.hidden || !this.menuEl.hidden || !this.helpEl.hidden) return;
+    if (this.blackValue) {
+      if (event.key.toLowerCase() === 'b') {
+        this.toggleBlack(false);
+        event.preventDefault();
+      }
+      return;
+    }
 
     const isSpace = event.key === ' ';
     if (
@@ -1211,14 +1569,20 @@ export class Deck implements DeckApi {
       case 'arrowdown':
       case 'pagedown':
       case ' ':
-      case 'n':
-        void this.next();
+      case 'enter':
+        if (event.shiftKey) {
+          this.finishSteps();
+          void this.next();
+        } else {
+          void this.advance({ user: true });
+        }
         break;
       case 'arrowleft':
       case 'arrowup':
       case 'pageup':
-      case 'b':
-        void this.prev();
+      case 'backspace':
+        if (event.shiftKey) void this.prev();
+        else void this.retreat({ user: true });
         break;
       case 'home':
         void this.go(0, { user: true });
@@ -1230,6 +1594,7 @@ export class Deck implements DeckApi {
       case 'o':
         this.toggleOverview();
         break;
+      case 'n':
       case 's':
         this.toggleNotes();
         break;
@@ -1239,8 +1604,14 @@ export class Deck implements DeckApi {
       case 'f':
         this.toggleFullscreen();
         break;
+      case 'b':
+        this.toggleBlack();
+        break;
       case 't':
         this.toggleTimer();
+        break;
+      case 'h':
+        this.toggleChrome();
         break;
       case '?':
         this.toggleHelp();
@@ -1253,7 +1624,8 @@ export class Deck implements DeckApi {
   };
 
   private onWheel = (event: WheelEvent): void => {
-    if (!this.overviewEl.hidden || !this.menuEl.hidden || !this.helpEl.hidden) return;
+    if (this.blackValue) return;
+    if (this.isAnyOverlayOpen()) return;
     if ((event.target as HTMLElement | null)?.closest('[data-scrollable]')) return;
     if (event.ctrlKey) return;
     const now = performance.now();
@@ -1261,8 +1633,34 @@ export class Deck implements DeckApi {
     const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
     if (Math.abs(delta) < 22) return;
     this.lastWheel = now;
-    if (delta > 0) void this.next();
-    else void this.prev();
+    if (delta > 0) void this.advance({ user: true });
+    else void this.retreat({ user: true });
+  };
+
+  private onPointerDown = (event: PointerEvent): void => {
+    this.pointerStart = { x: event.clientX, y: event.clientY, t: performance.now() };
+  };
+
+  private onStageClick = (event: MouseEvent): void => {
+    if (this.transitioning || this.blackValue) return;
+    if (performance.now() < this.suppressClickUntil) return;
+    const start = this.pointerStart;
+    this.pointerStart = null;
+    if (start) {
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      if (Math.hypot(dx, dy) > 9 || performance.now() - start.t > 720) return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (
+      target?.closest(
+        'button, a, input, select, textarea, label, [role="button"], [role="tab"], [role="slider"], [role="dialog"], [data-interactive], [data-no-advance], canvas',
+      )
+    ) {
+      return;
+    }
+    if (window.getSelection()?.toString()) return;
+    void this.advance({ user: true });
   };
 
   private onTouchStart = (event: TouchEvent): void => {
@@ -1274,8 +1672,9 @@ export class Deck implements DeckApi {
   private onTouchEnd = (event: TouchEvent): void => {
     const start = this.touchStart;
     this.touchStart = null;
+    this.suppressClickUntil = performance.now() + 650;
     if (!start) return;
-    if (!this.overviewEl.hidden || !this.menuEl.hidden || !this.helpEl.hidden) return;
+    if (this.blackValue || this.isAnyOverlayOpen()) return;
     const touch = event.changedTouches[0];
     if (!touch) return;
     const dx = touch.clientX - start.x;
@@ -1283,11 +1682,11 @@ export class Deck implements DeckApi {
     const dt = performance.now() - start.t;
     if (dt > 900) return;
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      if (dx < 0) void this.next();
-      else void this.prev();
+      if (dx < 0) void this.advance({ user: true });
+      else void this.retreat({ user: true });
     } else if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.2) {
-      if (dy < 0) void this.next();
-      else void this.prev();
+      if (dy < 0) void this.advance({ user: true });
+      else void this.retreat({ user: true });
     }
   };
 

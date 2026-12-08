@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-07T14:44:42.713Z",
+  "base": "http://127.0.0.1:5173",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.316Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "desktopViewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "gpuNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  },
+  "decks": [
+    {
+      "deck": "scientific",
+      "verdict": "PASS",
+      "readyMs": 569,
+      "switchMedianMs": 707.2,
+      "errors": 0,
+      "failedRequests": 0,
+      "mobileOverflowPx": 0,
+      "fpsMedian": 60.4,
+      "fpsAdvisory": "PASS",
+      "webglContexts": 3
+    },
+    {
+      "deck": "robotics",
+      "verdict": "PASS",
+      "readyMs": 871,
+      "switchMedianMs": 706.1,
+      "errors": 0,
+      "failedRequests": 0,
+      "mobileOverflowPx": 0,
+      "fpsMedian": 60.2,
+      "fpsAdvisory": "PASS",
+      "webglContexts": 12
+    },
+    {
+      "deck": "journal",
+      "verdict": "PASS",
+      "readyMs": 1381,
+      "switchMedianMs": 795.1,
+      "errors": 0,
+      "failedRequests": 0,
+      "mobileOverflowPx": 0,
+      "fpsMedian": 56.7,
+      "fpsAdvisory": "PASS",
+      "webglContexts": 12
+    },
+    {
+      "deck": "signals",
+      "verdict": "PASS",
+      "readyMs": 364,
+      "switchMedianMs": 597.1,
+      "errors": 0,
+      "failedRequests": 0,
+      "mobileOverflowPx": 0,
+      "fpsMedian": 60.6,
+      "fpsAdvisory": "PASS",
+      "webglContexts": 8
+    }
+  ],
+  "verdict": "PASS"
+}

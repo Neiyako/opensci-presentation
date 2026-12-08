@@ -354,3 +354,76 @@ button {
     gap: 4px;
   }
 }
+
+/* Step, clock, screen state and progress (V3) */
+
+.presenter__head-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.presenter__clock {
+  color: var(--p-fg);
+  font-family: var(--p-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.presenter__step {
+  padding-left: 12px;
+  border-left: 1px solid var(--p-line);
+  color: var(--p-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.presenter__step.is-active {
+  color: var(--p-green);
+}
+
+.presenter__screen-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -8px 0 18px;
+}
+
+.presenter__screen {
+  flex: none;
+  color: var(--p-muted);
+  font-family: var(--p-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.presenter__screen.is-black {
+  color: var(--p-red);
+}
+
+.presenter__progress-track {
+  flex: 1;
+  height: 2px;
+  background: var(--p-line);
+  overflow: hidden;
+}
+
+.presenter__progress {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--p-accent);
+  transition: width 0.4s ease;
+}
+
+.presenter__btn.is-active,
+.presenter__btn[aria-pressed="true"] {
+  border-color: var(--p-red);
+  color: var(--p-red);
+  background: rgba(255, 107, 94, 0.08);
+}
+
+.presenter__timer-actions .presenter__btn {
+  min-width: 0;
+}

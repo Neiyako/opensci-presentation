@@ -49,6 +49,8 @@ export default defineConfig({
         scientific: resolve(root, 'examples/scientific/index.html'),
         robotics: resolve(root, 'examples/robotics/index.html'),
         product: resolve(root, 'examples/product/index.html'),
+        journal: resolve(root, 'examples/journal/index.html'),
+        signals: resolve(root, 'examples/signals/index.html'),
         editorial: resolve(root, 'examples/editorial/index.html'),
         presenter: resolve(root, 'presenter.html'),
       },

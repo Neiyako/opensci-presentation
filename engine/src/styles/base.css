@@ -65,6 +65,8 @@ button {
   inset: 0;
   display: grid;
   place-items: center;
+  justify-content: center;
+  align-content: center;
   outline: none;
 }
 
@@ -988,4 +990,207 @@ button {
     break-after: auto;
     page-break-after: auto;
   }
+}
+
+/* ------------------------------------------------------------------------- */
+/* Step fragments (PPT-style progressive disclosure)                          */
+/* ------------------------------------------------------------------------- */
+
+.slide [data-step].is-step-pending {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.deck-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.deck-stepcount {
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.deck-stepdots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.deck-stepdot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0.55;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.deck-stepdot.is-done {
+  border-color: var(--accent);
+  background: var(--accent);
+  opacity: 1;
+}
+
+.deck-stepdot.is-current {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+  opacity: 1;
+}
+
+.deck-stepdot:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Black screen                                                               */
+/* ------------------------------------------------------------------------- */
+
+.deck-black {
+  position: absolute;
+  z-index: calc(var(--z-modal) + 20);
+  inset: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Presentation mode: fullscreen hides chrome while the speaker talks         */
+/* ------------------------------------------------------------------------- */
+
+.deck[data-presenting="true"] .deck-top,
+.deck[data-presenting="true"] .deck-bottom__row {
+  transition: opacity 380ms var(--ease-out);
+}
+
+.deck[data-presenting="true"][data-chrome="hidden"] .deck-top,
+.deck[data-presenting="true"][data-chrome="hidden"] .deck-bottom__row {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.deck[data-presenting="true"][data-chrome="hidden"] {
+  cursor: none;
+}
+
+.deck[data-presenting="true"] .deck-progress {
+  transition: opacity 380ms var(--ease-out);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Overview thumbnails (captured from visited slides)                         */
+/* ------------------------------------------------------------------------- */
+
+.deck-card__thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+}
+
+.deck-thumb__slide {
+  position: relative;
+  width: 200px;
+  height: 112.5px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.deck-thumb__slide > .slide {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1600px;
+  height: 900px;
+  transform: scale(0.125);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.deck-thumb__slide[data-scene="true"]::after {
+  content: "LIVE 3D";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 5px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.deck-thumb__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  color: var(--fg-3);
+}
+
+.deck-thumb__fallback b {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--fg-3) 45%, transparent);
+}
+
+.deck-thumb__fallback i {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3D scene containers (engine/src/scenes.ts)                                 */
+/* ------------------------------------------------------------------------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0b100f;
+}
+
+.scene__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene__fallback {
+  position: absolute;
+  inset: 0;
+}
+
+.scene[data-mode="fallback"]::after {
+  content: "STATIC FIELD / WEBGL OFF";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
 }

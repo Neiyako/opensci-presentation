@@ -132,7 +132,7 @@ export const mechanism: SlideMeta = {
           ),
           h(
             'div',
-            { class: 'sci-formula' },
+            { class: 'sci-formula', 'data-step': '1', 'data-step-anim': 'fade' },
             mathBlock('w_s = \\frac{(\\rho_p-\\rho_w)\\,g\\,d_{\\mathrm{eff}}^2}{18\\mu}'),
             h(
               'p',
@@ -158,21 +158,21 @@ export const mechanism: SlideMeta = {
             { class: 'sci-readouts' },
             h(
               'div',
-              { class: 'sci-readout' },
-              h('span', { class: 'technical-label' }, 'w_s'),
-              speedOut,
-              h('span', { class: 'mono' }, 'mm s⁻¹'),
-            ),
-            h(
-              'div',
-              { class: 'sci-readout' },
+              { class: 'sci-readout', 'data-step': '2', 'data-step-anim': 'up' },
               h('span', { class: 'technical-label' }, 'd_eff'),
               effectiveOut,
               h('span', { class: 'mono' }, 'µm'),
             ),
             h(
               'div',
-              { class: 'sci-readout' },
+              { class: 'sci-readout', 'data-step': '3', 'data-step-anim': 'up' },
+              h('span', { class: 'technical-label' }, 'w_s'),
+              speedOut,
+              h('span', { class: 'mono' }, 'mm s⁻¹'),
+            ),
+            h(
+              'div',
+              { class: 'sci-readout', 'data-step': '4', 'data-step-anim': 'up' },
               h('span', { class: 'technical-label' }, 'Re'),
               reynoldsOut,
               regimeOut,

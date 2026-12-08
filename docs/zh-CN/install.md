@@ -16,11 +16,13 @@ npm install
 npm run dev
 ```
 
-打开 `http://127.0.0.1:5173`。首页列出三套标杆案例：
+打开 `http://127.0.0.1:5173`。首页列出五套案例：
 
 - `/examples/scientific/` — 科研汇报
 - `/examples/robotics/` — 工程答辩
 - `/examples/product/` — 产品叙事
+- `/examples/journal/` — 顶刊图版专题
+- `/examples/signals/` — 概念教学演示
 
 ## 安装为 Agent Skill
 

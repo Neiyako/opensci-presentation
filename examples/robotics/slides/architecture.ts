@@ -1,11 +1,24 @@
-import { h, svg } from '../../../engine/src';
-import type { SlideMeta } from '../../../engine/src';
+import { h, networkField, svg } from '../../../engine/src';
+import type { NetworkNode, SceneHandle, SlideMeta } from '../../../engine/src';
 import { ARCH_EDGES, ARCH_LAYERS, ARCH_NODES } from '../data';
 import type { ArchNode } from '../data';
 import { note, tag } from '../ui';
 
 const W = 1040;
 const H = 560;
+
+/**
+ * The same architecture graph, normalized into a 3D cloud: x/y keep the
+ * diagram layout, z separates the five layers so depth reads as hierarchy.
+ */
+const NET_NODES: NetworkNode[] = ARCH_NODES.map((node) => ({
+  id: node.id,
+  x: ((node.x + node.w / 2) / W - 0.5) * 5.2,
+  y: (0.5 - (node.y + node.h / 2) / H) * 3,
+  z: (node.layer - 2) * 1.1,
+}));
+
+const NET_PALETTE = ['#5fd4e8', '#ffb454', '#5fd4e8', '#7ee0b8', '#6a9cff'];
 
 function nodeCenter(node: ArchNode): { x: number; y: number } {
   return { x: node.x + node.w / 2, y: node.y + node.h / 2 };
@@ -25,9 +38,15 @@ export const architecture: SlideMeta = {
   kind: '交互架构图',
   transition: 'mask',
   notes:
-    '本页约 120 秒，是唯一的“探索页”。先讲五层边界：感知、定位、决策、控制、执行；任何一层失效，都必须落到安全态。\n\n点击任意节点查看输入、输出、时延与失效策略。重点讲 fusion 与 safety：fusion 负责连续性，safety 独立于主计算链。\n\n不要逐条念时延；让观众点两个节点，自己看到“每个模块都有失败方式”。',
-  factory: ({ root }) => {
-    const detail = h('aside', { class: 'rb-detail' });
+    '本页约 120 秒，是唯一的“探索页”。先讲五层边界：感知、定位、决策、控制、执行；任何一层失效，都必须落到安全态。\n\n本页分 3 步：先出二维架构与可点击节点，再出五层带和右下角的三维拓扑（同一张图按层深展开），最后展开节点详情。\n\n点击任意节点查看输入、输出、时延与失效策略。重点讲 fusion 与 safety：fusion 负责连续性，safety 独立于主计算链。\n\n不要逐条念时延；让观众点两个节点，自己看到“每个模块都有失败方式”。',
+  factory: (ctx) => {
+    const { root } = ctx;
+    let net: SceneHandle | null = null;
+    const detail = h('aside', {
+      class: 'rb-detail',
+      'data-step': '3',
+      'data-step-anim': 'fade',
+    });
     const edgesLayer = svg('svg', {
       class: 'rb-arch__edges',
       viewBox: `0 0 ${W} ${H}`,
@@ -72,7 +91,20 @@ export const architecture: SlideMeta = {
         svg('text', { x: 14, y: top + 36, class: 'rb-arch__layer-name' }, label),
       );
     });
-    edgesLayer.append(...bands);
+    const bandsGroup = svg('g', {
+      class: 'rb-arch__bands',
+      'data-step': '2',
+      'data-step-anim': 'fade',
+    });
+    bandsGroup.append(...bands);
+    edgesLayer.append(bandsGroup);
+
+    const edgeGroup = svg('g', {
+      class: 'rb-arch__edge-group',
+      'data-step': '1',
+      'data-step-anim': 'fade',
+    });
+    edgesLayer.append(edgeGroup);
 
     const nodeEls = new Map<string, HTMLButtonElement>();
     const edgeEls: Array<{ el: SVGElement; from: string; to: string }> = [];
@@ -88,11 +120,16 @@ export const architecture: SlideMeta = {
         'data-to': edge.to,
         'marker-end': 'url(#rb-arch-arrow)',
       });
-      edgesLayer.append(path);
+      edgeGroup.append(path);
       edgeEls.push({ el: path, from: edge.from, to: edge.to });
     }
 
-    const nodesLayer = h('div', { class: 'rb-arch__nodes' });
+    const nodesLayer = h('div', {
+      class: 'rb-arch__nodes',
+      'data-step': '1',
+      'data-step-anim': 'fade',
+      'data-step-delay': '80',
+    });
     for (const node of ARCH_NODES) {
       const button = h(
         'button',
@@ -116,16 +153,40 @@ export const architecture: SlideMeta = {
       nodesLayer.append(button);
     }
 
+    const insetScene = h('div', { class: 'rb-arch__inset-scene' });
+    const inset = h(
+      'figure',
+      {
+        class: 'rb-arch__inset',
+        'data-step': '2',
+        'data-step-anim': 'fade',
+        'data-step-delay': '120',
+      },
+      h(
+        'figcaption',
+        null,
+        h('span', null, '3D TOPOLOGY'),
+        h('em', null, 'L1 → L5 / 层深'),
+      ),
+      insetScene,
+    );
+
     const canvas = h(
       'div',
       { class: 'rb-arch__canvas' },
       edgesLayer,
       nodesLayer,
+      inset,
     );
 
     const legend = h(
       'div',
-      { class: 'rb-arch__legend' },
+      {
+        class: 'rb-arch__legend',
+        'data-step': '1',
+        'data-step-anim': 'fade',
+        'data-step-delay': '160',
+      },
       h('span', null, h('i', { class: 'rb-legend-dot rb-legend-dot--data' }), 'DATA'),
       h('span', null, h('i', { class: 'rb-legend-dot rb-legend-dot--control' }), 'CONTROL'),
       h('span', { class: 'rb-mono' }, 'CLICK A NODE / 点击节点'),
@@ -252,5 +313,31 @@ export const architecture: SlideMeta = {
     );
 
     select('planner');
+
+    return {
+      enter: () => {
+        net = networkField(ctx, insetScene, {
+          nodes: NET_NODES,
+          edges: ARCH_EDGES,
+          palette: NET_PALETTE,
+          speed: 0.8,
+          ariaLabel: '架构节点与连线的三维拓扑，按感知到执行的五层深度展开',
+        });
+        const stepNow = ctx.deck.step;
+        net.setProgress(Math.max(0, Math.min(1, stepNow / 3)));
+        // Warm the renderer one step before the inset is visible at step 2.
+        net.setActive(stepNow >= 1);
+      },
+      step: (step) => {
+        if (!net) return;
+        net.setProgress(Math.max(0, Math.min(1, step / 3)));
+        net.setActive(step >= 1);
+      },
+      leave: () => net?.setActive(false),
+      dispose: () => {
+        net?.dispose();
+        net = null;
+      },
+    };
   },
 };

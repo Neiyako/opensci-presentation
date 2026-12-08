@@ -1,6 +1,6 @@
 {
   "name": "opensci-presentation",
-  "version": "1.1.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "OpenSci Presentation — an AI-native art direction and frontend presentation system for decks and responsive editorial reports",
@@ -11,6 +11,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "serve": "node scripts/serve.mjs",
     "qa": "node scripts/qa.mjs",
+    "perf": "node scripts/perf-audit.mjs",
+    "audit:deck": "node scripts/deck-audit.mjs",
     "shots": "node scripts/shots.mjs",
     "atlas": "node scripts/build-style-atlas.mjs",
     "atlas:assets": "node scripts/fetch-style-atlas-assets.mjs",

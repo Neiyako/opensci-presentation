@@ -10,6 +10,9 @@ qa/screenshots/
 qa/contact/
 qa/interaction/
 qa/landing/
+qa/journal/
+qa/deck-audit/*/
+qa/visual/landing-smoke/
 qa/report.json
 qa/interactions.json
 qa/verdict.json

@@ -1,0 +1,197 @@
+{
+  "deck": "signals",
+  "url": "http://127.0.0.1:5173/examples/signals/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.316Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "desktopViewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "gpuNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  },
+  "generatedAt": "2026-12-07T14:44:42.667Z",
+  "rubric": {
+    "readyBudgetMs": 6000,
+    "switchBudgetMs": 1200,
+    "overflowBudgetPx": 2,
+    "fpsAdvisory": ">=30 PASS, 15–30 note, <15 warn; never changes the verdict"
+  },
+  "raw": {
+    "readyMs": 364,
+    "slideCount": 8,
+    "slides": [
+      {
+        "id": "cover",
+        "title": "同一个世界，六种写法"
+      },
+      {
+        "id": "time",
+        "title": "连续时间 · 每个瞬间都有值"
+      },
+      {
+        "id": "sampling",
+        "title": "采样 · 把连续折成序列"
+      },
+      {
+        "id": "convolution",
+        "title": "卷积 · 翻转、平移、叠加"
+      },
+      {
+        "id": "frequency",
+        "title": "频域 · 方波是一把梳子"
+      },
+      {
+        "id": "laplace",
+        "title": "复平面 · 稳定性的几何"
+      },
+      {
+        "id": "systems",
+        "title": "系统 · 四条性质"
+      },
+      {
+        "id": "close",
+        "title": "换一个坐标，山还是那座山"
+      }
+    ],
+    "goTimes": [
+      {
+        "index": 1,
+        "id": "time",
+        "ms": 612.7
+      },
+      {
+        "index": 2,
+        "id": "sampling",
+        "ms": 599.4
+      },
+      {
+        "index": 3,
+        "id": "convolution",
+        "ms": 594.7
+      },
+      {
+        "index": 4,
+        "id": "frequency",
+        "ms": 750.7
+      },
+      {
+        "index": 5,
+        "id": "laplace",
+        "ms": 594.5
+      },
+      {
+        "index": 6,
+        "id": "systems",
+        "ms": 566.1
+      },
+      {
+        "index": 7,
+        "id": "close",
+        "ms": 680.2
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "ms": 11.4
+      }
+    ],
+    "switchMedianMs": 597.1,
+    "switchMaxMs": 750.7,
+    "fpsSamples": [
+      {
+        "index": 1,
+        "id": "time",
+        "frames": 91,
+        "elapsedMs": 1500.8,
+        "fps": 60.6
+      },
+      {
+        "index": 2,
+        "id": "sampling",
+        "frames": 92,
+        "elapsedMs": 1509.8,
+        "fps": 60.9
+      },
+      {
+        "index": 3,
+        "id": "convolution",
+        "frames": 92,
+        "elapsedMs": 1515.3,
+        "fps": 60.7
+      },
+      {
+        "index": 4,
+        "id": "frequency",
+        "frames": 91,
+        "elapsedMs": 1505,
+        "fps": 60.5
+      },
+      {
+        "index": 5,
+        "id": "laplace",
+        "frames": 92,
+        "elapsedMs": 1509.1,
+        "fps": 61
+      },
+      {
+        "index": 7,
+        "id": "close",
+        "frames": 91,
+        "elapsedMs": 1506.4,
+        "fps": 60.4
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "frames": 91,
+        "elapsedMs": 1502.6,
+        "fps": 60.6
+      }
+    ],
+    "fpsMedian": 60.6,
+    "webglContexts": 8,
+    "memory": {
+      "before": {
+        "usedJSHeapSize": 29348049,
+        "totalJSHeapSize": 33886617,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "after": {
+        "usedJSHeapSize": 29998093,
+        "totalJSHeapSize": 33653981,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "usedDeltaBytes": 650044
+    },
+    "consoleErrors": [],
+    "failedRequests": [],
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "documentPx": 0,
+        "bodyPx": 0,
+        "deckPx": 0
+      },
+      "overflowPx": 0
+    }
+  },
+  "verdict": {
+    "value": "PASS",
+    "reasons": [],
+    "budgetFailures": [],
+    "hardFailures": [],
+    "fpsAdvisory": "PASS",
+    "environmentNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  }
+}

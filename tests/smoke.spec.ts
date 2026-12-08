@@ -6,7 +6,11 @@ const decks: Deck[] = [
   { id: 'scientific', path: '/examples/scientific/', minSlides: 10 },
   { id: 'robotics', path: '/examples/robotics/', minSlides: 10 },
   { id: 'product', path: '/examples/product/', minSlides: 9 },
+  { id: 'journal', path: '/examples/journal/', minSlides: 8 },
+  { id: 'signals', path: '/examples/signals/', minSlides: 8 },
 ];
+
+const journalDeck = decks.find((deck) => deck.id === 'journal') as Deck;
 
 async function openDeck(page: import('@playwright/test').Page, deck: Deck): Promise<number> {
   await page.goto(deck.path);
@@ -16,6 +20,18 @@ async function openDeck(page: import('@playwright/test').Page, deck: Deck): Prom
   );
   expect(count).toBeGreaterThanOrEqual(deck.minSlides);
   return count;
+}
+
+async function deckState(page: import('@playwright/test').Page) {
+  return page.evaluate(() => {
+    const api = window.__OPENSCI_DECK__;
+    return {
+      index: api?.index ?? -1,
+      step: api?.step ?? -1,
+      steps: api?.steps ?? -1,
+      total: api?.options.slides.length ?? 0,
+    };
+  });
 }
 
 for (const deck of decks) {
@@ -51,7 +67,8 @@ for (const deck of decks) {
     await openDeck(page, deck);
     const first = await page.evaluate(() => window.__OPENSCI_DECK__?.options.slides[0]?.id);
 
-    await page.keyboard.press('ArrowRight');
+    // Shift skips any cover fragments; plain → would stay on a slide with steps.
+    await page.keyboard.press('Shift+ArrowRight');
     await expect(page.locator('.deck-canvas')).not.toHaveAttribute('data-slide', first ?? '');
 
     await page.keyboard.press('End');
@@ -76,6 +93,155 @@ for (const deck of decks) {
     await expect.poll(() => page.evaluate(() => location.hash)).toBe(hashBefore);
   });
 }
+
+test('journal: steps advance in place, Shift skips to the next slide, End/Home jump', async ({
+  page,
+}) => {
+  await openDeck(page, journalDeck);
+  const start = await deckState(page);
+  expect(start.steps).toBeGreaterThan(0);
+
+  await page.keyboard.press('ArrowRight');
+  await expect
+    .poll(() => page.evaluate(() => window.__OPENSCI_DECK__?.step ?? -1), { timeout: 15_000 })
+    .toBeGreaterThan(0);
+  expect((await deckState(page)).index).toBe(start.index);
+
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect
+    .poll(() => page.evaluate(() => window.__OPENSCI_DECK__?.index ?? -1), { timeout: 15_000 })
+    .toBe(start.index + 1);
+
+  await page.keyboard.press('End');
+  await expect
+    .poll(() => page.evaluate(() => window.__OPENSCI_DECK__?.index ?? -1), { timeout: 15_000 })
+    .toBe(start.total - 1);
+
+  await page.keyboard.press('Home');
+  await expect
+    .poll(() => page.evaluate(() => window.__OPENSCI_DECK__?.index ?? -1), { timeout: 15_000 })
+    .toBe(0);
+});
+
+test('journal: B toggles black screen, N and S open speaker notes', async ({ page }) => {
+  await openDeck(page, journalDeck);
+
+  await page.keyboard.press('b');
+  await expect(page.locator('.deck-black')).toBeVisible();
+  await expect(page.locator('.deck-black')).toHaveClass(/is-active/);
+
+  await page.keyboard.press('b');
+  await expect(page.locator('.deck-black')).toBeHidden();
+  await expect(page.locator('.deck-black')).not.toHaveClass(/is-active/);
+
+  await page.keyboard.press('n');
+  await expect(page.locator('.deck-notes')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.deck-notes')).toBeHidden();
+
+  await page.keyboard.press('s');
+  await expect(page.locator('.deck-notes')).toBeVisible();
+});
+
+test('journal: overview shows captured thumbnails for visited slides', async ({ page }) => {
+  await openDeck(page, journalDeck);
+  await page.evaluate(() => window.__OPENSCI_DECK__?.go(1));
+  await expect
+    .poll(() => page.evaluate(() => window.__OPENSCI_DECK__?.index ?? -1), { timeout: 15_000 })
+    .toBe(1);
+
+  await page.keyboard.press('g');
+  await expect(page.locator('.deck-overview')).toBeVisible();
+  await expect
+    .poll(() => page.locator('.deck-thumb__slide').count(), { timeout: 15_000 })
+    .toBeGreaterThanOrEqual(1);
+});
+
+test('journal: presenter window mirrors steps and can drive the deck', async ({ page }) => {
+  await openDeck(page, journalDeck);
+
+  const popupPromise = page.waitForEvent('popup');
+  await page.keyboard.press('p');
+  const presenter = await popupPromise;
+  await presenter.waitForLoadState('domcontentloaded');
+
+  await expect(presenter.locator('.presenter__step')).toHaveText(/STEP \d+\/\d+/, {
+    timeout: 20_000,
+  });
+  await expect(presenter.locator('.presenter__status')).toContainText('已连接', {
+    timeout: 20_000,
+  });
+
+  const initialStep = await presenter.locator('.presenter__step').textContent();
+  await page.keyboard.press('ArrowRight');
+  await expect
+    .poll(() => presenter.locator('.presenter__step').textContent(), { timeout: 20_000 })
+    .not.toBe(initialStep);
+
+  const before = await deckState(page);
+  await presenter.getByRole('button', { name: '下一步' }).click();
+  await expect
+    .poll(
+      async () => {
+        const state = await deckState(page);
+        return state.step !== before.step || state.index !== before.index;
+      },
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+
+  await presenter.close();
+});
+
+test('webgl fallback: journal uses old slide class, engine scenes use data-mode fallback', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    viewport: { width: 1600, height: 900 },
+    reducedMotion: 'reduce',
+  });
+  await context.addInitScript(() => {
+    const proto = HTMLCanvasElement.prototype;
+    const original = proto.getContext;
+    proto.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...args: unknown[]
+    ) {
+      if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+        return null;
+      }
+      return (
+        original as unknown as (
+          this: HTMLCanvasElement,
+          contextType: string,
+          ...rest: unknown[]
+        ) => RenderingContext | null
+      ).call(this, type, ...args);
+    } as typeof proto.getContext;
+  });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.goto('/examples/journal/');
+  await expect(page.locator('.deck[data-ready="true"]')).toBeVisible();
+  // Journal cover and runtime scenes still use the slide-root fallback class.
+  await expect(page.locator('.slide.is-fallback')).toHaveCount(1);
+
+  await page.goto('/examples/scientific/');
+  await expect(page.locator('.deck[data-ready="true"]')).toBeVisible();
+  await page.evaluate(async () => {
+    await window.__OPENSCI_DECK__?.goTo('methods');
+  });
+  await expect(page.locator('.scene[data-mode="fallback"]')).toHaveCount(1);
+  await expect(page.locator('.deck-layer.is-current .scene canvas')).toHaveCount(0);
+
+  expect(errors).toEqual([]);
+  await context.close();
+});
 
 test('landing: index loads and preview tabs switch', async ({ page }) => {
   await page.goto('/');

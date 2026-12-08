@@ -1,0 +1,418 @@
+{
+  "deck": "signals",
+  "url": "http://127.0.0.1:5173/examples/signals/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.317Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "reducedMotion": "reduce"
+  },
+  "generatedAt": "2026-12-07T14:44:00.116Z",
+  "slides": [
+    {
+      "index": 0,
+      "id": "cover",
+      "title": "同一个世界，六种写法",
+      "screenshot": "qa/deck-audit/signals/01-cover.png",
+      "hash": "1561120d35cc19bed4682117a254663b9318de04b765e647a21f6c71bceffffd",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 700px at 84% 12%, rgba(200, 64, 46, 0.5), rgba(0, 0, 0, 0) 56%), radial-gradient(800px 700px at 4% 96%, rgba(232, 198, 117, 0.16), rgba(0, 0, 0, 0) 60%), radial-gradient(760px 640px at 32% 42%, rgba(18, 58, 94, 0.6), rgba(0, 0, 0, 0) 66%), linear-gradient(135deg, rgb(5, 18, 31) 0%, rgb(16, 54, 90) 46%, rgb(97, 31, 48) 100%)"
+        ],
+        "elementCount": 5,
+        "elementValues": [
+          "radial-gradient(900px 700px at 84% 12%, rgba(200, 64, 46, 0.5), rgba(0, 0, 0, 0) 56%), radial-gradient(800px 700px at 4% 96%, rgba(232, 198, 117, 0.16), rgba(0, 0, 0, 0) 60%), radial-gradient(760px 640px at 32% 42%, rgba(18, 58, 94, 0.6), rgba(0, 0, 0, 0) 66%), linear-gradient(135deg, rgb(5, 18, 31) 0%, rgb(16, 54, 90) 46%, rgb(97, 31, 48) 100%)",
+          "linear-gradient(96deg, rgb(127, 255, 224) 0%, rgb(255, 208, 138) 70%, rgb(255, 180, 84) 100%)",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/cartographic-survey.webp\")",
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/field-notebook.webp\")"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "span",
+          "cls": "",
+          "text": "同一个世界，",
+          "delta": [
+            0,
+            19
+          ],
+          "scroll": [
+            980,
+            138
+          ],
+          "client": [
+            980,
+            119
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 1,
+      "id": "time",
+      "title": "连续时间 · 每个瞬间都有值",
+      "screenshot": "qa/deck-audit/signals/02-time.png",
+      "hash": "3fd5e11a57bc56e3b80ff5d3aa4b94cb89ec27191251280c30ccf5cdd239fa77",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(1000px 760px at 82% 10%, rgba(127, 255, 224, 0.2), rgba(0, 0, 0, 0) 56%), radial-gradient(900px 760px at 4% 96%, rgba(242, 193, 78, 0.17), rgba(0, 0, 0, 0) 60%), radial-gradient(700px 620px at 30% 40%, rgba(30, 120, 105, 0.32), rgba(0, 0, 0, 0) 66%), linear-gradient(135deg, rgb(4, 17, 13) 0%, rgb(10, 51, 41) 48%, rgb(12, 74, 64) 100%)"
+        ],
+        "elementCount": 5,
+        "elementValues": [
+          "radial-gradient(1000px 760px at 82% 10%, rgba(127, 255, 224, 0.2), rgba(0, 0, 0, 0) 56%), radial-gradient(900px 760px at 4% 96%, rgba(242, 193, 78, 0.17), rgba(0, 0, 0, 0) 60%), radial-gradient(700px 620px at 30% 40%, rgba(30, 120, 105, 0.32), rgba(0, 0, 0, 0) 66%), linear-gradient(135deg, rgb(4, 17, 13) 0%, rgb(10, 51, 41) 48%, rgb(12, 74, 64) 100%)",
+          "linear-gradient(96deg, rgb(127, 255, 224), rgb(242, 193, 78))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/monet-waterlily.webp\")",
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/chinese-ink-wash.webp\")"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "sx-time__title",
+          "text": "连续时间每个瞬间",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            361,
+            187
+          ],
+          "client": [
+            361,
+            180
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 2,
+      "id": "sampling",
+      "title": "采样 · 把连续折成序列",
+      "screenshot": "qa/deck-audit/signals/03-sampling.png",
+      "hash": "d0950ee2e213eeba9f45be9ed89149e5e65c919e53b45ea0637545ef0f6b32dd",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 700px at 90% 4%, rgba(200, 64, 46, 0.62), rgba(0, 0, 0, 0) 56%), radial-gradient(900px 760px at 2% 98%, rgba(11, 34, 62, 0.8), rgba(0, 0, 0, 0) 62%), radial-gradient(700px 560px at 46% 56%, rgba(232, 220, 192, 0.14), rgba(0, 0, 0, 0) 66%), linear-gradient(150deg, rgb(7, 24, 46) 0%, rgb(18, 58, 94) 44%, rgb(122, 36, 54) 100%)"
+        ],
+        "elementCount": 5,
+        "elementValues": [
+          "radial-gradient(900px 700px at 90% 4%, rgba(200, 64, 46, 0.62), rgba(0, 0, 0, 0) 56%), radial-gradient(900px 760px at 2% 98%, rgba(11, 34, 62, 0.8), rgba(0, 0, 0, 0) 62%), radial-gradient(700px 560px at 46% 56%, rgba(232, 220, 192, 0.14), rgba(0, 0, 0, 0) 66%), linear-gradient(150deg, rgb(7, 24, 46) 0%, rgb(18, 58, 94) 44%, rgb(122, 36, 54) 100%)",
+          "linear-gradient(rgba(8, 26, 46, 0.95) 0%, rgba(8, 26, 46, 0.78) 48%, rgba(8, 26, 46, 0.5) 100%), url(\"http://127.0.0.1:5173/references/style-atlas/assets/mingei-craft.webp\")",
+          "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 18px)",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/ukiyo-e-woodblock.webp\")",
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "sx-sampling__title",
+          "text": "采样折成序列",
+          "delta": [
+            0,
+            9
+          ],
+          "scroll": [
+            227,
+            166
+          ],
+          "client": [
+            227,
+            157
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "em",
+          "cls": "",
+          "text": "折成序列",
+          "delta": [
+            0,
+            9
+          ],
+          "scroll": [
+            227,
+            62
+          ],
+          "client": [
+            227,
+            53
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 2,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 3,
+      "id": "convolution",
+      "title": "卷积 · 翻转、平移、叠加",
+      "screenshot": "qa/deck-audit/signals/04-convolution.png",
+      "hash": "98126ba34a0e0d83fe486cbd493913839fa06237630b036c718763066873840f",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(940px 720px at 88% 10%, rgba(232, 168, 23, 0.38), rgba(0, 0, 0, 0) 54%), radial-gradient(900px 760px at 2% 96%, rgba(42, 77, 62, 0.4), rgba(0, 0, 0, 0) 58%), radial-gradient(680px 600px at 46% 52%, rgba(255, 120, 60, 0.16), rgba(0, 0, 0, 0) 64%), linear-gradient(135deg, rgb(42, 26, 6) 0%, rgb(90, 55, 16) 46%, rgb(138, 85, 24) 100%)"
+        ],
+        "elementCount": 4,
+        "elementValues": [
+          "radial-gradient(940px 720px at 88% 10%, rgba(232, 168, 23, 0.38), rgba(0, 0, 0, 0) 54%), radial-gradient(900px 760px at 2% 96%, rgba(42, 77, 62, 0.4), rgba(0, 0, 0, 0) 58%), radial-gradient(680px 600px at 46% 52%, rgba(255, 120, 60, 0.16), rgba(0, 0, 0, 0) 64%), linear-gradient(135deg, rgb(42, 26, 6) 0%, rgb(90, 55, 16) 46%, rgb(138, 85, 24) 100%)",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/botanical-herbarium.webp\")",
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/scientific-engraving.webp\")"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "sx-conv__title",
+          "text": "卷积翻转 · 平移 · 叠加",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            253,
+            102
+          ],
+          "client": [
+            253,
+            99
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "em",
+          "cls": "",
+          "text": "翻转 · 平移 · 叠加",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            253,
+            24
+          ],
+          "client": [
+            253,
+            21
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 2,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 4,
+      "id": "frequency",
+      "title": "频域 · 方波是一把梳子",
+      "screenshot": "qa/deck-audit/signals/05-frequency.png",
+      "hash": "71599d895e3d233a413e6ba158dc5091af8581ca98bf077aaa33b8c25879bb34",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 84% 12%, rgba(232, 198, 117, 0.24), rgba(0, 0, 0, 0) 56%), radial-gradient(1000px 820px at 6% 92%, rgba(140, 60, 160, 0.42), rgba(0, 0, 0, 0) 60%), radial-gradient(700px 680px at 46% 8%, rgba(196, 58, 94, 0.26), rgba(0, 0, 0, 0) 58%), linear-gradient(140deg, rgb(26, 11, 36) 0%, rgb(74, 22, 80) 48%, rgb(110, 28, 74) 100%)"
+        ],
+        "elementCount": 5,
+        "elementValues": [
+          "radial-gradient(900px 720px at 84% 12%, rgba(232, 198, 117, 0.24), rgba(0, 0, 0, 0) 56%), radial-gradient(1000px 820px at 6% 92%, rgba(140, 60, 160, 0.42), rgba(0, 0, 0, 0) 60%), radial-gradient(700px 680px at 46% 8%, rgba(196, 58, 94, 0.26), rgba(0, 0, 0, 0) 58%), linear-gradient(140deg, rgb(26, 11, 36) 0%, rgb(74, 22, 80) 48%, rgb(110, 28, 74) 100%)",
+          "linear-gradient(96deg, rgb(246, 236, 211), rgb(232, 198, 117) 60%, rgb(217, 164, 65))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/celestial-chart.webp\")",
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/midcentury-travel.webp\")"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "sx-freq__title",
+          "text": "频域方波是一把梳子",
+          "delta": [
+            0,
+            8
+          ],
+          "scroll": [
+            370,
+            162
+          ],
+          "client": [
+            370,
+            154
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "em",
+          "cls": "",
+          "text": "方波是一把梳子",
+          "delta": [
+            0,
+            8
+          ],
+          "scroll": [
+            370,
+            58
+          ],
+          "client": [
+            370,
+            50
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 2,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 5,
+      "id": "laplace",
+      "title": "复平面 · 稳定性的几何",
+      "screenshot": "qa/deck-audit/signals/06-laplace.png",
+      "hash": "3bbc984c470072bc1fa700ccb36b42f9cfec2c85a5846c84f8f69922a2b3d30a",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(860px 680px at 86% 8%, rgba(210, 162, 76, 0.22), rgba(0, 0, 0, 0) 56%), radial-gradient(800px 700px at 4% 96%, rgba(120, 90, 40, 0.26), rgba(0, 0, 0, 0) 58%), linear-gradient(135deg, rgb(8, 8, 10) 0%, rgb(26, 20, 16) 48%, rgb(10, 7, 5) 100%)"
+        ],
+        "elementCount": 4,
+        "elementValues": [
+          "radial-gradient(860px 680px at 86% 8%, rgba(210, 162, 76, 0.22), rgba(0, 0, 0, 0) 56%), radial-gradient(800px 700px at 4% 96%, rgba(120, 90, 40, 0.26), rgba(0, 0, 0, 0) 58%), linear-gradient(135deg, rgb(8, 8, 10) 0%, rgb(26, 20, 16) 48%, rgb(10, 7, 5) 100%)",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/film-noir-title.webp\")",
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/analog-film-editorial.webp\")"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 6,
+      "id": "systems",
+      "title": "系统 · 四条性质",
+      "screenshot": "qa/deck-audit/signals/07-systems.png",
+      "hash": "47ef01c1e856cebd7b3dacf8085b885d5c1da3f4ba26f96ee825cb8101a7a294",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 96% 2%, rgba(232, 168, 23, 0.34), rgba(0, 0, 0, 0) 54%), radial-gradient(820px 720px at 0% 100%, rgba(122, 30, 78, 0.2), rgba(0, 0, 0, 0) 58%), radial-gradient(700px 620px at 60% 40%, rgba(90, 70, 140, 0.12), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(247, 237, 240) 0%, rgb(238, 211, 226) 52%, rgb(217, 210, 238) 100%)"
+        ],
+        "elementCount": 5,
+        "elementValues": [
+          "radial-gradient(900px 720px at 96% 2%, rgba(232, 168, 23, 0.34), rgba(0, 0, 0, 0) 54%), radial-gradient(820px 720px at 0% 100%, rgba(122, 30, 78, 0.2), rgba(0, 0, 0, 0) 58%), radial-gradient(700px 620px at 60% 40%, rgba(90, 70, 140, 0.12), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(247, 237, 240) 0%, rgb(238, 211, 226) 52%, rgb(217, 210, 238) 100%)",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/wpa-poster.webp\")",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/constructivist-agitprop.webp\")",
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/bauhaus-geometric.webp\")"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 7,
+      "id": "close",
+      "title": "换一个坐标，山还是那座山",
+      "screenshot": "qa/deck-audit/signals/08-close.png",
+      "hash": "54a9fbbf770a4aec9917e6946dd63191cdcdc65f4bdfc821fcd4bc1695944040",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 700px at 78% 18%, rgba(95, 255, 194, 0.2), rgba(0, 0, 0, 0) 58%), radial-gradient(800px 700px at 8% 92%, rgba(255, 180, 84, 0.14), rgba(0, 0, 0, 0) 60%), linear-gradient(125deg, rgb(4, 17, 13) 0%, rgb(10, 46, 36) 46%, rgb(7, 26, 24) 100%)"
+        ],
+        "elementCount": 4,
+        "elementValues": [
+          "radial-gradient(900px 700px at 78% 18%, rgba(95, 255, 194, 0.2), rgba(0, 0, 0, 0) 58%), radial-gradient(800px 700px at 8% 92%, rgba(255, 180, 84, 0.14), rgba(0, 0, 0, 0) 60%), linear-gradient(125deg, rgb(4, 17, 13) 0%, rgb(10, 46, 36) 46%, rgb(7, 26, 24) 100%)",
+          "linear-gradient(96deg, rgb(127, 255, 224), rgb(255, 180, 84))",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/byzantine-mosaic.webp\")",
+          "url(\"http://127.0.0.1:5173/references/style-atlas/assets/art-deco-metropolis.webp\")"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "sx-close__title",
+          "text": "山还是那座山",
+          "delta": [
+            0,
+            12
+          ],
+          "scroll": [
+            249,
+            188
+          ],
+          "client": [
+            249,
+            176
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    }
+  ],
+  "checks": {
+    "screenshotCount": 8,
+    "duplicateHashes": [],
+    "distinctRootBackgrounds": 8,
+    "distinctElementBackgrounds": 31,
+    "clippedTextCount": 0,
+    "visibleOverflowCount": 9,
+    "zeroOpacityCount": 0,
+    "consoleErrors": []
+  },
+  "verdict": {
+    "value": "CONDITIONAL_PASS",
+    "reasons": [
+      "9 soft text overflow warning(s)"
+    ],
+    "hardFailures": []
+  }
+}

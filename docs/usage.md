@@ -118,6 +118,137 @@ export const problem: SlideFactory = (ctx) => {
 
 Add `enter/leave/dispose` only when the slide owns resources (charts, 3D, timers, RAF). Use `ctx.signal` for listeners.
 
+Complete entries to copy: `examples/scientific/` (research), `examples/robotics/` (engineering), `examples/journal/` (system demo with fragments, presenter notes and scenes), `examples/signals/` (six visual languages), `examples/product/` (product narrative) and `examples/editorial/` (responsive report).
+
+## V3 authoring
+
+### Fragments
+
+`[data-reveal]` plays on slide entrance. `[data-step]` waits for the speaker and is revealed one step at a time:
+
+```ts
+factory: ({ root }) => {
+  root.append(
+    h('h1', { 'data-reveal': 'clip' }, 'Microplastics at the tidal margin'),
+    h('p', { 'data-step': '1', 'data-step-anim': 'up' }, 'The claim: enrichment below the halocline.'),
+    h('p', { 'data-step': '2', 'data-step-anim': 'blur' }, 'The method: 18 cores, 0.5 cm slices.'),
+    h('figure', { 'data-step': '3', 'data-step-anim': 'scale' }, chart),
+  );
+
+  let scene: SceneHandle | null = null;
+  return {
+    enter: () => { scene = dataSculpture(ctx, host, { values }); },
+    step: (n, direction) => scene?.setProgress(n / 3),
+    leave: () => scene?.setActive(false),
+    dispose: () => scene?.dispose(),
+  };
+};
+```
+
+- Step numbers start at 1; `0`/negative are base content.
+- `step(n, direction)` receives the visible-step count after the change (1 on entry when `autoStep` is on), not a zero-based index.
+- `Shift + →` reveals all fragments and changes slide; `Shift + ←` changes slide without replaying them.
+- Build step DOM in the factory, not in `enter()`; steps are collected before `enter` runs.
+- Read `references/presentation-engine/fragments.md` for the queue, attributes and common mistakes.
+
+### Mount a Three.js scene
+
+```ts
+import { h, networkField } from '../../engine/src';
+import type { SceneHandle } from '../../engine/src';
+
+const host = h('div', { class: 'my-scene' });
+ctx.root.append(host);
+let net: SceneHandle | null = null;
+
+return {
+  enter: () => {
+    net = networkField(ctx, host, {
+      nodes: SUBSYSTEMS,   // { id, x, y, z }
+      edges: CONNECTIONS,  // { from, to }
+      palette: ['#0d5c50', '#c98a2e', '#8fb9c9'],
+      ariaLabel: 'ORCA-1 subsystem network',
+    });
+  },
+  step: (n) => net?.setProgress(n / 3),
+  leave: () => net?.setActive(false),
+  dispose: () => net?.dispose(),
+};
+```
+
+The scene must answer a named content question, fall back to a CSS field when WebGL is unavailable, and dispose its GPU resources. See `references/presentation-engine/scenes.md` for the content-purpose checklist and the six scene contracts.
+
+### Use an interaction
+
+```ts
+import { tabs, rangeControl } from '../../engine/src';
+
+const view = tabs({
+  label: 'Data basis',
+  items: [
+    { id: 'raw', label: 'Raw', panel: rawTable },
+    { id: 'model', label: 'Model', panel: modelChart },
+  ],
+});
+const threshold = rangeControl({
+  label: 'Threshold (mg/kg)',
+  min: 0, max: 10, step: 0.5, value: 4,
+  format: (v) => `${v.toFixed(1)} mg/kg`,
+  onInput: (v) => redraw(v),
+});
+
+host.append(view.el, threshold.el);
+```
+
+Every component is keyboard-operable, exposes state through ARIA, and marks its root `data-interactive` so click-to-advance does not fire. The slide still needs a readable default state. See `references/presentation-engine/interactions.md`.
+
+### Presenter workflow
+
+1. Put speaker text in `SlideMeta.notes`; never in the slide factory's visible markup.
+2. Press `P` to open `presenter.html`; move it to the second display.
+3. Both windows must be on the same origin (`http://127.0.0.1:5173` or one deployed origin). `file://` will not connect.
+4. The presenter shows current/next slide, notes, step count, timer and black state. `Space`/`→` advances fragments before slides.
+5. If the popup or `BroadcastChannel` fails, the deck falls back to the notes panel (`N`) and keeps working.
+6. Press `T` to start/pause the timer, `B` for black, `R` to reset.
+
+### V3 keyboard
+
+| Key | Action |
+| --- | --- |
+| → / ↓ / Space / PageDown / Enter | next fragment, then next slide |
+| ← / ↑ / Backspace / PageUp | previous fragment, then previous slide |
+| Shift + → / Shift + ← | skip fragments and change slide |
+| Home / End | first / last slide |
+| G / O | overview |
+| N / S | speaker notes |
+| P | presenter window |
+| F | fullscreen |
+| H | toggle HUD while presenting |
+| B | black screen |
+| T | start / pause timer |
+| ? | shortcut help |
+| Esc | exit black / close overlay |
+
+### V3 audits
+
+```bash
+npm run check         # tsc + project/file/catalogue/asset checks
+npm run test          # Playwright smoke suite
+npm run qa            # per-slide screenshots, overflow, console/network, interactions
+npm run audit:assets  # asset manifest validation
+npm run audit:visual  # browser visual audit (dev server running)
+npm run build         # static output
+```
+
+For a WebGL deck, run the performance and page audits while the dev server is running:
+
+```bash
+npm run perf
+npm run audit:deck
+```
+
+Evidence lands in `qa/perf/` and `qa/deck-audit/`. The `qa` harness covers scientific, robotics, product, journal and signals.
+
 ### Build an editorial report
 
 Start from `examples/editorial/`. The root declares the mode and the visual contract the audits will check:
@@ -167,21 +298,25 @@ Then read `skills/art-direction/SKILL.md` and write the rules down before coding
 
 | Key | Action |
 | --- | --- |
-| → / Space / N | next |
-| ← / B | previous |
+| → / ↓ / Space / PageDown / Enter | next fragment, then next slide |
+| ← / ↑ / Backspace / PageUp | previous fragment, then previous slide |
+| Shift + → / Shift + ← | skip fragments and change slide |
 | Home / End | first / last |
 | G / O | overview |
-| S | speaker notes |
+| N / S | speaker notes |
 | P | presenter window |
 | F | fullscreen |
+| H | toggle HUD while presenting |
+| B | black screen |
 | T | timer |
 | ? | shortcut help |
+| Esc | exit black / close overlay |
 
-The URL hash restores the slide after a refresh. Open `presenter.html` from the HUD or press `P`; use a second display for the presenter window.
+The URL hash restores the slide after a refresh. Open `presenter.html` from the HUD or press `P`; use a second display for the presenter window. The HUD fades after 2.6 s in fullscreen and returns on pointer movement; `H` toggles it manually.
 
 ## Export
 
-- PDF: open `?print=1` and print from the browser.
+- PDF: open `?print=1` and print from the browser; step content prints in its final state, WebGL is static or omitted.
 - Offline: `npm run build`, then `npm run serve` or any static server.
 - Handout: print the same view with “background graphics” enabled.
 
@@ -190,7 +325,10 @@ The URL hash restores the slide after a refresh. Open `presenter.html` from the 
 1. `npm run check`
 2. `npm run test`
 3. `npm run qa`
-4. Look at the contact sheet yourself; do not trust a zero-error console alone.
-5. Fix, then re-capture the changed slides.
+4. For a report: `npm run audit:assets` and `npm run audit:visual`.
+5. For a WebGL deck: `npm run perf` (or a documented manual FPS/latency/memory trace); a missing venue is `NOT_RUN`, not a pass.
+6. Look at the contact sheet yourself; do not trust a zero-error console alone.
+7. Walk every fragment with `→`, skip with `Shift + →`, open the presenter window, and check the print view.
+8. Fix, then re-capture the changed slides.
 
-A deck is not done because it compiles. It is done when every slide has been looked at at 1600×900 and every interaction has been used.
+A deck is not done because it compiles. It is done when every slide has been looked at at 1600×900, every fragment has been advanced and skipped, and every interaction has been used.

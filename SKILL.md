@@ -1,9 +1,9 @@
 ---
 name: opensci-presentation
-description: Builds art-directed, interactive, offline-capable presentation decks and editorial reports as real frontend artifacts (HTML/CSS/TS), not slide templates. Drives every work through the Editorial Visual Engine: artifact mode, background systems, type roles, card grammar, and strict asset curation. Use for scientific talks, engineering defenses, product pitches, research reports, and editorial pages that must look designed rather than generated. Triggers: "做一套演示", "幻灯片", "答辩 PPT", "product pitch", "conference talk", "presentation design", "make a deck", "视觉叙事", "交互式演示". Not for editing an existing .pptx (use the pptx skill) or for a single static chart (use scientific-visualization).
+description: Builds art-directed, interactive, offline-capable presentation decks and editorial reports as real frontend artifacts (HTML/CSS/TS), not slide templates. Drives every work through the Editorial Visual Engine (artifact mode, background systems, type roles, card grammar, strict asset curation) and the V3 Presentation Engine (speaker-driven fragments, presenter sync, Three.js scene library, keyboard-operable interaction components, performance audits). Use for scientific talks, engineering defenses, product pitches, research reports, and editorial pages that must look designed rather than generated. Triggers: "做一套演示", "幻灯片", "答辩 PPT", "product pitch", "conference talk", "presentation design", "make a deck", "视觉叙事", "交互式演示". Not for editing an existing .pptx (use the pptx skill) or for a single static chart (use scientific-visualization).
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "3.0.0"
   part-of: opensci-presentation
   entrypoint: skills/presentation-director/SKILL.md
 ---
@@ -42,6 +42,14 @@ Hard counts per work:
 
 Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.md`. Release requires the C1–C10 composition gates and A1–A10 asset gates. Audits: `node scripts/check-assets.mjs` (static manifest check) and `node scripts/audit-visual.mjs --url <url> --name <work>` (browser audit).
 
+## Presentation Engine (V3)
+
+`references/presentation-engine/README.md` is the V3 runtime contract: time, interaction and space. It owns fragments (`engine/src/steps.ts`), presenter sync (`engine/src/presenter.ts`), the interaction components (`engine/src/interact.ts`), the Three.js scene library (`engine/src/scenes.ts`), the V3 background/container/layout systems and the performance audit contract.
+
+- Read `fragments.md` before adding `[data-step]`; read `presentation.md` before a live talk.
+- `interactions.md` and `scenes.md` own component/scene APIs, fallback and disposal.
+- `backgrounds.md`, `containers.md` and `performance.md` extend the visual-engine rules; when they conflict with `references/visual-engine/`, the visual-engine contract wins for composition, this directory wins for runtime behavior.
+
 ## Routing table
 
 | Need | Skill |
@@ -55,14 +63,14 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 | Compose a single slide with hierarchy and rhythm | `layout-engine` |
 | Typography, CJK typesetting, font pairing | `typography` |
 | Color systems, contrast, semantic palettes | `color-design` |
-| Motion, transitions, choreography | `motion-design` |
-| Interaction models, state, discoverability | `interaction-design` |
+| Motion, transitions, choreography, fragments | `motion-design`; `references/presentation-engine/fragments.md` |
+| Interaction models, state, discoverability | `interaction-design`; `references/presentation-engine/interactions.md` |
 | Charts, diagrams, scientific integrity | `scientific-visualization` |
 | Infographics and explanatory graphics | `infographic-design` |
-| 3D scenes, spatial diagrams, WebGL | `three-dimensional` |
-| Runtime architecture, offline, performance | `frontend-engineering` |
-| Navigation, presenter mode, print/PDF | `presentation-navigation` |
-| Browser visual QA and the 100-point rubric | `visual-qa` |
+| 3D scenes, spatial diagrams, WebGL | `three-dimensional`; `references/presentation-engine/scenes.md` |
+| Runtime architecture, offline, performance | `frontend-engineering`; `references/presentation-engine/performance.md` |
+| Navigation, presenter mode, print/PDF | `presentation-navigation`; `references/presentation-engine/presentation.md` |
+| Browser visual QA and the 100-point rubric | `visual-qa`; `references/presentation-engine/performance.md` |
 | Asset sourcing, licensing, attribution | `visual-assets` |
 | Accessibility and inclusive delivery | `accessibility` |
 | Build, hosting, offline package, release | `deployment-delivery` |
@@ -79,6 +87,12 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 8. **License and asset hygiene.** Record the source and license of every external asset. Ship `<work>/assets.manifest.json` (report) or `assets/manifest.json` (deck) with unique ids, hashes, scores and one use per binary. Score every asset (relevance 30 / style 25 / color 20 / composition 15 / quality 10), total ≥80 and relevance ≥24; a duplicate binary is a blocker. Do not ship commercial copyrighted material without permission.
 9. **Generation gates.** Follow STEP 1–9 in `references/visual-engine/generation-workflow.md` and do not ship until the C1–C10 composition gates and A1–A10 asset gates pass. A failed gate is fixed at its cause; it is never lowered silently.
 10. **Responsive delivery.** `report` must reflow and be audited on desktop and mobile: 0 horizontal overflow at 390 px, no clipped text. `deck` keeps the 1600×900 logical canvas and scales; a phone-first brief uses `report`.
+11. **Fragments where the argument has order.** Every deck with a live talk defines `[data-step]` fragments on at least 3 slides. A fragment is a claim, method or limit the speaker reveals; it is not an entrance animation and not decoration.
+12. **Steps are skippable.** `Shift + →` must reach the final state, `Shift + ←` must leave the slide, `deck.finishSteps()` must work, and every step must have a presenter jump path. A slide must still make sense when its fragments are skipped.
+13. **Scenes answer a question.** Every Three.js scene states the content question it makes visible in the build notes, maps geometry/values to content, and ships a WebGL fallback plus a caption. A rotating object with no argument is a defect and must be replaced by a chart, diagram or plate.
+14. **Interactions are keyboard-operable with feedback.** Every control must be reachable and usable by keyboard, expose its state (`aria-selected`, `aria-expanded`, `aria-pressed`, `aria-live` or an equivalent), have a readable static default, and respect reduced motion.
+15. **Notes never enter the audience canvas.** Speaker notes live in `SlideMeta.notes`; they render only in the presenter window or the on-deck notes overlay. No speaker-only text, timing or answer key inside a slide factory's visible markup.
+16. **WebGL decks need a performance audit.** A deck with any WebGL scene must record `scripts/perf-audit.mjs` evidence (or a documented manual trace: FPS, navigation latency, heap/memory after two passes, fallback behavior). `NOT_RUN` is not a pass.
 
 ## Working contract
 
@@ -109,6 +123,8 @@ A finished delivery includes:
 6. Speaker notes for every slide or report section, including timing and what not to claim.
 7. A short handoff note: what is implemented, what is designed-only, what is expected, and what was not verified; the rotation schedule and fusion statement when design languages rotate.
 8. Documentation in English and Chinese when the work is part of a public release.
+9. A step plan: which slides carry fragments, what each step reveals, and how the deck behaves when steps are skipped.
+10. Presenter evidence: presenter window or notes fallback exercised, notes kept out of the audience canvas, timer/black screen checked; for WebGL decks, the scene purpose statements and the performance evidence (or a named `NOT_RUN`).
 
 ## Evidence standard
 
@@ -127,6 +143,7 @@ A visual QA pass requires at least two screenshot/fix rounds and a final contact
 Load only what the current slide or decision needs:
 
 - `references/visual-engine/` — the Editorial Visual Engine contract: artifact modes, background systems, 5–15 type roles, card grammar, asset curation, STEP 1–9 and the C1–C10/A1–A10 gates. Read `README.md` first; it supersedes conflicting older rules.
+- `references/presentation-engine/` — the V3 runtime contract: fragments/steps, presenter mode and recovery, interaction components, Three.js scenes, V3 backgrounds, containers/layouts, performance budgets and audit verdicts. Read `README.md` first; it owns time, interaction and space.
 - `references/design-principles/` — anti-template tests, hierarchy, composition rhythm, narrative structure.
 - `references/visual-styles/` — 15 deep style families with rules, not mood boards.
 - `references/style-atlas/` — 30 compact style recipes (70/22/8 palettes, English prompt words, type voices, material, motion, fusion pairs), a rotation playbook, generated CSS, a visual preview and 30 openly licensed (PD/CC) reference images.
@@ -152,7 +169,11 @@ A work is done only when all of the following are true:
 - 0 duplicate assets (except a documented `approvedReuse` narrative pair); every asset scores ≥80 with relevance ≥24 and occupies one unique slot.
 - A `report` has no horizontal overflow and no clipped text at 390 px; a `deck` scales cleanly at 1600×900 and 1280×720.
 - Every page or slide has a deliberate dominant composition; no three consecutive pages share the same density and structure.
-- All interactive controls work, including keyboard focus and reduced motion.
+- A live talk deck defines fragments on at least 3 slides; every step has a purpose, a presenter jump path, and a skip path (`Shift + →` / `finishSteps`) that still leaves a legible slide.
+- The presenter window (or the documented notes fallback) has been exercised; notes are absent from the audience canvas; timer, black screen and step sync behave.
+- Every Three.js scene names its content question, ships a WebGL fallback and a caption, pauses on leave, disposes its GPU resources, and has been visited twice with stable memory.
+- All interactive controls work, including keyboard focus, state feedback and reduced motion.
+- A deck with WebGL has recorded performance evidence (FPS, navigation latency, memory after two passes, fallback behavior) and a verdict; `NOT_RUN` blocks release.
 - No blocking console errors, failed requests, overflow, occlusion, missing assets, or unfinished placeholders.
 - All synthetic data and design targets are labelled.
 - The built artifact runs offline and the export limits are documented.

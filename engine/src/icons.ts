@@ -22,6 +22,7 @@ const PATHS: Record<string, string[]> = {
   info: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 11v5', 'M12 8h.01'],
   rotate: ['M21 12a9 9 0 1 1-2.6-6.4', 'M21 3v6h-6'],
   chapters: ['M8 6h13M8 12h13M8 18h13', 'M3.5 6h.01M3.5 12h.01M3.5 18h.01'],
+  black: ['M4 5h16v14H4z', 'M9 10h6v4H9z'],
 };
 
 export type IconName = keyof typeof PATHS;

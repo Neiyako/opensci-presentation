@@ -461,3 +461,85 @@
     break-inside: avoid;
   }
 }
+
+/* ------------------------------------------------------------------------- */
+/* V3 container shapes                                                        */
+/* ------------------------------------------------------------------------- */
+
+/* Organic container: a slow blob silhouette, for field notes and quotes. */
+.ve-card--organic,
+.ve-card[data-shape="organic"] {
+  border-radius: 42% 58% 54% 46% / 46% 44% 56% 54%;
+  padding: clamp(22px, 2.4vw, 40px);
+}
+
+/* Clipped polygon plate, for maps, specimens and technical insets. */
+.ve-card--hex,
+.ve-card[data-shape="hex"] {
+  clip-path: polygon(8% 0, 100% 0, 100% 84%, 92% 100%, 0 100%, 0 16%);
+  border-radius: 0;
+}
+
+/* Layered sheet: an offset under-layer makes the card read as a stack. */
+.ve-card--layered,
+.ve-card[data-shape="layered"] {
+  position: relative;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ve-card--layered::after,
+.ve-card[data-shape="layered"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 10px -10px -10px 10px;
+  border: 1px solid var(--ve-card-rule, rgba(0, 0, 0, 0.22));
+  background: var(--ve-card-paper-2, rgba(0, 0, 0, 0.03));
+}
+
+/* Oversized typography panel: the type is the container. */
+.ve-card--type,
+.ve-card[data-shape="type-panel"] {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.ve-card--type::before,
+.ve-card[data-shape="type-panel"]::before {
+  display: none;
+}
+
+/* Image-integrated container: the image bleeds to the card edge. */
+.ve-card--image,
+.ve-card[data-shape="image-integrated"] {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.ve-card--image > img,
+.ve-card[data-shape="image-integrated"] > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Borderless editorial block: no surface, only a rule and a register. */
+.ve-card--borderless,
+.ve-card[data-shape="borderless"] {
+  border: 0;
+  border-top: 2px solid var(--ve-card-rule, currentColor);
+  border-radius: 0;
+  background: transparent;
+  padding: 16px 0 0;
+  box-shadow: none;
+}
+
+.ve-card--borderless::before,
+.ve-card[data-shape="borderless"]::before {
+  display: none;
+}

@@ -118,6 +118,137 @@ export const problem: SlideFactory = (ctx) => {
 
 只有当页面拥有资源（图表、3D、计时器、RAF）时才需要 `enter/leave/dispose`。监听器使用 `ctx.signal`。
 
+可直接复制的完整入口：`examples/scientific/`（科研）、`examples/robotics/`（工程）、`examples/journal/`（系统演示，含分步、讲者备注与场景）、`examples/signals/`（六种视觉语言）、`examples/product/`（产品叙事）与 `examples/editorial/`（响应式报告）。
+
+## V3 编写
+
+### 分步（fragments）
+
+`[data-reveal]` 在页面进入时播放；`[data-step]` 等待演讲者逐步展开：
+
+```ts
+factory: ({ root }) => {
+  root.append(
+    h('h1', { 'data-reveal': 'clip' }, '潮汐边缘的微塑料'),
+    h('p', { 'data-step': '1', 'data-step-anim': 'up' }, '主张：盐跃层下方富集。'),
+    h('p', { 'data-step': '2', 'data-step-anim': 'blur' }, '方法：18 根岩芯，0.5 cm 切片。'),
+    h('figure', { 'data-step': '3', 'data-step-anim': 'scale' }, chart),
+  );
+
+  let scene: SceneHandle | null = null;
+  return {
+    enter: () => { scene = dataSculpture(ctx, host, { values }); },
+    step: (n, direction) => scene?.setProgress(n / 3),
+    leave: () => scene?.setActive(false),
+    dispose: () => scene?.dispose(),
+  };
+};
+```
+
+- 编号从 1 开始；`0` 与负数属于基础内容。
+- `step(n, direction)` 收到的是变化后的可见步数（基础态为 0），不是零基索引。
+- `Shift + →` 显示全部分步后翻页；`Shift + ←` 直接翻页，不回放分步。
+- 分步 DOM 在 factory 中创建，不要在 `enter()` 里追加；分步在 `enter` 之前就已收集。
+- 队列、属性与常见错误见 `references/presentation-engine/fragments.md`。
+
+### 挂载 Three.js 场景
+
+```ts
+import { h, networkField } from '../../engine/src';
+import type { SceneHandle } from '../../engine/src';
+
+const host = h('div', { class: 'my-scene' });
+ctx.root.append(host);
+let net: SceneHandle | null = null;
+
+return {
+  enter: () => {
+    net = networkField(ctx, host, {
+      nodes: SUBSYSTEMS,   // { id, x, y, z }
+      edges: CONNECTIONS,  // { from, to }
+      palette: ['#0d5c50', '#c98a2e', '#8fb9c9'],
+      ariaLabel: 'ORCA-1 子系统网络',
+    });
+  },
+  step: (n) => net?.setProgress(n / 3),
+  leave: () => net?.setActive(false),
+  dispose: () => net?.dispose(),
+};
+```
+
+场景必须回答一个明确的内容问题；WebGL 不可用时回退到 CSS 场；离开页面时暂停并释放 GPU 资源。六个场景的契约与“场景为何存在”清单见 `references/presentation-engine/scenes.md`。
+
+### 使用交互组件
+
+```ts
+import { tabs, rangeControl } from '../../engine/src';
+
+const view = tabs({
+  label: '数据口径',
+  items: [
+    { id: 'raw', label: '原始', panel: rawTable },
+    { id: 'model', label: '模型', panel: modelChart },
+  ],
+});
+const threshold = rangeControl({
+  label: '阈值 (mg/kg)',
+  min: 0, max: 10, step: 0.5, value: 4,
+  format: (v) => `${v.toFixed(1)} mg/kg`,
+  onInput: (v) => redraw(v),
+});
+
+host.append(view.el, threshold.el);
+```
+
+所有组件都可用键盘操作，通过 ARIA 暴露状态，根节点带 `data-interactive`，点击翻页不会误触发。页面仍需有可读的静态默认态。见 `references/presentation-engine/interactions.md`。
+
+### 演讲者窗口流程
+
+1. 讲者文字写进 `SlideMeta.notes`，不要放进页面可见标记。
+2. 按 `P` 打开 `presenter.html`，放到第二块屏幕。
+3. 两个窗口必须同源（`http://127.0.0.1:5173` 或同一个部署域名）；`file://` 无法连接。
+4. 演讲者页显示当前页/下一页、备注、分步数、计时与黑屏状态。`Space`/`→` 先走分步再翻页。
+5. 弹窗或 `BroadcastChannel` 失败时，演示页回退到备注面板（`N`）并继续工作。
+6. `T` 开始/暂停计时，`B` 黑屏，`R` 重置。
+
+### V3 键盘
+
+| 按键 | 动作 |
+| --- | --- |
+| → / ↓ / Space / PageDown / Enter | 下一分步，再下一页 |
+| ← / ↑ / Backspace / PageUp | 上一分步，再上一页 |
+| Shift + → / Shift + ← | 跳过分步并翻页 |
+| Home / End | 首页 / 末页 |
+| G / O | 总览 |
+| N / S | 讲者备注 |
+| P | 演讲者窗口 |
+| F | 全屏 |
+| H | 演示时切换 HUD |
+| B | 黑屏 |
+| T | 计时 |
+| ? | 快捷键帮助 |
+| Esc | 退出黑屏 / 关闭浮层 |
+
+### V3 审计
+
+```bash
+npm run check         # tsc + 项目/文件/参考库/素材检查
+npm run test          # Playwright 冒烟测试
+npm run qa            # 逐页截图、溢出、控制台/网络、交互断言
+npm run audit:assets  # 素材清单校验
+npm run audit:visual  # 浏览器视觉审计（需 dev server）
+npm run build         # 静态构建
+```
+
+含 WebGL 的 deck 还应运行性能与结构审计（dev server 已启动）：
+
+```bash
+npm run perf
+npm run audit:deck
+```
+
+证据写入 `qa/perf/` 与 `qa/deck-audit/`。`npm run qa` 覆盖 scientific、robotics、product、journal、signals 五套案例。
+
 ### 构建编辑报告
 
 从 `examples/editorial/` 开始。根元素声明模式与审计会检查的视觉契约：
@@ -167,21 +298,25 @@ npm run audit:visual   # 浏览器：examples/editorial/ 的桌面与移动审�
 
 | 按键 | 动作 |
 | --- | --- |
-| → / Space / N | 下一页 |
-| ← / B | 上一页 |
+| → / ↓ / Space / PageDown / Enter | 下一分步，再下一页 |
+| ← / ↑ / Backspace / PageUp | 上一分步，再上一页 |
+| Shift + → / Shift + ← | 跳过分步并翻页 |
 | Home / End | 首页 / 末页 |
 | G / O | 总览 |
-| S | 讲者备注 |
+| N / S | 讲者备注 |
 | P | 演讲者窗口 |
 | F | 全屏 |
+| H | 演示时切换 HUD |
+| B | 黑屏 |
 | T | 计时器 |
 | ? | 快捷键帮助 |
+| Esc | 退出黑屏 / 关闭浮层 |
 
-URL hash 会在刷新后恢复当前页。按 `P` 或 HUD 打开 `presenter.html`；把演讲者窗口放到第二块屏幕。
+URL hash 会在刷新后恢复当前页。按 `P` 或 HUD 打开 `presenter.html`；把演讲者窗口放到第二块屏幕。全屏时 HUD 在 2.6 秒无操作后淡出，移动指针或按键恢复；`H` 手动切换。
 
 ## 导出
 
-- PDF：打开 `?print=1`，用浏览器打印。
+- PDF：打开 `?print=1`，用浏览器打印；分步内容按最终态打印，WebGL 为静态或省略。
 - 离线：`npm run build`，再用 `npm run serve` 或任意静态服务器。
 - 讲义：同一打印视图，开启「背景图形」。
 
@@ -190,7 +325,10 @@ URL hash 会在刷新后恢复当前页。按 `P` 或 HUD 打开 `presenter.html
 1. `npm run check`
 2. `npm run test`
 3. `npm run qa`
-4. 自己看一遍 contact sheet；不要只相信零错误控制台。
-5. 修复后重新截图受影响的页面。
+4. report：`npm run audit:assets` 与 `npm run audit:visual`。
+5. 含 WebGL 的 deck：运行 `scripts/perf-audit.mjs`（或人工记录 FPS/延迟/内存）；缺少该检查即 `NOT_RUN`，不算通过。
+6. 自己看一遍 contact sheet；不要只相信零错误控制台。
+7. 用 `→` 走完每个分步，用 `Shift + →` 跳过，打开演讲者窗口，检查打印视图。
+8. 修复后重新截图受影响的页面。
 
-能编译不等于完成。每一页都在 1600×900 下看过，每一个交互都用过，才叫完成。
+能编译不等于完成。每一页都在 1600×900 下看过，每一个分步都前进与跳过过，每一个交互都用过，才叫完成。

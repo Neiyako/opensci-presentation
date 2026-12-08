@@ -1,0 +1,330 @@
+{
+  "deck": "journal",
+  "url": "http://127.0.0.1:5173/examples/journal/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.317Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "reducedMotion": "reduce"
+  },
+  "generatedAt": "2026-12-07T14:43:52.437Z",
+  "slides": [
+    {
+      "index": 0,
+      "id": "cover",
+      "title": "演示不是模板",
+      "screenshot": "qa/deck-audit/journal/01-cover.png",
+      "hash": "449fd469fa489cbbeee29c45430ee0bc4c2b237cfc1316d3c6e58d1a2fa235d4",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(980px 820px at 88% 8%, rgba(200, 212, 233, 0.72), rgba(0, 0, 0, 0) 62%), radial-gradient(920px 760px at 4% 96%, rgba(245, 219, 182, 0.75), rgba(0, 0, 0, 0) 62%), radial-gradient(640px 560px at 44% 38%, rgba(233, 183, 212, 0.32), rgba(0, 0, 0, 0) 64%), linear-gradient(120deg, rgb(253, 252, 249) 0%, rgb(249, 248, 245) 50%, rgb(243, 245, 244) 100%)"
+        ],
+        "elementCount": 3,
+        "elementValues": [
+          "radial-gradient(980px 820px at 88% 8%, rgba(200, 212, 233, 0.72), rgba(0, 0, 0, 0) 62%), radial-gradient(920px 760px at 4% 96%, rgba(245, 219, 182, 0.75), rgba(0, 0, 0, 0) 62%), radial-gradient(640px 560px at 44% 38%, rgba(233, 183, 212, 0.32), rgba(0, 0, 0, 0) 64%), linear-gradient(120deg, rgb(253, 252, 249) 0%, rgb(249, 248, 245) 50%, rgb(243, 245, 244) 100%)",
+          "radial-gradient(circle at 38% 36%, rgba(230, 75, 53, 0.22), rgba(0, 0, 0, 0) 56%), radial-gradient(circle at 66% 58%, rgba(127, 172, 214, 0.34), rgba(0, 0, 0, 0) 58%), radial-gradient(circle at 52% 70%, rgba(165, 103, 142, 0.22), rgba(0, 0, 0, 0) 60%)",
+          "linear-gradient(118deg, rgb(230, 75, 53) 8%, rgb(220, 57, 114) 55%, rgb(165, 103, 142) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "span",
+          "cls": "pf-strike",
+          "text": "不是",
+          "delta": [
+            6,
+            0
+          ],
+          "scroll": [
+            230,
+            153
+          ],
+          "client": [
+            224,
+            153
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 1,
+      "id": "statement",
+      "title": "模板的问题不是丑",
+      "screenshot": "qa/deck-audit/journal/02-statement.png",
+      "hash": "e0c13f3a5c91d33dfacc5205a576bb60adcdbedcf9be3c9bf071689744695c0c",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 86% 14%, rgba(233, 183, 212, 0.52), rgba(0, 0, 0, 0) 64%), radial-gradient(860px 700px at 8% 88%, rgba(245, 219, 182, 0.6), rgba(0, 0, 0, 0) 64%), linear-gradient(132deg, rgb(253, 252, 249) 0%, rgb(250, 247, 244) 56%, rgb(245, 246, 243) 100%)"
+        ],
+        "elementCount": 3,
+        "elementValues": [
+          "radial-gradient(900px 720px at 86% 14%, rgba(233, 183, 212, 0.52), rgba(0, 0, 0, 0) 64%), radial-gradient(860px 700px at 8% 88%, rgba(245, 219, 182, 0.6), rgba(0, 0, 0, 0) 64%), linear-gradient(132deg, rgb(253, 252, 249) 0%, rgb(250, 247, 244) 56%, rgb(245, 246, 243) 100%)",
+          "radial-gradient(680px 420px at 50% 42%, rgba(250, 251, 248, 0.94), rgba(250, 251, 248, 0.88) 62%, rgba(250, 251, 248, 0.84) 100%)",
+          "linear-gradient(120deg, rgba(230, 75, 53, 0.12), rgba(165, 103, 142, 0.16))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 2,
+      "id": "anti-template",
+      "title": "反模板测试",
+      "screenshot": "qa/deck-audit/journal/03-anti-template.png",
+      "hash": "2c61ea25fd5158cb6fbfb9fe8cb88384c9a4ffdd822add77b954b5e66f5163ba",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 10% 8%, rgba(205, 226, 232, 0.72), rgba(0, 0, 0, 0) 62%), radial-gradient(860px 720px at 92% 92%, rgba(200, 212, 233, 0.62), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(251, 252, 251) 0%, rgb(246, 249, 249) 55%, rgb(243, 246, 247) 100%)"
+        ],
+        "elementCount": 4,
+        "elementValues": [
+          "radial-gradient(900px 720px at 10% 8%, rgba(205, 226, 232, 0.72), rgba(0, 0, 0, 0) 62%), radial-gradient(860px 720px at 92% 92%, rgba(200, 212, 233, 0.62), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(251, 252, 251) 0%, rgb(246, 249, 249) 55%, rgb(243, 246, 247) 100%)",
+          "linear-gradient(120deg, rgb(109, 93, 252) 0%, rgb(47, 139, 255) 100%)",
+          "linear-gradient(120deg, rgb(143, 124, 255), rgb(77, 166, 255))",
+          "linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(205, 226, 232, 0.42))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 3,
+      "id": "pipeline",
+      "title": "一条七段流水线",
+      "screenshot": "qa/deck-audit/journal/04-pipeline.png",
+      "hash": "d5264ce6cf8ace22405a0d6cb855ffdc81b656704f47ee84559e9fdeeba09084",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(1000px 700px at 48% 2%, rgba(218, 207, 229, 0.62), rgba(0, 0, 0, 0) 66%), radial-gradient(820px 640px at 94% 98%, rgba(245, 219, 182, 0.62), rgba(0, 0, 0, 0) 62%), linear-gradient(142deg, rgb(253, 252, 249) 0%, rgb(249, 247, 246) 55%, rgb(245, 245, 241) 100%)"
+        ],
+        "elementCount": 9,
+        "elementValues": [
+          "radial-gradient(1000px 700px at 48% 2%, rgba(218, 207, 229, 0.62), rgba(0, 0, 0, 0) 66%), radial-gradient(820px 640px at 94% 98%, rgba(245, 219, 182, 0.62), rgba(0, 0, 0, 0) 62%), linear-gradient(142deg, rgb(253, 252, 249) 0%, rgb(249, 247, 246) 55%, rgb(245, 245, 241) 100%)",
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(245, 151, 144, 0.4))",
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(158, 170, 209, 0.42))",
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(218, 207, 229, 0.46))",
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(245, 219, 182, 0.5))",
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(205, 226, 232, 0.48))",
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(200, 212, 233, 0.44))",
+          "linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(245, 151, 144, 0.28))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(218, 207, 229, 0.3))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 4,
+      "id": "numbers",
+      "title": "系统规模",
+      "screenshot": "qa/deck-audit/journal/05-numbers.png",
+      "hash": "cd5f875656b3132b0e269741f3bb8f765769f583bbe9c65f5afad8a7a1dc8940",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(780px 640px at 8% 12%, rgba(245, 151, 144, 0.42), rgba(0, 0, 0, 0) 62%), radial-gradient(780px 640px at 94% 14%, rgba(158, 170, 209, 0.46), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 640px at 66% 100%, rgba(245, 219, 182, 0.52), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(253, 252, 249) 0%, rgb(248, 248, 245) 55%, rgb(244, 246, 243) 100%)"
+        ],
+        "elementCount": 8,
+        "elementValues": [
+          "radial-gradient(780px 640px at 8% 12%, rgba(245, 151, 144, 0.42), rgba(0, 0, 0, 0) 62%), radial-gradient(780px 640px at 94% 14%, rgba(158, 170, 209, 0.46), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 640px at 66% 100%, rgba(245, 219, 182, 0.52), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(253, 252, 249) 0%, rgb(248, 248, 245) 55%, rgb(244, 246, 243) 100%)",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(233, 183, 212, 0.38))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(245, 151, 144, 0.42))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(158, 170, 209, 0.44))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(218, 207, 229, 0.48))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(245, 219, 182, 0.54))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(205, 226, 232, 0.52))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(200, 212, 233, 0.48))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 5,
+      "id": "benchmarks",
+      "title": "三套基准 deck",
+      "screenshot": "qa/deck-audit/journal/06-benchmarks.png",
+      "hash": "7e0bb0bcb0f3bc2e2cc3d98bc24b25334bf78edd3fb62eee8f6b2e3b1e3bce1a",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 700px at 88% 8%, rgba(205, 226, 232, 0.66), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 720px at 6% 92%, rgba(218, 207, 229, 0.52), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(251, 252, 251) 0%, rgb(247, 249, 247) 55%, rgb(243, 245, 244) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(900px 700px at 88% 8%, rgba(205, 226, 232, 0.66), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 720px at 6% 92%, rgba(218, 207, 229, 0.52), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(251, 252, 251) 0%, rgb(247, 249, 247) 55%, rgb(243, 245, 244) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 6,
+      "id": "evidence",
+      "title": "证据账本",
+      "screenshot": "qa/deck-audit/journal/07-evidence.png",
+      "hash": "dabf8ed7bd7caeafae998155d4173d9bcba2a0091153efa6eb1a2bc4dbee7387",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(920px 720px at 12% 6%, rgba(200, 212, 233, 0.66), rgba(0, 0, 0, 0) 62%), radial-gradient(840px 700px at 92% 94%, rgba(205, 226, 232, 0.56), rgba(0, 0, 0, 0) 62%), linear-gradient(140deg, rgb(251, 252, 254) 0%, rgb(248, 249, 248) 55%, rgb(244, 246, 245) 100%)"
+        ],
+        "elementCount": 5,
+        "elementValues": [
+          "radial-gradient(920px 720px at 12% 6%, rgba(200, 212, 233, 0.66), rgba(0, 0, 0, 0) 62%), radial-gradient(840px 700px at 92% 94%, rgba(205, 226, 232, 0.56), rgba(0, 0, 0, 0) 62%), linear-gradient(140deg, rgb(251, 252, 254) 0%, rgb(248, 249, 248) 55%, rgb(244, 246, 245) 100%)",
+          "linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(200, 212, 233, 0.36))",
+          "linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(245, 151, 144, 0.28))",
+          "linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(245, 219, 182, 0.4))",
+          "linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(218, 207, 229, 0.34))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 7,
+      "id": "qa",
+      "title": "NOT_RUN 不是 PASS",
+      "screenshot": "qa/deck-audit/journal/08-qa.png",
+      "hash": "f96c65cff42f0a3ac41305407eb3e89f3ad7ca1cdfff42dd2b37f8ee05a7aeb4",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 90% 8%, rgba(233, 183, 212, 0.5), rgba(0, 0, 0, 0) 62%), radial-gradient(840px 720px at 6% 94%, rgba(200, 212, 233, 0.6), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(253, 251, 252) 0%, rgb(248, 248, 249) 55%, rgb(243, 245, 247) 100%)"
+        ],
+        "elementCount": 4,
+        "elementValues": [
+          "radial-gradient(900px 720px at 90% 8%, rgba(233, 183, 212, 0.5), rgba(0, 0, 0, 0) 62%), radial-gradient(840px 720px at 6% 94%, rgba(200, 212, 233, 0.6), rgba(0, 0, 0, 0) 62%), linear-gradient(135deg, rgb(253, 251, 252) 0%, rgb(248, 248, 249) 55%, rgb(243, 245, 247) 100%)",
+          "linear-gradient(120deg, rgb(75, 85, 99), rgb(124, 111, 158))",
+          "linear-gradient(120deg, rgb(153, 153, 153), rgb(191, 184, 218))",
+          "linear-gradient(150deg, rgba(255, 255, 255, 0.76), rgba(205, 226, 232, 0.36))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "div",
+          "cls": "pf-verdict-big",
+          "text": "NOT_RUN",
+          "delta": [
+            0,
+            11
+          ],
+          "scroll": [
+            307,
+            83
+          ],
+          "client": [
+            307,
+            72
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 8,
+      "id": "runtime",
+      "title": "按一个键，整条论证向前走",
+      "screenshot": "qa/deck-audit/journal/09-runtime.png",
+      "hash": "da13f2f5d1fd16fe3afc32f79e1ecd5fd6cfe28a419cb5b1dcdfb7a6744912d8",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 8% 6%, rgba(245, 219, 182, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(860px 680px at 94% 14%, rgba(200, 212, 233, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(760px 680px at 78% 96%, rgba(205, 226, 232, 0.5), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(253, 252, 249) 0%, rgb(248, 248, 245) 52%, rgb(242, 245, 243) 100%)"
+        ],
+        "elementCount": 3,
+        "elementValues": [
+          "radial-gradient(900px 720px at 8% 6%, rgba(245, 219, 182, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(860px 680px at 94% 14%, rgba(200, 212, 233, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(760px 680px at 78% 96%, rgba(205, 226, 232, 0.5), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(253, 252, 249) 0%, rgb(248, 248, 245) 52%, rgb(242, 245, 243) 100%)",
+          "radial-gradient(980px 760px at 8% 4%, rgba(165, 103, 142, 0.62), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 94% 18%, rgba(51, 83, 158, 0.9), rgba(0, 0, 0, 0) 64%), radial-gradient(760px 660px at 68% 100%, rgba(127, 172, 214, 0.36), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(36, 26, 102) 0%, rgb(51, 34, 136) 48%, rgb(28, 23, 79) 100%)",
+          "linear-gradient(110deg, rgb(247, 218, 114), rgb(245, 219, 182) 55%, rgb(233, 183, 212))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    },
+    {
+      "index": 9,
+      "id": "close",
+      "title": "下一套 deck，从论点开始",
+      "screenshot": "qa/deck-audit/journal/10-close.png",
+      "hash": "0558401c474210a38b15847564b5f1aee721215c07a32cd2db47cdbe0687786a",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(1000px 800px at 84% 14%, rgba(245, 219, 182, 0.7), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 740px at 4% 94%, rgba(205, 226, 232, 0.6), rgba(0, 0, 0, 0) 62%), radial-gradient(700px 600px at 52% 58%, rgba(233, 183, 212, 0.26), rgba(0, 0, 0, 0) 64%), linear-gradient(135deg, rgb(253, 252, 249) 0%, rgb(248, 248, 245) 55%, rgb(242, 245, 244) 100%)"
+        ],
+        "elementCount": 4,
+        "elementValues": [
+          "radial-gradient(1000px 800px at 84% 14%, rgba(245, 219, 182, 0.7), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 740px at 4% 94%, rgba(205, 226, 232, 0.6), rgba(0, 0, 0, 0) 62%), radial-gradient(700px 600px at 52% 58%, rgba(233, 183, 212, 0.26), rgba(0, 0, 0, 0) 64%), linear-gradient(135deg, rgb(253, 252, 249) 0%, rgb(248, 248, 245) 55%, rgb(242, 245, 244) 100%)",
+          "linear-gradient(118deg, rgb(230, 75, 53), rgb(220, 57, 114) 55%, rgb(165, 103, 142))",
+          "linear-gradient(155deg, rgba(255, 255, 255, 0.66), rgba(245, 219, 182, 0.34))",
+          "linear-gradient(120deg, rgba(230, 75, 53, 0.12), rgba(165, 103, 142, 0.16))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [],
+      "textOverflowCount": 0,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0
+    }
+  ],
+  "checks": {
+    "screenshotCount": 10,
+    "duplicateHashes": [],
+    "distinctRootBackgrounds": 10,
+    "distinctElementBackgrounds": 43,
+    "clippedTextCount": 0,
+    "visibleOverflowCount": 2,
+    "zeroOpacityCount": 0,
+    "consoleErrors": []
+  },
+  "verdict": {
+    "value": "CONDITIONAL_PASS",
+    "reasons": [
+      "2 soft text overflow warning(s)"
+    ],
+    "hardFailures": []
+  }
+}

@@ -8,15 +8,16 @@
 
 OpenSci Presentation is not a prettier slide template. It is a working pipeline that starts from the claim and the evidence, chooses a visual world that belongs to the content, and then builds the artifact as a real frontend: a fixed 1600×900 canvas or a responsive scroll document, purposeful motion, working interactions, offline build, and browser-verified output.
 
-It ships as an Agent Skill (one main skill + 21 sub-skills) and as a runnable Vite project with three complete benchmark decks and one responsive editorial report.
+It ships as an Agent Skill (one main skill + 21 sub-skills) and as a runnable Vite project with three benchmark decks, two additional decks and one responsive editorial report.
 
 ## What is in the box
 
 - **22 skills** — a director that sequences the work, plus specialists for content analysis, storytelling, art direction, style selection and rotation, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA and delivery.
-- **A reference library** — 15 visual style families plus 30 compact style recipes (70/22/8 palettes, English prompt words, fusion pairs and a rotation playbook), 30 layout patterns, 20 palettes, 15 multilingual font pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures, 10 3D patterns, plus QA rubrics and engineering notes. Loaded on demand, not pasted into context.
-- **A deck runtime** — fixed canvas with fit-to-window scaling, layer transitions, slide lifecycle and resource disposal, overview, speaker notes, timer, presenter window, hash routing, print/PDF mode.
+- **A reference library** — 15 visual style families plus 30 compact style recipes (70/22/8 palettes, English prompt words, fusion pairs and a rotation playbook), 30 layout patterns, 20 palettes, 15 multilingual font pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures, 10 3D patterns, plus QA rubrics, engineering notes, the Editorial Visual Engine and the V3 Presentation Engine. Loaded on demand, not pasted into context.
+- **A V3 deck runtime** — fixed canvas with fit-to-window scaling, speaker-driven fragments, layer transitions, slide lifecycle and resource disposal, overview thumbnails, speaker notes, timer, presenter sync, hash routing, black screen, fullscreen HUD auto-hide and print/PDF mode.
+- **Scene and interaction libraries** — six Three.js scenes (particle field, shader background, wire object, data sculpture, dot sphere, network field) with quality caps, reduced-motion frames, CSS fallback and disposal; nine keyboard-operable components (tabs, disclosure, reveal answer, range, compare, hotspots, lightbox, stepper, timeline).
 - **An editorial visual engine** — a shared contract and audit tooling for 2–3 background systems, 5–15 typefaces, 3–5 font-color systems, content-driven card variance and one-use licensed assets. It runs in two artifact modes: fixed-canvas decks and responsive reports.
-- **Three complete decks** — every slide is real DOM, every chart and 3D scene is real code, every interaction works.
+- **Six runnable entries** — every slide is real DOM, every chart and 3D scene is real code, every interaction works.
 
 ## The three benchmarks
 
@@ -24,15 +25,24 @@ It ships as an Agent Skill (one main skill + 21 sub-skills) and as a runnable Vi
 | --- | --- | --- | --- |
 | **A** | *Microplastics at the tidal margin* (research) | Scientific journal × field notebook; paper, teal, ochre, vermillion | Error bars, log axes, linked panels, residual diagnostics, honest synthetic-data labels |
 | **B** | *ORCA-1 inspection robot* (engineering) | Technical blueprint × cinematic engineering; navy/cream acts, cyan/amber | Procedural Three.js rover, exploded assembly, FOV toggles, SLAM grid, PID slider, timing budget |
-| **C** | *Aperture spatial knowledge workbench* (product) | Premium product editorial; warm black, cream, vermillion, sage | 3D aperture cover, interactive knowledge graph, README/MAP/COMPOSE demo, pricing toggle, 2×2 map |
+| **C** | *A deck is not a template* (system demo) | Soft-gradient journal plate with live 3D; Nature/Science/Lancet/NEJM/Cell palettes | Fragments, presenter notes, shader field, data plate, runtime walkthrough |
 
-Each deck has its own art direction, type voices, palette and motion grammar. The shared engine is the only common skin.
+### Additional decks
+
+- *Signals & Systems — one world, six notations* (`examples/signals/`) — a course talk whose six visual languages are the argument; Three.js wave fields and custom scene code.
+- *Aperture spatial knowledge workbench* (`examples/product/`) — the product narrative: 3D aperture cover, interactive knowledge graph, README/MAP/COMPOSE demo, pricing toggle, 2×2 map. It does not use the V3 fragment library.
+
+Each entry has its own art direction, type voices, palette and motion grammar. The shared engine is the only common skin.
 
 ### Preview
 
-| Scientific | Robotics | Product |
+| Scientific | Robotics | Product (additional) |
 | --- | --- | --- |
 | ![Scientific data plate](assets/previews/scientific-data.webp) | ![Robotics exploded hardware](assets/previews/robotics-hardware.webp) | ![Product knowledge graph](assets/previews/product-insight.webp) |
+
+| Journal (additional) | Signals (additional) |
+| --- | --- |
+| ![Journal cover](assets/previews/journal-cover.webp) | ![Signals frequency](assets/previews/signals-frequency.webp) |
 
 ## The editorial report
 
@@ -53,6 +63,8 @@ Open `http://127.0.0.1:5173` for the landing page, or go directly to:
 
 - `http://127.0.0.1:5173/examples/scientific/`
 - `http://127.0.0.1:5173/examples/robotics/`
+- `http://127.0.0.1:5173/examples/journal/`
+- `http://127.0.0.1:5173/examples/signals/`
 - `http://127.0.0.1:5173/examples/product/`
 - `http://127.0.0.1:5173/examples/editorial/`
 
@@ -60,12 +72,14 @@ Build and verify:
 
 ```bash
 npm run check         # TypeScript + skill/frontmatter/catalogue/placeholder checks
-npm run test          # Playwright smoke suite
+npm run test          # Playwright smoke suite (five decks, landing, editorial)
 npm run qa            # per-slide screenshots, overflow, console/network, interactions
 npm run audit:assets  # static asset-manifest validation across the examples
 npm run audit:visual  # browser audit of the editorial report (dev server running)
 npm run build         # static output in dist/
 ```
+
+For a WebGL deck, run `npm run perf` and `npm run audit:deck` with the dev server running. Evidence lands in `qa/perf/` and `qa/deck-audit/`; see `references/presentation-engine/performance.md` for the verdict rubric.
 
 Install as an Agent Skill:
 
@@ -77,17 +91,21 @@ npm run install:skills
 
 | Key | Action |
 | --- | --- |
-| → / Space / N | next |
-| ← / B | previous |
+| → / ↓ / Space / PageDown / Enter | next fragment, then next slide |
+| ← / ↑ / Backspace / PageUp | previous fragment, then previous slide |
+| Shift + → / Shift + ← | skip fragments and change slide |
 | Home / End | first / last |
 | G / O | overview |
-| S | speaker notes |
+| N / S | speaker notes |
 | P | presenter window |
 | F | fullscreen |
+| H | toggle HUD while presenting |
+| B | black screen |
 | T | timer |
 | ? | shortcut help |
+| Esc | exit black / close overlay |
 
-Append `?print=1` to any deck URL for a printable 16:9 sequence. Use the browser's “Save as PDF” — the export is the browser's print output, not a fabricated vector document.
+Append `?print=1` to any deck URL for a printable 16:9 sequence; fragments print in their final state. Use the browser's “Save as PDF” — the export is the browser's print output, not a fabricated vector document.
 
 ## Offline
 
@@ -102,12 +120,12 @@ npm run serve
 ```
 SKILL.md                  main skill: routing + hard rules
 skills/                   21 sub-skills
-references/               visual styles, layouts, palettes, charts, QA, visual-engine…
-design-system/            tokens, fonts, color themes, materials, grids
-engine/src/               deck runtime, transitions, charts, 3D, presenter
-examples/                 benchmark decks, a responsive editorial report, and other example entries
+references/               visual styles, layouts, palettes, charts, QA, visual-engine, presentation-engine…
+design-system/            tokens, fonts, color themes, materials, grids, backgrounds, cards
+engine/src/               deck runtime, steps, presenter, scenes, interactions, charts, 3D
+examples/                 benchmark decks, additional decks, a responsive report
 assets/previews/          WebP stills used by the landing page
-scripts/                  QA capture, interaction tests, checks, installer
+scripts/                  QA capture, interaction tests, checks, audits, installer
 tests/                    Playwright smoke suite
 docs/                     install, usage, skills, architecture, QA, credits
 ```
@@ -119,6 +137,7 @@ docs/                     install, usage, skills, architecture, QA, credits
 - A slide that has not been visually reviewed is not called done.
 - A failing check is reported as `FAIL` or `NOT_RUN`, never averaged away.
 - Every asset is used once; its source, license, sha256 hash and score are recorded in the work's manifest.
+- V3 evidence (2026-12-07): the Playwright suite passes; the performance audit is PASS for scientific, robotics, journal and signals (0 console errors, 0 failed requests, 0 mobile overflow); the deck audit is CONDITIONAL_PASS with 0 clipped text, 0 duplicate screenshots and only non-clipped glyph-bounding-box warnings. Composition, hierarchy and reading path remain human gates.
 - No commercial copyrighted assets are bundled. See [attributions](docs/attributions.md).
 
 ## Documentation
@@ -127,6 +146,7 @@ docs/                     install, usage, skills, architecture, QA, credits
 - [Usage guide](docs/usage.md)
 - [Skills index](docs/skills-index.md)
 - [Architecture](docs/architecture.md)
+- [Presentation Engine reference](references/presentation-engine/README.md)
 - [QA results](docs/qa-results.md)
 - [Licenses and attributions](docs/attributions.md)
 

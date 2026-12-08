@@ -1,5 +1,5 @@
-import { h } from '../../../engine/src';
-import type { SlideMeta } from '../../../engine/src';
+import { dataSculpture, h } from '../../../engine/src';
+import type { SceneHandle, SlideMeta } from '../../../engine/src';
 import { SITES } from '../data';
 import { coreFigure, samplingMapFigure } from '../figures';
 import { dataNote } from '../ui';
@@ -34,8 +34,24 @@ export const methods: SlideMeta = {
   kind: '方法',
   transition: 'push-left',
   notes:
-    '本页约 90 秒。不要逐条念流程；先说设计逻辑：四个站点覆盖河流—浑浊带—潮滩—口门，三个潮次解决时间变化，五个深度层解决垂向结构。\n\n点击站点可以展示演示值；强调这些数值是合成数据，方法本身才是可复用的部分。\n\n停两秒在沉积柱上：0–40 cm、5 层，这是后面垂向剖面的采样基础。',
-  factory: ({ root }) => {
+    '本页约 90 秒。不要逐条念流程；先说设计逻辑：四个站点覆盖河流—浑浊带—潮滩—口门，三个潮次解决时间变化，五个深度层解决垂向结构。\n\n点击站点可以展示演示值；强调这些数值是合成数据，方法本身才是可复用的部分。\n\n停两秒在沉积柱上：0–40 cm、5 层，这是后面垂向剖面的采样基础。\n\n右下角的三维柱状雕塑并列四个站点的丰度（合成演示值），随流程步骤逐级长高；它只帮助比较量级，不替代左侧图表。',
+  factory: (ctx) => {
+    const { root } = ctx;
+    let scene: SceneHandle | null = null;
+    const sceneHost = h(
+      'div',
+      { class: 'sci-methods__scene' },
+      h(
+        'span',
+        { class: 'sci-methods__scene-tag' },
+        'SITE ABUNDANCE / 四站点丰度 · 合成演示值',
+      ),
+      h(
+        'span',
+        { class: 'sci-methods__scene-values' },
+        SITES.map((site) => `${site.id} ${site.abundance}`).join(' · '),
+      ),
+    );
     const mapWrap = h('div', { class: 'sci-methods__map' });
     mapWrap.append(samplingMapFigure());
 
@@ -134,10 +150,15 @@ export const methods: SlideMeta = {
           h(
             'ol',
             { class: 'sci-steps' },
-            ...STEPS.map((step) =>
+            ...STEPS.map((step, index) =>
               h(
                 'li',
-                { class: 'sci-step' },
+                {
+                  class: 'sci-step',
+                  'data-step': String(index + 1),
+                  'data-step-anim': 'up',
+                  'data-step-delay': String(index * 30),
+                },
                 h('span', { class: 'sci-step__num' }, step.num),
                 h(
                   'div',
@@ -176,9 +197,33 @@ export const methods: SlideMeta = {
             h('br'),
             '用四个站点替代一条长时间序列。',
           ),
+          sceneHost,
           ),
         ),
       ),
     );
+
+    scene = dataSculpture(ctx, sceneHost, {
+      values: SITES.map((site) => site.abundance),
+      palette: SITES.map((site) => site.color),
+      ariaLabel: '四个站点微塑料丰度的三维柱状示意，数值为合成演示数据',
+    });
+    scene.setProgress(0);
+
+    return {
+      enter: () => {
+        if (!ctx.reducedMotion) scene?.setActive(true);
+      },
+      step: (step) => {
+        scene?.setProgress(step / STEPS.length);
+      },
+      leave: () => {
+        scene?.setActive(false);
+      },
+      dispose: () => {
+        scene?.dispose();
+        scene = null;
+      },
+    };
   },
 };

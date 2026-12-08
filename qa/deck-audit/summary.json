@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-07T14:44:00.187Z",
+  "base": "http://127.0.0.1:5173",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-07T14:43:24.317Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "reducedMotion": "reduce"
+  },
+  "decks": [
+    {
+      "deck": "scientific",
+      "verdict": "CONDITIONAL_PASS",
+      "slides": 11,
+      "distinctBackgrounds": 13,
+      "duplicateHashes": 0,
+      "clippedText": 0,
+      "softOverflow": 44,
+      "zeroOpacity": 0,
+      "errors": 0
+    },
+    {
+      "deck": "robotics",
+      "verdict": "CONDITIONAL_PASS",
+      "slides": 11,
+      "distinctBackgrounds": 26,
+      "duplicateHashes": 0,
+      "clippedText": 0,
+      "softOverflow": 31,
+      "zeroOpacity": 0,
+      "errors": 0
+    },
+    {
+      "deck": "journal",
+      "verdict": "CONDITIONAL_PASS",
+      "slides": 10,
+      "distinctBackgrounds": 43,
+      "duplicateHashes": 0,
+      "clippedText": 0,
+      "softOverflow": 2,
+      "zeroOpacity": 0,
+      "errors": 0
+    },
+    {
+      "deck": "signals",
+      "verdict": "CONDITIONAL_PASS",
+      "slides": 8,
+      "distinctBackgrounds": 31,
+      "duplicateHashes": 0,
+      "clippedText": 0,
+      "softOverflow": 9,
+      "zeroOpacity": 0,
+      "errors": 0
+    }
+  ],
+  "verdict": "CONDITIONAL_PASS"
+}

@@ -4,6 +4,7 @@ import {
   axisStyle,
   chartTokens,
   createChart,
+  revealAnswer,
   tooltipStyle,
 } from '../../../engine/src';
 import type { EChartsCoreOption } from 'echarts/core';
@@ -138,7 +139,7 @@ export const control: SlideMeta = {
   kind: 'PID 交互',
   transition: 'fade',
   notes:
-    '本页约 120 秒。让观众调 Kp 与 Kd，观察超调、上升时间与稳定时间的变化。\n\n强调这是二阶近似模型，只用于展示参数趋势，不是实际底盘辨识结果。\n\n最后回到工程判断：不是追求最快，而是追求可预测、可恢复。',
+    '本页约 120 秒。让观众调 Kp 与 Kd，观察超调、上升时间与稳定时间的变化。\n\n强调这是二阶近似模型，只用于展示参数趋势，不是实际底盘辨识结果。\n\n最后回到工程判断：不是追求最快，而是追求可预测、可恢复。用面板底部的“轮速反馈中断”问题收尾：控制环负责平稳，安全链负责兜底。',
   factory: (ctx) => {
     const { root } = ctx;
     const tokens = chartTokens(root);
@@ -246,6 +247,25 @@ export const control: SlideMeta = {
       render();
     });
 
+    const failure = revealAnswer({
+      prompt: '轮速反馈中断，PID 还能稳住吗？',
+      hint: 'FAILURE QUESTION / 先想反馈从哪里来',
+      answer: h(
+        'div',
+        { class: 'rb-control__answer' },
+        h(
+          'p',
+          null,
+          '不能。速度环依赖编码器轮速反馈；反馈断流时，PID 输出变成开环推测，数值上仍在计算，物理上已不可信。',
+        ),
+        h(
+          'p',
+          null,
+          '系统先降速跛行，再由独立安全链接管停车：控制环负责平稳，安全链负责兜底。',
+        ),
+      ),
+    });
+
     root.append(
       h(
         'div',
@@ -336,6 +356,7 @@ export const control: SlideMeta = {
               h('div', { class: 'rb-control__metric' }, h('span', null, 'SETTLING'), settleOut),
               h('div', { class: 'rb-control__metric' }, h('span', null, 'STEADY ERROR'), steadyOut),
             ),
+            failure.el,
             note('响应由二阶模型实时计算；参数范围与指标仅用于演示控制直觉。'),
           ),
         ),

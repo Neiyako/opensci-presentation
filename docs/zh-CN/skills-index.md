@@ -75,8 +75,21 @@ OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责�
 | `references/frontend-engineering/` | 运行时、性能/离线、无障碍 |
 | `references/visual-assets/` | 来源、许可、署名 |
 | `references/visual-engine/` | 编辑视觉引擎契约：产物模式、背景/字体系统、卡片语法、素材策展、审计挂载点 |
+| `references/presentation-engine/` | V3 运行时契约：分步、演讲者、交互组件、Three.js 场景、V3 背景/容器、性能预算与审计判定 |
 
-有八个技能直接落实该引擎：`presentation-director`（模式选择与发布门禁）、`art-direction`（视觉风格档案）、`design-language`（背景与字体系统）、`typography`（5–15 种角色与字色系统）、`style-atlas`（风格族与轮换）、`layout-engine`（卡片语法与差异）、`visual-assets`（清单、评分、唯一性）与 `visual-qa`（审计与浏览器证据）。
+有八个技能直接落实视觉引擎：`presentation-director`（模式选择与发布门禁）、`art-direction`（视觉风格档案）、`design-language`（背景与字体系统）、`typography`（5–15 种角色与字色系统）、`style-atlas`（风格族与轮换）、`layout-engine`（卡片语法与差异）、`visual-assets`（清单、评分、唯一性）与 `visual-qa`（审计与浏览器证据）。
+
+V3 演示运行时映射到以下技能：
+
+| 模块 | 技能 | 参考 |
+| --- | --- | --- |
+| `deck.ts` 舞台、导航、打印 | `presentation-director`、`presentation-navigation` | `presentation-engine/presentation.md` |
+| `steps.ts` 分步、跳过、`lifecycle.step` | `motion-design` | `presentation-engine/fragments.md` |
+| `presenter.ts` 第二窗口协议 | `presentation-navigation` | `presentation-engine/presentation.md` |
+| `interact.ts` 组件与状态 | `interaction-design`、`accessibility` | `presentation-engine/interactions.md` |
+| `scenes.ts` / `three.ts` WebGL | `three-dimensional` | `presentation-engine/scenes.md` |
+| 背景、容器、布局 | `design-language`、`layout-engine` | `presentation-engine/backgrounds.md`、`containers.md` |
+| `qa.mjs`、`perf-audit`、`deck-audit` | `frontend-engineering`、`visual-qa` | `presentation-engine/performance.md` |
 
 ## 路由示例
 
@@ -87,6 +100,11 @@ OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责�
 | 「这页太空了」 | layout-engine → color-design（色场）→ 必要时 visual-assets |
 | 「图表看着不诚实」 | scientific-visualization（完整性）→ layout-engine |
 | 「加一个能点的图谱」 | interaction-design → diagram-engineering → accessibility → visual-qa |
+| 「按步骤讲，别一上来全亮」 | motion-design（`presentation-engine/fragments.md`）→ layout-engine → visual-qa |
+| 「现场双屏：备注、计时、黑屏」 | presentation-navigation（`presentation-engine/presentation.md`）→ accessibility |
+| 「这个 3D 场景到底证明了什么」 | three-dimensional（`presentation-engine/scenes.md`）→ scientific-visualization |
+| 「交互能不能只用键盘」 | accessibility（`presentation-engine/interactions.md`）→ visual-qa |
+| 「WebGL 会不会卡」 | frontend-engineering（`presentation-engine/performance.md`）→ visual-qa |
 | 「答辩现场没网」 | deployment-delivery → frontend-engineering（离线）→ visual-qa |
 | 「这套 deck 一股 AI 味」 | art-direction（反模板）→ typography/color → design-language |
 | 「每一章换一种风格，但整体要统一」 | style-atlas（脊柱+幕次+转场）→ design-language（token）→ art-direction（反模板） |

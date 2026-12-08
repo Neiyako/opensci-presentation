@@ -45,16 +45,33 @@ const resetBtn = h(
 
 const counterEl = h('div', { class: 'presenter__counter' }, '— / —');
 const chapterEl = h('div', { class: 'presenter__chapter' }, 'OPENSCI PRESENTER');
+const stepEl = h('div', { class: 'presenter__step' }, 'STEP —/—');
 const titleEl = h('h2', { class: 'presenter__slide-title' }, '等待演示开始');
+const screenEl = h('div', { class: 'presenter__screen' }, 'SCREEN · LIVE');
 const notesEl = h('div', { class: 'presenter__notes' }, '请从演示窗口按 P 打开演讲者窗口。');
 const nextTitleEl = h('div', { class: 'presenter__next-title' }, '—');
 const nextNotesEl = h('div', { class: 'presenter__next-notes' }, '');
+const clockEl = h('div', { class: 'presenter__clock' }, '--:--');
+const progressEl = h('span', { class: 'presenter__progress' });
+const progressBar = h('div', { class: 'presenter__progress-track' }, progressEl);
+const blackBtn = h(
+  'button',
+  {
+    class: 'presenter__btn',
+    type: 'button',
+    'aria-pressed': 'false',
+    onclick: () => send('black'),
+  },
+  icon('black', 15),
+  ' 黑屏',
+);
 
 type CommandName =
-  | 'next'
-  | 'prev'
+  | 'advance'
+  | 'retreat'
   | 'first'
   | 'last'
+  | 'black'
   | 'timer:start'
   | 'timer:pause'
   | 'timer:reset';
@@ -75,8 +92,8 @@ const nav = h(
   'div',
   { class: 'presenter__nav-group' },
   makeNav('first', '第一页', 'first'),
-  makeNav('prev', '上一页', 'prev'),
-  makeNav('next', '下一页', 'next'),
+  makeNav('prev', '上一步', 'retreat'),
+  makeNav('next', '下一步', 'advance'),
   makeNav('last', '最后一页', 'last'),
 );
 
@@ -98,7 +115,7 @@ app.append(
       h('span', { class: 'presenter__sep' }, '/'),
       h('span', null, 'PRESENTER'),
     ),
-    status,
+    h('div', { class: 'presenter__head-right' }, clockEl, status),
   ),
   h(
     'div',
@@ -110,10 +127,12 @@ app.append(
         'div',
         { class: 'presenter__meta' },
         counterEl,
+        stepEl,
         chapterEl,
         h('span', { class: 'presenter__deck-title' }, deckTitle),
       ),
       titleEl,
+      h('div', { class: 'presenter__screen-row' }, screenEl, progressBar),
       notesEl,
     ),
     h(
@@ -125,7 +144,7 @@ app.append(
         h('span', { class: 'presenter__label' }, 'ELAPSED / 演讲计时'),
         timerEl,
         timerState,
-        h('div', { class: 'presenter__timer-actions' }, startBtn, resetBtn),
+        h('div', { class: 'presenter__timer-actions' }, startBtn, resetBtn, blackBtn),
       ),
       h(
         'div',
@@ -141,7 +160,7 @@ app.append(
   h(
     'footer',
     { class: 'presenter__foot' },
-    h('span', null, '方向键 / Space 翻页 · T 计时 · R 重置'),
+    h('span', null, '方向键 / Space 步进翻页 · T 计时 · R 重置 · B 黑屏'),
     h('span', null, '此窗口保持置顶更便于现场使用'),
   ),
 );
@@ -175,6 +194,15 @@ function render(): void {
   titleEl.textContent = state.slideTitle;
   nextTitleEl.textContent = state.nextTitle;
   nextNotesEl.textContent = state.nextNotes;
+  stepEl.textContent =
+    state.steps > 0 ? `STEP ${state.step}/${state.steps}` : 'STEP —';
+  stepEl.classList.toggle('is-active', state.steps > 0 && state.step > 0);
+  screenEl.textContent = state.black ? 'SCREEN · BLACK' : 'SCREEN · LIVE';
+  screenEl.classList.toggle('is-black', state.black);
+  progressEl.style.width = `${(state.index + 1) / state.total * 100}%`;
+  blackBtn.setAttribute('aria-pressed', String(state.black));
+  blackBtn.classList.toggle('is-active', state.black);
+  clockEl.textContent = state.clock;
 
   const blocks = state.notes.trim()
     ? state.notes.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean)
@@ -204,8 +232,14 @@ function render(): void {
   );
 }
 
+function clockNow(): string {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
 setInterval(() => {
   timerEl.textContent = formatTime(displayedElapsed());
+  if (!state) clockEl.textContent = clockNow();
 }, 250);
 
 window.setTimeout(() => {
@@ -222,14 +256,16 @@ window.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase();
   if (key === ' ' || key === 'arrowright' || key === 'pagedown') {
     event.preventDefault();
-    send('next');
+    send('advance');
   } else if (key === 'arrowleft' || key === 'arrowup' || key === 'pageup') {
     event.preventDefault();
-    send('prev');
+    send('retreat');
   } else if (key === 'home') {
     send('first');
   } else if (key === 'end') {
     send('last');
+  } else if (key === 'b') {
+    send('black');
   } else if (key === 't') {
     send(state?.running ? 'timer:pause' : 'timer:start');
   } else if (key === 'r') {

@@ -25,5 +25,57 @@ export {
 export { createChart, chartTokens, axisStyle, tooltipStyle, echarts } from './charts';
 export type { ChartTokens, ChartInstance } from './charts';
 export { renderMath, mathBlock } from './math';
+export {
+  collectSteps,
+  prepareSteps,
+  revealStep,
+  hideStep,
+  revealAllSteps,
+} from './steps';
 export { createStage, webglAvailable } from './three';
 export type { Stage, StageOptions } from './three';
+export {
+  particleField,
+  shaderBackground,
+  wireObject,
+  dataSculpture,
+  dotSphere,
+  networkField,
+} from './scenes';
+export type {
+  SceneOptions,
+  SceneHandle,
+  ParticleFieldOptions,
+  WireOptions,
+  DataSculptureOptions,
+  DotSphereOptions,
+  NetworkNode,
+  NetworkEdge,
+} from './scenes';
+export {
+  tabs,
+  disclosure,
+  revealAnswer,
+  rangeControl,
+  compareSlider,
+  hotspots,
+  lightbox,
+  stepper,
+  timeline,
+} from './interact';
+export type {
+  TabItem,
+  TabsOptions,
+  TabsApi,
+  RevealApi,
+  RangeOptions,
+  RangeApi,
+  CompareOptions,
+  Hotspot,
+  LightboxApi,
+  StepItem,
+  StepperOptions,
+  StepperApi,
+  TimelineItem,
+  TimelineOptions,
+} from './interact';

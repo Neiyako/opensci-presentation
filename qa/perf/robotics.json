@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:5173/examples/robotics/",
   "environment": {
     "baseUrl": "http://127.0.0.1:5173",
-    "generatedAt": "2026-12-07T14:43:24.316Z",
+    "generatedAt": "2026-12-08T15:29:53.548Z",
     "headless": true,
     "chromium": "159.0.8154.6",
     "platform": "darwin arm64",
@@ -17,7 +17,7 @@
     },
     "gpuNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
   },
-  "generatedAt": "2026-12-07T14:44:05.911Z",
+  "generatedAt": "2026-12-08T15:30:46.618Z",
   "rubric": {
     "readyBudgetMs": 6000,
     "switchBudgetMs": 1200,
@@ -25,8 +25,8 @@
     "fpsAdvisory": ">=30 PASS, 15–30 note, <15 warn; never changes the verdict"
   },
   "raw": {
-    "readyMs": 871,
-    "slideCount": 11,
+    "readyMs": 1235,
+    "slideCount": 12,
     "slides": [
       {
         "id": "cover",
@@ -57,6 +57,10 @@
         "title": "先知道自己在哪，再决定往哪走"
       },
       {
+        "id": "planning",
+        "title": "把可通行变成可执行"
+      },
+      {
         "id": "control",
         "title": "把速度指令变成稳定运动"
       },
@@ -77,126 +81,166 @@
       {
         "index": 1,
         "id": "mission",
-        "ms": 597.4
+        "ms": 791.3
       },
       {
         "index": 2,
         "id": "architecture",
-        "ms": 813.2
+        "ms": 881.7
       },
       {
         "index": 3,
         "id": "hardware",
-        "ms": 1230.8
+        "ms": 772.3
       },
       {
         "index": 4,
         "id": "sensors",
-        "ms": 714.6
+        "ms": 727.8
       },
       {
         "index": 5,
         "id": "perception",
-        "ms": 550.3
+        "ms": 743.8
       },
       {
         "index": 6,
         "id": "slam",
-        "ms": 706.1
+        "ms": 895.7
       },
       {
         "index": 7,
-        "id": "control",
-        "ms": 598.8
+        "id": "planning",
+        "ms": 802.9
       },
       {
         "index": 8,
-        "id": "timing",
-        "ms": 726.8
+        "id": "control",
+        "ms": 644
       },
       {
         "index": 9,
-        "id": "validation",
-        "ms": 575.6
+        "id": "timing",
+        "ms": 710.4
       },
       {
         "index": 10,
+        "id": "validation",
+        "ms": 874.9
+      },
+      {
+        "index": 11,
         "id": "roadmap",
-        "ms": 832.7
+        "ms": 854.1
       },
       {
         "index": 0,
         "id": "cover",
-        "ms": 45.5
+        "ms": 61.2
       }
     ],
-    "switchMedianMs": 706.1,
-    "switchMaxMs": 1230.8,
+    "switchMedianMs": 781.8,
+    "switchMaxMs": 895.7,
     "fpsSamples": [
+      {
+        "index": 1,
+        "id": "mission",
+        "frames": 71,
+        "elapsedMs": 1503.2,
+        "fps": 47.2
+      },
       {
         "index": 2,
         "id": "architecture",
         "frames": 91,
-        "elapsedMs": 1504.7,
-        "fps": 60.5
+        "elapsedMs": 1509,
+        "fps": 60.3
       },
       {
         "index": 3,
         "id": "hardware",
-        "frames": 88,
-        "elapsedMs": 1503.4,
-        "fps": 58.5
+        "frames": 46,
+        "elapsedMs": 1517.5,
+        "fps": 30.3
+      },
+      {
+        "index": 4,
+        "id": "sensors",
+        "frames": 91,
+        "elapsedMs": 1506.1,
+        "fps": 60.4
       },
       {
         "index": 5,
         "id": "perception",
-        "frames": 92,
-        "elapsedMs": 1507.7,
-        "fps": 61
+        "frames": 91,
+        "elapsedMs": 1509.8,
+        "fps": 60.3
       },
       {
         "index": 6,
         "id": "slam",
-        "frames": 91,
-        "elapsedMs": 1504.2,
-        "fps": 60.5
+        "frames": 64,
+        "elapsedMs": 1521,
+        "fps": 42.1
       },
       {
         "index": 7,
-        "id": "control",
+        "id": "planning",
         "frames": 91,
-        "elapsedMs": 1510.4,
+        "elapsedMs": 1511.8,
         "fps": 60.2
       },
       {
+        "index": 8,
+        "id": "control",
+        "frames": 84,
+        "elapsedMs": 1506.9,
+        "fps": 55.7
+      },
+      {
         "index": 9,
+        "id": "timing",
+        "frames": 90,
+        "elapsedMs": 1507.1,
+        "fps": 59.7
+      },
+      {
+        "index": 10,
         "id": "validation",
         "frames": 91,
-        "elapsedMs": 1510.6,
-        "fps": 60.2
+        "elapsedMs": 1508,
+        "fps": 60.3
+      },
+      {
+        "index": 11,
+        "id": "roadmap",
+        "frames": 91,
+        "elapsedMs": 1503.4,
+        "fps": 60.5
       },
       {
         "index": 0,
         "id": "cover",
-        "frames": 90,
-        "elapsedMs": 1502.2,
-        "fps": 59.9
+        "frames": 58,
+        "elapsedMs": 1524.4,
+        "fps": 38
       }
     ],
-    "fpsMedian": 60.2,
+    "fpsMedian": 60,
     "webglContexts": 12,
     "memory": {
       "before": {
-        "usedJSHeapSize": 31529133,
-        "totalJSHeapSize": 38567309,
+        "usedJSHeapSize": 33492032,
+        "totalJSHeapSize": 42915228,
         "jsHeapSizeLimit": 4395630592
       },
       "after": {
-        "usedJSHeapSize": 41063494,
-        "totalJSHeapSize": 49295310,
+        "usedJSHeapSize": 49585610,
+        "totalJSHeapSize": 63699462,
         "jsHeapSizeLimit": 4395630592
       },
-      "usedDeltaBytes": 9534361
+      "usedDeltaBytes": 16093578
     },
     "consoleErrors": [],
     "failedRequests": [],

@@ -106,7 +106,7 @@ export const PHASES: Phase[] = [
     label: '涨潮',
     english: 'Flood tide',
     color: '#0d5c50',
-    note: '向陆输运增强，峰值下移至 10 cm 附近。',
+    note: '向陆输运增强，峰值下移至 15 cm 附近。',
   },
   {
     id: 'ebb',

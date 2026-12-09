@@ -1,20 +1,34 @@
 # QA Results
 
-Recorded 2026-12-06; editorial report audit added 2026-12-07; V3 engine, deck audit and performance evidence added 2026-12-08. This file summarizes evidence produced by `npm run qa`, `npm run test`, `npm run audit:deck`, `npm run perf`, `check-assets` and `audit-visual`; raw deck captures stay in `qa/` (git-ignored), JSON verdicts and visual audit evidence are written under `qa/deck-audit/`, `qa/perf/` and `qa/visual/`.
+Last full run: 2026-12-09, covering the release-polish build (bilingual landing, gallery, motion sampler, SEO files, deployment checks). Raw captures stay in `qa/` (git-ignored); JSON verdicts and audit evidence live under `qa/deck-audit/`, `qa/perf/`, `qa/visual/` and `qa/release-audit/`.
 
 ## Verdict
 
-**PASS** — with the limitations listed below. The four WebGL decks additionally carry a recorded `CONDITIONAL_PASS` from `deck-audit` for non-clipped glyph overflow (see “Deck audit”).
+**PASS** — with the limitations listed below. The five audited decks carry a recorded `CONDITIONAL_PASS` from `deck-audit` for non-clipped soft text overflow (see “Deck audit”).
+
+### Release gate (2026-12-09)
+
+| Command | Result |
+| --- | --- |
+| `npm run check` | PASS — TypeScript, project structure, 17 SEO checks, 2 asset manifests, style-atlas integrity, ACQAS self-test 14/14 |
+| `npm run test` | PASS — 24/24 Playwright tests |
+| `npm run qa` | PASS — 6 decks, 62 slides, 0 console errors, 0 failed requests, 0 content overflow |
+| `npm run audit:assets` | PASS |
+| `npm run build` | PASS — static output in `dist/` |
+| `node scripts/check-links.mjs` | PASS — 13 built pages, 407 local links, 10 sitemap URLs, 0 development hosts |
+
+## Deck QA
 
 | Deck | Slides | Console errors | Failed requests | Content outside canvas | Clipped content | Fonts |
 | --- | --- | --- | --- | --- | --- | --- |
 | Scientific | 11 | 0 | 0 | 0 | 0 | loaded |
-| Robotics | 11 | 0 | 0 | 0 | 0 | loaded |
+| Robotics | 12 | 0 | 0 | 0 | 0 | loaded |
+| East China | 10 | 0 | 0 | 0 | 0 | loaded |
 | Product | 11 | 0 | 0 | 0 | 0 | loaded |
 | Journal | 10 | 0 | 0 | 0 | 0 | loaded |
 | Signals | 8 | 0 | 0 | 0 | 0 | loaded |
 
-Method: Playwright Chromium, viewport 1600×900, `reducedMotion: 'reduce'`, each slide navigated through the deck API, screenshot taken after the transition settled. The runtime checked every text, image, chart, button and panel against the 1600×900 canvas and every `overflow: hidden` container for clipped content. 51 slides across 5 decks.
+Method: Playwright Chromium, viewport 1600×900, `reducedMotion: 'reduce'`, each slide navigated through the deck API, screenshot taken after the transition settled. The runtime checked every text, image, chart, button and panel against the 1600×900 canvas and every `overflow: hidden` container for clipped content. 62 slides across 6 decks.
 
 ## Interactions
 
@@ -37,22 +51,52 @@ Method: Playwright Chromium, viewport 1600×900, `reducedMotion: 'reduce'`, each
 | All | Overview opens | yes |
 | All | Notes open | yes |
 
-Navigation, steps/fragments (Space/Shift/End/Home), black screen, speaker notes, overview thumbnails, presenter sync and the WebGL fallback path are covered by the Playwright smoke suite (**18 tests passing** on 2026-12-08; journal steps, journal presenter, journal overview and fallback each have dedicated cases).
+Navigation, fragments (Space/Shift/End/Home), black screen, speaker notes, overview thumbnails, presenter sync, the WebGL fallback, the engine sampler, the English landing page and the mobile menu are covered by the Playwright suite (**24 tests passing** on 2026-12-09).
 
 ## Deck audit
 
-`npm run audit:deck` (dev server running) captures every slide of the four WebGL decks, hashes screenshots, counts distinct backgrounds and flags text-box overflow and zero-opacity content. Recorded 2026-12-07:
+`npm run audit:deck` (dev server running) captures every slide of the five WebGL decks, hashes screenshots, counts distinct backgrounds and flags text-box overflow and zero-opacity content. Latest evidence: 2026-12-08–09.
 
-- All four decks `CONDITIONAL_PASS`: 0 duplicate screenshots, 0 clipped text, 0 zero-opacity elements, 0 console errors.
-- Conditional reasons: non-clipped glyph-bounding-box overflow — scientific 44, robotics 31, journal 2, signals 9 warnings, typically 3–19 px of line-box bleed on numerals and display type. Contact-sheet review found no content collision; the warnings stay visible in the evidence rather than being suppressed.
+- All five decks `CONDITIONAL_PASS`: 0 duplicate screenshots, 0 clipped text, 0 zero-opacity elements, 0 console errors.
+- Conditional reasons: non-clipped glyph-bounding-box overflow — scientific 44, robotics 50, east-climate 18, signals 9, journal 2 warnings, typically a few pixels of line-box bleed on numerals and display type. Contact-sheet review found no content collision; the warnings stay visible in the evidence rather than being suppressed.
 
 Evidence: `qa/deck-audit/<deck>.json`, per-slide captures under `qa/deck-audit/<deck>/` (git-ignored).
 
 ## Performance
 
-`npm run perf` (dev server running) records ready time, `go()` latency, FPS, WebGL contexts, heap delta and mobile overflow. Recorded 2026-12-07 on Chromium 159 headless (darwin arm64): all four WebGL decks `PASS` — ready 364–1381 ms, median switch 597–795 ms, FPS advisory 56.7–60.6, 0 console errors, 0 failed requests, 0 px mobile overflow. Full table and rubric: `references/presentation-engine/performance.md`.
+`npm run perf` (dev server running) records ready time, `go()` latency, FPS, WebGL contexts, heap delta and mobile overflow. Latest run on Chromium 159 headless (darwin arm64):
 
-Evidence: `qa/perf/<deck>.json`, `qa/perf/summary.json`.
+| Deck | Verdict | Ready ms | Median switch ms | FPS (advisory) | WebGL contexts |
+| --- | --- | --- | --- | --- | --- |
+| scientific | PASS | 340 | 715.3 | 60.4 | 3 |
+| robotics | PASS | 1235 | 781.8 | 60.0 | 12 |
+| journal | PASS | 1261 | 775.9 | 39.6 | 12 |
+| signals | PASS | 527 | 596.8 | 60.8 | 8 |
+| east-climate | PASS | 272 | 818.7 | 38.0 | 0 |
+
+All five: 0 console errors, 0 failed requests, 0 px mobile overflow. FPS is advisory under headless SwiftShader. Full table and rubric: `references/presentation-engine/performance.md`. Evidence: `qa/perf/<deck>.json`, `qa/perf/summary.json`.
+
+## Production build audit
+
+The built site was served from `dist/` on `127.0.0.1:4173` and every public route was loaded at 1440×1000 and 390×844 with `reducedMotion: 'reduce'`:
+
+- 22 route/viewport runs (11 routes × 2 viewports), all HTTP 200.
+- 0 console errors, 0 page errors, 0 failed requests, 0 horizontal overflow.
+- Routes: `/`, `/en/`, `/gallery.html`, all seven examples (`scientific`, `robotics`, `product`, `journal`, `signals`, `editorial`, `east-climate`) and `/404.html`.
+- Titles are unique per page; the built pages are 13 HTML files (including `presenter.html`), the sitemap lists the 10 indexable URLs.
+- Screenshots: `qa/release-audit/prod/*.png` (desktop, mobile, full-page landing and gallery). Landing, English landing, gallery, editorial, robotics and climate screenshots were reviewed visually.
+
+The `404.html` file returns 200 when requested directly as a static file; mapping unknown paths to it is a server concern. The nginx configuration change is applied during deployment (see the release report).
+
+## SEO and metadata
+
+`npm run check` includes `scripts/check-seo.mjs`, which validates the source pages before build:
+
+- 10 indexable pages with unique `<title>` and meta description, absolute canonical URLs and Open Graph/Twitter cards.
+- `/` and `/en/` declare reciprocal `hreflang` (`zh-CN`, `en`, `x-default`).
+- JSON-LD `@graph` on both landing pages (Organization, WebSite, SoftwareApplication), `CollectionPage` on the gallery, `CreativeWork` on each example.
+- `robots.txt`, `sitemap.xml` (10 canonical URLs), `manifest.webmanifest`, branded `404.html`, 1200×630 OG image and favicon set exist in `public/` and in `dist/`.
+- No canonical or asset attribute points at a development host; `scripts/check-links.mjs` confirms 407 local links resolve after build.
 
 ## Decorative bleed
 
@@ -74,18 +118,16 @@ This distinction is encoded in `scripts/qa.mjs`: raw scroll extents are reported
 
 - `npm run build` passes.
 - `dist/` served by `scripts/serve.mjs`; all requests stayed on `127.0.0.1`.
-- 0 external requests, 0 console errors while loading the landing page and all decks.
+- 0 external requests, 0 console errors while loading the landing pages, gallery and all decks.
 - Fonts, preview images, charts and 3D bundles are local.
 
 ## Landing page
 
-- 22 skills listed; 9 specification figures; preview tabs switch.
-- No horizontal overflow at 1600, 1280, 820 and 390 px.
-- 0 console errors; screenshots at desktop and mobile reviewed.
-- `audit-visual` was also pointed at the landing page with `--warn-only`. Its report (`qa/visual/landing/audit.json`) is `FAIL`, but almost all gates are the Editorial Visual Engine *report/deck* contract (`data-artifact`, `[data-bg-system]`, `[data-card]`, `data-asset-id`, 16 px body floor) which a marketing page does not declare; the landing page is not a report or a deck, so those gates are **not applicable**, not product defects. Two observations were real and are recorded as such:
-  - `PLATE 03 / PRODUCT` was 2.48:1 against the paper background — genuine low-contrast label. Fixed 2026-12-08 (`src/landing/landing.css`, `#7a5310`, 5.5:1).
-  - 51/61 sampled text nodes below 16 px — these are mono stamps, kickers and captions (10–15.5 px) by design; only `.section-head__desc` (15.5 px, 4.75:1) sits in body-text territory and remains at its designed size.
-- `qa/visual/landing-smoke/` is a stale run against a server that was not up (`ERR_CONNECTION_REFUSED`); treat it as NOT_RUN, not as evidence.
+- Editorial landing at `/` and `/en/`: hero, case index, engine sampler, skills, evidence, start and footer.
+- The motion sampler starts only when visible, pauses off-screen, exposes a pause control and a quality-tier select, and reports its state; reduced-motion loads the static frame.
+- No horizontal overflow at 1440 and 390 px on either language page; the English headline and hand annotation have dedicated responsive rules.
+- The older `audit-visual` landing run predates the redesigned landing page and its report (`qa/visual/landing/audit.json`) is **NOT_RUN** for the current design; the editorial report audit below remains valid.
+- The former low-contrast `PLATE 03 / PRODUCT` label was fixed on 2026-12-08 (`src/landing/landing.css`, `#7a5310`, 5.5:1).
 
 ## Editorial report audit
 
@@ -99,9 +141,21 @@ node scripts/audit-visual.mjs --url <dev-server>/examples/editorial/ --name edit
 - `check-assets` — PASS: 1 manifest, 6 items, 12 checks (fields, files, sha256, unique hashes/sourceUrls/ids, scores ≥80 with relevance ≥24, licenses, one unique usage each, 6 references).
 - `audit-visual` — PASS at 1440×1000 and 390×844: 11 faces, 3 background systems, 5 font-color systems, 10 cards, 6 image usages, 0 duplicate hashes/URLs, 0 horizontal overflow, 0 console errors.
 - Extra viewport gate: 1440/1100/720/390 px all 0 horizontal overflow, 10 cards, 0 duplicate width×height pairs; timeline ArrowRight selects 1843 and updates the panel.
-- `npm run check` 67/67 checks, `npm run test` 18/18 tests, `npm run build` emits `dist/examples/editorial/index.html`.
+- `npm run build` emits `dist/examples/editorial/index.html`.
 
-Evidence: `qa/visual/editorial/audit.json`, `qa/visual/editorial/desktop-full.png`, `qa/visual/editorial/desktop-hero.png`, `qa/visual/editorial/desktop-mid.png`, `qa/visual/editorial/desktop-footer.png`, `qa/visual/editorial/desktop-timeline.png`, `qa/visual/editorial/mobile-full.png`, `qa/visual/editorial/mobile-timeline.png`, plus the contact sheets `qa/visual/editorial/contact-desktop.jpg`, `contact-full.jpg` and `contact-mobile.jpg`.
+Evidence: `qa/visual/editorial/audit.json`, desktop/mobile captures and contact sheets under `qa/visual/editorial/`.
+
+## ACQAS evidence
+
+`acqas selftest` passes 14/14. The pressure-test harness rebuilds briefs for scientific, robotics and east-climate and sends them through the ACQAS gate:
+
+| Work | Deck audit | Motion | Interaction / presenter / fragments | Performance | Gate |
+| --- | --- | --- | --- | --- | --- |
+| scientific | CONDITIONAL_PASS, 11 slides, 0 clipped, 0 duplicates | PASS, idle/step/interaction deltas, pause + reduced motion | 28 / 5 / 13 checks PASS (12 keyboard activations) | PASS, 3 WebGL contexts | PASSED WITH LIMITATIONS |
+| robotics | CONDITIONAL_PASS, 12 slides, 0 clipped, 0 duplicates | PASS, ambient + pause + teardown | 49 checks: 47 PASS, 2 CONDITIONAL_PASS (default-state controls) / 5 / 13 PASS | PASS, 12 WebGL contexts | BLOCKED (R003) |
+| east-climate | CONDITIONAL_PASS, 10 slides, 8/8 fonts, 33 cards, 0 duplicates | PASS after binding CSS drift to `[data-motion="off"]` | 2 checks: 1 PASS, 1 NOT_APPLICABLE (no data controls promised) / 5 / 16 PASS | PASS, 0 WebGL | PASSED WITH LIMITATIONS |
+
+The manifests are marked `simulated-pressure-test` and live under `qa/acqas/pressure-test/`. Robotics is **BLOCKED** because R003's 3D perception/SLAM/planning requirement is unmet (Canvas2D); the harness keeps the requirement rather than rewording it. Open audit gaps remain tracked in `references/acqas/audit-2026-12.md`.
 
 ## Limitations / not run
 
@@ -109,11 +163,13 @@ Evidence: `qa/visual/editorial/audit.json`, `qa/visual/editorial/desktop-full.pn
 | --- | --- |
 | Firefox / Safari rendering | NOT RUN |
 | Dual-display presenter flow with a real projector | NOT RUN (window and BroadcastChannel wiring exist; page loads) |
-| Automated overlap/occlusion detection | NOT RUN — overlap was checked by reviewing every slide screenshot/contact sheet |
+| Automated overlap/occlusion detection | NOT RUN — overlap was checked by reviewing slide screenshots/contact sheets |
 | CJK font identity across OSes | CONDITIONAL — Latin faces are bundled; CJK uses system fallbacks |
 | Print fidelity in real Chrome/Safari print dialogs | CONDITIONAL — Playwright PDF was verified; dialog margins/settings vary |
 | Performance on low-end hardware | NOT RUN — no throttled CPU benchmark recorded; FPS is advisory under headless SwiftShader |
 | Screen-reader pass | NOT RUN — keyboard/focus/ARIA reviewed in source and tests, no assistive-technology session |
+| Live-domain verification after deployment | Recorded separately in the release report; not part of the local PASS above |
+| External link availability | NOT RUN — local link integrity is covered, third-party URLs are not polled by the gate |
 
 ## Reproduce
 
@@ -126,6 +182,7 @@ npm run perf               # needs dev server; WebGL decks
 node scripts/check-assets.mjs --work examples/editorial
 node scripts/audit-visual.mjs --url <dev-server>/examples/editorial/ --name editorial --require-manifest examples/editorial/assets.manifest.json
 npm run build
+node scripts/check-links.mjs
 ```
 
 Evidence:
@@ -137,3 +194,5 @@ Evidence:
 - `qa/verdict.json`
 - `qa/deck-audit/<deck>.json`
 - `qa/perf/<deck>.json`
+- `qa/visual/editorial/audit.json`
+- `qa/release-audit/prod/*.png`

@@ -111,7 +111,7 @@ export const perception: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '05 / PERCEPTION PIPELINE'),
+            h('div', { class: 'rb-kicker' }, '06 / PERCEPTION PIPELINE'),
             titleEl,
             h(
               'p',
@@ -122,7 +122,7 @@ export const perception: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '05'),
+            h('span', { class: 'rb-index' }, '06'),
             h('span', { class: 'rb-mono' }, '85 ms BUDGET / FRAME'),
             tag('INTERACTIVE', 'green'),
           ),
@@ -178,7 +178,7 @@ export const perception: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, 'PERCEPTION / 85 MS'),
           h('span', null, '点云 → 地面 → 聚类 → 检测 → 跟踪'),
-          h('span', { class: 'rb-mono' }, '06 / 11'),
+          h('span', { class: 'rb-mono' }, '06 / 12'),
         ),
       ),
     );

@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:5173/examples/scientific/",
   "environment": {
     "baseUrl": "http://127.0.0.1:5173",
-    "generatedAt": "2026-12-07T14:43:24.317Z",
+    "generatedAt": "2026-12-08T14:28:43.528Z",
     "headless": true,
     "chromium": "159.0.8154.6",
     "platform": "darwin arm64",
@@ -13,14 +13,14 @@
     },
     "reducedMotion": "reduce"
   },
-  "generatedAt": "2026-12-07T14:43:33.758Z",
+  "generatedAt": "2026-12-08T14:28:52.769Z",
   "slides": [
     {
       "index": 0,
       "id": "cover",
       "title": "潮汐边缘的微塑料",
       "screenshot": "qa/deck-audit/scientific/01-cover.png",
-      "hash": "375a2913ea8f9c49157a9ed5d3ed7bdaad19c05dc68f4c846fa5c7e1ab111469",
+      "hash": "18de9c8b9452dee2870ef4b8a13ab6233411e8b32ebdd5791d2f5f177705cd82",
       "backgrounds": {
         "root": [],
         "elementCount": 3,
@@ -93,7 +93,26 @@
       "textOverflowCount": 3,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Xiaolai",
+        "Times New Roman",
+        "Caveat Variable",
+        "Newsreader Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 1,
@@ -190,7 +209,25 @@
       "textOverflowCount": 4,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Xiaolai",
+        "Inter Variable",
+        "Comic Neue"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 2,
@@ -268,20 +305,38 @@
       "textOverflowCount": 3,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Xiaolai",
+        "Inter Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 3,
       "id": "methods",
       "title": "采样、分离与模型",
       "screenshot": "qa/deck-audit/scientific/04-methods.png",
-      "hash": "2f93dfa989e682024091fb6010cbf24c097bc9380ef3044b4d2090fde830c07b",
+      "hash": "1d468fb187575659e0708d681cb496026821848170809805ec81a90abbd4c0e3",
       "backgrounds": {
         "root": [],
-        "elementCount": 2,
+        "elementCount": 3,
         "elementValues": [
           "linear-gradient(145deg, rgb(18, 26, 23) 0%, rgb(10, 18, 16) 100%)",
-          "linear-gradient(110deg, rgb(229, 246, 122) 0%, rgb(216, 239, 106) 55%, rgb(207, 227, 90) 100%)"
+          "linear-gradient(110deg, rgb(229, 246, 122) 0%, rgb(216, 239, 106) 55%, rgb(207, 227, 90) 100%)",
+          "linear-gradient(rgb(11, 16, 15) 0%, rgb(79, 107, 138) 100%)"
         ],
         "truncated": false
       },
@@ -423,14 +478,33 @@
       "textOverflowCount": 7,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Xiaolai",
+        "Archivo Variable",
+        "Inter Variable",
+        "Caveat Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 4,
       "id": "data",
       "title": "粒径、聚合物与空间分布并不一致",
       "screenshot": "qa/deck-audit/scientific/05-data.png",
-      "hash": "c395e4ba875cf3461102dc22d8a50cb84f4da3518176b246bd0243d8a69e2ba6",
+      "hash": "8795954d2343349e9c0ab455fda13da1ba88c42cb21f75d9af62098fe73dc559",
       "backgrounds": {
         "root": [],
         "elementCount": 1,
@@ -463,14 +537,31 @@
       "textOverflowCount": 1,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Xiaolai",
+        "Inter Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 5,
       "id": "profile",
       "title": "垂向剖面：峰值随潮汐相位移动",
       "screenshot": "qa/deck-audit/scientific/06-profile.png",
-      "hash": "647a6cdb6197e0db28b6082a41ffdb8f4690ce6f57ee1baad4106eb9c12ffef1",
+      "hash": "4cf7394f9d8f942357cc6a36800795c409a413c0b1ffc94ce274aa144d7c9e6f",
       "backgrounds": {
         "root": [],
         "elementCount": 2,
@@ -542,14 +633,31 @@
       "textOverflowCount": 3,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Comic Neue",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 6,
       "id": "mechanism",
       "title": "粒径、密度与剪切如何改变沉降",
       "screenshot": "qa/deck-audit/scientific/07-mechanism.png",
-      "hash": "c94d5d91d94afe9ff4800abd4e6a8b22a7ac6490aa618819ac05191ac5c3233b",
+      "hash": "4f45c2bde03af86cd94454830baf6ac30fe2cea7c3ed11e2dd2ac8117e0677a7",
       "backgrounds": {
         "root": [],
         "elementCount": 3,
@@ -641,7 +749,26 @@
       "textOverflowCount": 4,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "KaTeX_Math",
+        "KaTeX_Main",
+        "Inter Variable",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 7,
@@ -757,7 +884,25 @@
       "textOverflowCount": 5,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Caveat Variable",
+        "KaTeX_Main",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 8,
@@ -854,7 +999,26 @@
       "textOverflowCount": 4,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Newsreader Variable",
+        "Xiaolai",
+        "Archivo Variable",
+        "Fraunces Variable",
+        "Inter Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 9,
@@ -1025,7 +1189,25 @@
       "textOverflowCount": 8,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Xiaolai",
+        "Archivo Variable",
+        "Times New Roman"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 10,
@@ -1084,22 +1266,53 @@
       "textOverflowCount": 2,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Fraunces Variable",
+        "Inter Variable",
+        "Xiaolai",
+        "Caveat Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     }
   ],
   "checks": {
     "screenshotCount": 11,
     "duplicateHashes": [],
     "distinctRootBackgrounds": 0,
-    "distinctElementBackgrounds": 13,
+    "distinctElementBackgrounds": 14,
     "clippedTextCount": 0,
     "visibleOverflowCount": 44,
     "zeroOpacityCount": 0,
+    "fontsDetected": 11,
+    "declaredFontCount": null,
+    "typeSystems": [],
+    "declaredTypeSystems": [],
+    "bgSystems": [],
+    "declaredBgSystems": [],
+    "cardCount": 0,
+    "duplicateCardRects": 0,
+    "distinctCardGrids": 0,
+    "distinctCardShapes": 0,
+    "brokenImages": 0,
+    "assetIds": [],
     "consoleErrors": []
   },
   "verdict": {
     "value": "CONDITIONAL_PASS",
     "reasons": [
+      "no [data-card] elements; card variance is signed by the visual critic",
       "44 soft text overflow warning(s)"
     ],
     "hardFailures": []

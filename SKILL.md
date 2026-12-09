@@ -27,6 +27,32 @@ The system is intentionally opinionated against template aesthetics: title + thr
 3. Route to the smallest set of skills that can finish the job. Do not load all references.
 4. If the user names a style, asks for a style library, or wants different looks across chapters, route to `style-atlas` after the narrative is known. Use it to pick a spine and write a rotation schedule before building; the engine narrows the work to 1–2 design languages, and no slide fuses more than two plus one accent motif.
 
+## ACQAS — mandatory execution contract
+
+Every work runs through the Agent Compliance & Quality Assurance System in `references/acqas/`. It is a release gate, not a suggestion. The six phases are mandatory and each leaves a file the gate can check:
+
+- **Phase 0 — read the specs.** Record the modules you actually read in `qa/acqas/<work>/loading.json`; each entry quotes at least two rules verbatim from the file. A paraphrase or a module name without quotes fails validation.
+- **Phase 1 — parse the request.** Store the request verbatim as `request.md`, create a `requirements.json` with `R###` ids, priorities, plans, verification methods, implementation paths, evidence paths and a status. `IMPLEMENTED` is not `VERIFIED`.
+- **Phase 2 — plan.** `plan.md` carries the artifact mode, art direction, narrative, layout, asset, motion, interaction, presentation, performance and verification plans. A motion plan names an ambient system or records why the work is deliberately static.
+- **Phase 3–4 — implement and verify in a real browser.** Every slide/page, both report viewports, motion, interaction, presenter, performance and offline evidence when the work touches them. Source checks never substitute for browser evidence.
+- **Phase 5 — fix the cause.** Every defect is recorded and rerun; no fix is just a sentence in the report.
+- **Phase 6 — accept.** The pre-delivery critic hunts for defects in function, visual, motion and engineering; `acqas scan` catches forbidden shortcuts; `acqas gate` computes the verdict; `acqas report` writes the delivery report.
+
+Modes: `STRICT` is the default. `BALANCED` and `RAPID` require an explicit user request, recorded simplifications, and never change what counts as evidence. `RAPID` must be labelled `PROTOTYPE` and cannot return `PASSED`.
+
+Commands:
+
+```bash
+node scripts/acqas.mjs init --work <id> --mode strict --artifact deck --request <file>
+node scripts/acqas.mjs validate --work <id>
+node scripts/acqas.mjs scan --work <id>
+node scripts/acqas.mjs gate --work <id>
+node scripts/acqas.mjs report --work <id>
+node scripts/acqas.mjs selftest
+```
+
+`validate` rejects a missing module quote, a stale evidence file, a removed or downgraded requirement without a user amendment, a changed request hash, a self-approved MUST exemption, and a `RAPID` work without the prototype flag. `gate` returns only `PASSED`, `PASSED WITH LIMITATIONS`, `FAILED` or `BLOCKED`. A missing audit is `NOT_RUN`, never a pass. Read `references/acqas/README.md` first; it owns the protocol, manifest, modes, forbidden shortcuts, module matrix, critic and report.
+
 ## Editorial Visual Engine
 
 The engine in `references/visual-engine/` supersedes any conflicting rule in older references or examples. Read `references/visual-engine/README.md` first: it owns the names, attributes, manifest fields and audit semantics. Execution detail lives in the sibling files.
@@ -65,6 +91,7 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 
 | Need | Skill |
 | --- | --- |
+| Compliance protocol, requirement manifest, release gate | `references/acqas/`; `scripts/acqas.mjs` |
 | Intake, plan, sequencing, final gate | `presentation-director` |
 | Extract claims, evidence, uncertainty from source material | `content-analysis` |
 | Turn material into a narrative arc and slide beats | `storytelling` |
@@ -104,6 +131,7 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 14. **Interactions are keyboard-operable with feedback.** Every control must be reachable and usable by keyboard, expose its state (`aria-selected`, `aria-expanded`, `aria-pressed`, `aria-live` or an equivalent), have a readable static default, and respect reduced motion.
 15. **Notes never enter the audience canvas.** Speaker notes live in `SlideMeta.notes`; they render only in the presenter window or the on-deck notes overlay. No speaker-only text, timing or answer key inside a slide factory's visible markup.
 16. **WebGL decks need a performance audit.** A deck with any WebGL scene must record `scripts/perf-audit.mjs` evidence (or a documented manual trace: FPS, navigation latency, heap/memory after two passes, fallback behavior). `NOT_RUN` is not a pass.
+17. **ACQAS is the release gate.** Every work carries `qa/acqas/<work>/` with `request.md`, `requirements.json`, `loading.json`, `plan.md`, `critic.json`, `gate.json` and `delivery-report.md`. `gate.json` must be `PASSED` or `PASSED WITH LIMITATIONS`; a MUST that is only `IMPLEMENTED`, a stale audit, a missing module quote, a self-approved exemption, or a critical forbidden-shortcut finding blocks release. Prose cannot override the gate.
 
 ## Working contract
 
@@ -136,6 +164,7 @@ A finished delivery includes:
 8. Documentation in English and Chinese when the work is part of a public release.
 9. A step plan: which slides carry fragments, what each step reveals, and how the deck behaves when steps are skipped.
 10. Presenter evidence: presenter window or notes fallback exercised, notes kept out of the audience canvas, timer/black screen checked; for WebGL decks, the scene purpose statements and the performance evidence (or a named `NOT_RUN`).
+11. ACQAS package: `qa/acqas/<work>/request.md`, `requirements.json`, `loading.json`, `plan.md`, `critic.json`, `forbidden.json`, `gate.json`, `delivery-report.md`, plus the per-work motion/interaction/presenter/fragment evidence the manifest names.
 
 ## Evidence standard
 
@@ -168,6 +197,7 @@ Load only what the current slide or decision needs:
 - `references/3d/` — 3D patterns, performance, fallback.
 - `references/frontend-engineering/` — runtime, offline, accessibility.
 - `references/qa/` — checklist and 100-point rubric.
+- `references/acqas/` — the Agent Compliance & Quality Assurance System: execution protocol, requirement manifest, compliance modes, forbidden shortcuts, module-loading matrix, pre-delivery critic and delivery report. Read `README.md` first; `scripts/acqas.mjs` is the release gate. `audit-2026-12.md` is the open gap register and must not be reported as closed without the corresponding gate.
 - `references/visual-assets/` — sources, licenses, attribution.
 
 ## Definition of done
@@ -189,3 +219,4 @@ A work is done only when all of the following are true:
 - All synthetic data and design targets are labelled.
 - The built artifact runs offline and the export limits are documented.
 - The final QA report carries a verdict backed by screenshots, audit output and interaction evidence.
+- ACQAS `gate.json` is `PASSED` or `PASSED WITH LIMITATIONS`; the delivery report's counts and verdict match it; no MUST is `IMPLEMENTED`, `IN_PROGRESS`, `NOT_STARTED` or self-exempted; no required audit is `NOT_RUN`; no evidence is stale; no critical forbidden-shortcut finding is open.

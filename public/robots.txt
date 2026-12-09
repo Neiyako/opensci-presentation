@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /presenter.html
+
+Sitemap: https://opensci.icu/sitemap.xml

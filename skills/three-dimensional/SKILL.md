@@ -107,3 +107,7 @@ FALLBACK: WebGL / print / reduced motion
 - No fallback when WebGL fails.
 - A camera move that runs before the audience can read the first frame.
 - Using 3D where a well-drawn 2D diagram would be clearer.
+
+## ACQAS compliance
+
+A 3-D requirement is `VERIFIED` only with: a WebGL context observed by `scripts/perf-audit.mjs`, a scene interaction that changes pixels or state (`interactions.json`), a motion probe delta, and an exercised fallback. A static image, a CSS transform, or a rotating prop with no content question cannot satisfy it. If WebGL is unavailable and the fallback works, the result is `PASSED WITH LIMITATIONS` and the fallback is disclosed; if the fallback fails, the requirement is `BLOCKED`, not passed.

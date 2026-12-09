@@ -93,3 +93,7 @@ QA: layout shift / reflow / timing notes
 - Motion that continues after the slide has left the viewport.
 - No reduced-motion branch.
 - Animating a chart's y-axis from zero in a way that changes the apparent conclusion.
+
+## ACQAS compliance
+
+A motion claim requires `qa/motion/<work>.json` from `scripts/acqas-motion.mjs`: idle, step and interaction pixel deltas above threshold, pause/resume, hidden-tab pause, reduced-motion static frames, teardown, and at most one primary ticker per slide. Declaring a ticker or writing an animation is not evidence that anything moved. The critic must state each motion's one-line purpose.

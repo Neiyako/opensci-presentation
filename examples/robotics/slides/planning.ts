@@ -459,7 +459,7 @@ export const planning: SlideMeta = {
         h(
           'div',
           { class: 'rb-head__left' },
-          h('div', { class: 'rb-kicker' }, '07 / PATH PLANNING'),
+          h('div', { class: 'rb-kicker' }, '08 / PATH PLANNING'),
           h('h1', { class: 'rb-title' }, '把可通行变成可执行'),
           h(
             'p',
@@ -470,7 +470,7 @@ export const planning: SlideMeta = {
         h(
           'div',
           { class: 'rb-head__meta' },
-          h('span', { class: 'rb-index' }, '07'),
+          h('span', { class: 'rb-index' }, '08'),
           h('span', { class: 'rb-mono' }, 'A* / 3 COST MODELS'),
           tag('SIMULATED', 'amber'),
         ),
@@ -498,7 +498,7 @@ export const planning: SlideMeta = {
         { class: 'rb-slide__foot' },
         h('span', { class: 'rb-mono' }, 'GRID A* / CLEARANCE / TURN PENALTY'),
         note('路径为栅格仿真结果；未接入实车运动学约束与动态障碍。'),
-        h('span', { class: 'rb-mono' }, '07 / 12'),
+        h('span', { class: 'rb-mono' }, '08 / 12'),
       ),
     );
     root.append(slideEl);

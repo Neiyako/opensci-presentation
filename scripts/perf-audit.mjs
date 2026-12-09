@@ -38,6 +38,7 @@ const DECK_DEFS = [
   { id: 'robotics', path: '/examples/robotics/' },
   { id: 'journal', path: '/examples/journal/' },
   { id: 'signals', path: '/examples/signals/' },
+  { id: 'east-climate', path: '/examples/east-climate/' },
 ];
 
 const argv = process.argv.slice(2);
@@ -45,7 +46,7 @@ const requested = [];
 for (let i = 0; i < argv.length; i += 1) {
   if (argv[i] === '--deck') requested.push(argv[++i]);
   else if (argv[i] === '--help' || argv[i] === '-h') {
-    console.log('usage: node scripts/perf-audit.mjs [--deck scientific|robotics|journal|signals]');
+    console.log('usage: node scripts/perf-audit.mjs [--deck scientific|robotics|journal|signals|east-climate]');
     process.exit(0);
   } else {
     console.error(`perf-audit: unknown argument ${argv[i]}`);

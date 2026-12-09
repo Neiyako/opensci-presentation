@@ -102,3 +102,7 @@ QA: ...
 - A slider that changes a value but not the explanation.
 - An interaction that hides the only copy of the claim.
 - A 3D model that cannot be reset.
+
+## ACQAS compliance
+
+Every visible control needs an assertion in `qa/acqas/<work>/interactions.json`: selector, action, expected state, observed state, pass/fail. A control that cannot be activated, or whose activation changes neither state nor pixels, is a dead control and blocks release. Controls inside pending fragments are tested after `finishSteps()`; the difficulty of clicking a moving 3D label is not an excuse for leaving it untested.

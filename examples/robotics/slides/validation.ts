@@ -161,7 +161,7 @@ export const validation: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '09 / VALIDATION'),
+            h('div', { class: 'rb-kicker' }, '11 / VALIDATION'),
             h('h1', { class: 'rb-title' }, '先说明边界，再展示结果'),
             h(
               'p',
@@ -172,7 +172,7 @@ export const validation: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '09'),
+            h('span', { class: 'rb-index' }, '11'),
             h('span', { class: 'rb-mono' }, 'SIMULATED / LAB'),
             tag('NOT FIELD-TESTED', 'red'),
           ),
@@ -325,7 +325,7 @@ export const validation: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, '6 CASES / 3 PASS / 2 CONDITIONAL / 1 FAIL'),
           note('结果来自实验室与仿真；真实部署前需补充天气、电磁兼容与长时运行验证。'),
-          h('span', { class: 'rb-mono' }, '10 / 11'),
+          h('span', { class: 'rb-mono' }, '11 / 12'),
         ),
       ),
     );

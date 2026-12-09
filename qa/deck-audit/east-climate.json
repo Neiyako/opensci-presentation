@@ -1,0 +1,1291 @@
+{
+  "deck": "east-climate",
+  "url": "http://127.0.0.1:5173/examples/east-climate/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-08T14:35:25.766Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "reducedMotion": "reduce"
+  },
+  "generatedAt": "2026-12-08T14:35:36.849Z",
+  "slides": [
+    {
+      "index": 0,
+      "id": "cover",
+      "title": "华东的 2024",
+      "screenshot": "qa/deck-audit/east-climate/01-cover.png",
+      "hash": "0145018ccce7fb6bbc0db050f13d938e1a5023e493f63ca2b3b5801d57993071",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "elementCount": 2,
+        "elementValues": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)",
+          "linear-gradient(rgb(23, 58, 77) 0%, rgb(46, 90, 115) 24%, rgb(125, 154, 166) 42%, rgb(242, 234, 217) 52%, rgb(227, 185, 143) 66%, rgb(201, 122, 79) 82%, rgb(127, 36, 28) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "span",
+          "cls": "ec-cover__line ec-songti",
+          "text": "华东的",
+          "delta": [
+            0,
+            23
+          ],
+          "scroll": [
+            1120,
+            157
+          ],
+          "client": [
+            1120,
+            134
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "ec-cover__line ec-comic",
+          "text": "2024",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            1125,
+            140
+          ],
+          "client": [
+            1125,
+            134
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "p",
+          "cls": "ec-cover__sub ec-songti",
+          "text": "一度之差，千里之别。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            1120,
+            50
+          ],
+          "client": [
+            1120,
+            44
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 3,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "Comic Neue",
+        "Newsreader Variable",
+        "PingFang SC",
+        "Caveat Variable",
+        "Kaiti SC",
+        "Inter Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper",
+        "hand-note",
+        "ivory-on-noir"
+      ],
+      "bgSystems": [
+        "atlas-paper"
+      ],
+      "cards": [
+        {
+          "kind": "hero",
+          "shape": "rule-only",
+          "grid": "free",
+          "repeat": false,
+          "width": 868,
+          "height": 252
+        },
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "split",
+          "repeat": false,
+          "width": 460,
+          "height": 152
+        },
+        {
+          "kind": "editorial",
+          "shape": "ticket",
+          "grid": "stack",
+          "repeat": false,
+          "width": 461,
+          "height": 88
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 1,
+      "id": "method",
+      "title": "数据与方法",
+      "screenshot": "qa/deck-audit/east-climate/02-method.png",
+      "hash": "d42ffd1d42d1abb4039391919ab857ed0d08583c8ea612b1f4196bbdbb4d681f",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti",
+          "text": "先说清楚：这张图能说什么，不能说什么。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            575,
+            192
+          ],
+          "client": [
+            575,
+            186
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "PingFang SC"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper"
+      ],
+      "bgSystems": [
+        "atlas-paper"
+      ],
+      "cards": [
+        {
+          "kind": "evidence",
+          "shape": "ticket",
+          "grid": "rail",
+          "repeat": false,
+          "width": 827,
+          "height": 113
+        },
+        {
+          "kind": "evidence",
+          "shape": "cut-corner",
+          "grid": "split",
+          "repeat": true,
+          "width": 827,
+          "height": 113
+        },
+        {
+          "kind": "evidence",
+          "shape": "rule-only",
+          "grid": "stack",
+          "repeat": true,
+          "width": 827,
+          "height": 114
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 2,
+      "id": "space",
+      "title": "南北梯度",
+      "screenshot": "qa/deck-audit/east-climate/03-space.png",
+      "hash": "6289b10c40643a2c3c43283dcb23afdbb124f8c89933a7e0d6662a728a63c85e",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "elementCount": 2,
+        "elementValues": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)",
+          "linear-gradient(90deg, rgb(46, 90, 115), rgb(169, 113, 66), rgb(178, 58, 46))"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti",
+          "text": "同一年，南北相差 7.9°C。",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            661,
+            69
+          ],
+          "client": [
+            661,
+            66
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "Comic Neue",
+        "PingFang SC",
+        "Inter Variable",
+        "Caveat Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper",
+        "hand-note"
+      ],
+      "bgSystems": [
+        "atlas-paper"
+      ],
+      "cards": [
+        {
+          "kind": "chart",
+          "shape": "plate",
+          "grid": "split",
+          "repeat": false,
+          "width": 745,
+          "height": 719
+        },
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "rail",
+          "repeat": false,
+          "width": 661,
+          "height": 488
+        },
+        {
+          "kind": "editorial",
+          "shape": "rule-only",
+          "grid": "stack",
+          "repeat": false,
+          "width": 661,
+          "height": 69
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [
+        "map-annual"
+      ],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 3,
+      "id": "season",
+      "title": "季节结构",
+      "screenshot": "qa/deck-audit/east-climate/04-season.png",
+      "hash": "6a1d6f62fa35e07489f4d2d42fa02e212152f0de49ad67ae85111166ef9bdc15",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti",
+          "text": "同一个月，八座城市过着不同的季节。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            760,
+            130
+          ],
+          "client": [
+            760,
+            124
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "PingFang SC",
+        "Inter Variable",
+        "Comic Neue",
+        "Caveat Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper",
+        "hand-note"
+      ],
+      "bgSystems": [
+        "atlas-paper"
+      ],
+      "cards": [
+        {
+          "kind": "chart",
+          "shape": "plate",
+          "grid": "split",
+          "repeat": false,
+          "width": 952,
+          "height": 512
+        },
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "rail",
+          "repeat": false,
+          "width": 458,
+          "height": 167
+        },
+        {
+          "kind": "data",
+          "shape": "ticket",
+          "grid": "stack",
+          "repeat": false,
+          "width": 460,
+          "height": 190
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [
+        "calendar-monthly"
+      ],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 4,
+      "id": "extremes",
+      "title": "高温与霜冻",
+      "screenshot": "qa/deck-audit/east-climate/05-extremes.png",
+      "hash": "f9b785f176952c5c2c7ae0c7346ec0b7fb117d57a97076c4acb33b675664ea66",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(940px 720px at 88% 6%, rgba(178, 58, 46, 0.24), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 2% 94%, rgba(46, 90, 115, 0.18), rgba(0, 0, 0, 0) 62%), radial-gradient(720px 600px at 42% 42%, rgba(169, 113, 66, 0.12), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 239, 224) 0%, rgb(241, 232, 214) 56%, rgb(234, 222, 201) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(940px 720px at 88% 6%, rgba(178, 58, 46, 0.24), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 2% 94%, rgba(46, 90, 115, 0.18), rgba(0, 0, 0, 0) 62%), radial-gradient(720px 600px at 42% 42%, rgba(169, 113, 66, 0.12), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 239, 224) 0%, rgb(241, 232, 214) 56%, rgb(234, 222, 201) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti",
+          "text": "一年之内，既有 65 个高温日，也有 89 个霜冻日。",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            1013,
+            135
+          ],
+          "client": [
+            1013,
+            132
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "Comic Neue",
+        "PingFang SC",
+        "Inter Variable",
+        "Caveat Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper",
+        "hand-note"
+      ],
+      "bgSystems": [
+        "heat-bloom"
+      ],
+      "cards": [
+        {
+          "kind": "chart",
+          "shape": "plate",
+          "grid": "split",
+          "repeat": false,
+          "width": 1112,
+          "height": 463
+        },
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "rail",
+          "repeat": false,
+          "width": 310,
+          "height": 76
+        },
+        {
+          "kind": "data",
+          "shape": "ticket",
+          "grid": "stack",
+          "repeat": true,
+          "width": 310,
+          "height": 76
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [
+        "dumbbell-extremes"
+      ],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 5,
+      "id": "daily",
+      "title": "上海日序列",
+      "screenshot": "qa/deck-audit/east-climate/06-daily.png",
+      "hash": "4587deed54d8c463d5e963e8fb5ba8e823b9274c8ce40f47e15cf182760dcfa8",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(920px 720px at 4% 4%, rgba(169, 113, 66, 0.2), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 98% 8%, rgba(46, 90, 115, 0.16), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 700px at 72% 102%, rgba(178, 58, 46, 0.08), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 241, 227) 0%, rgb(242, 234, 217) 54%, rgb(236, 226, 206) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti",
+          "text": "把一年展开到每一天，波动比月均更诚实。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            760,
+            130
+          ],
+          "client": [
+            760,
+            124
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "PingFang SC",
+        "Inter Variable",
+        "Comic Neue",
+        "Caveat Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper",
+        "hand-note"
+      ],
+      "bgSystems": [
+        "atlas-paper"
+      ],
+      "cards": [
+        {
+          "kind": "chart",
+          "shape": "plate",
+          "grid": "split",
+          "repeat": false,
+          "width": 883,
+          "height": 516
+        },
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "rail",
+          "repeat": false,
+          "width": 530,
+          "height": 516
+        },
+        {
+          "kind": "editorial",
+          "shape": "rule-only",
+          "grid": "stack",
+          "repeat": false,
+          "width": 530,
+          "height": 82
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [
+        "series-shanghai"
+      ],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 6,
+      "id": "global",
+      "title": "146 年序列",
+      "screenshot": "qa/deck-audit/east-climate/07-global.png",
+      "hash": "ad03c7df90cf2884e08f8ae421fde825c5267abb9ee1b187c5998634bc12eb8c",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 10% 8%, rgba(46, 90, 115, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 620px at 94% 92%, rgba(178, 58, 46, 0.22), rgba(0, 0, 0, 0) 60%), radial-gradient(720px 560px at 54% 36%, rgba(95, 125, 106, 0.18), rgba(0, 0, 0, 0) 62%), linear-gradient(140deg, rgb(9, 27, 33) 0%, rgb(13, 35, 42) 56%, rgb(16, 42, 49) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(900px 720px at 10% 8%, rgba(46, 90, 115, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 620px at 94% 92%, rgba(178, 58, 46, 0.22), rgba(0, 0, 0, 0) 60%), radial-gradient(720px 560px at 54% 36%, rgba(95, 125, 106, 0.18), rgba(0, 0, 0, 0) 62%), linear-gradient(140deg, rgb(9, 27, 33) 0%, rgb(13, 35, 42) 56%, rgb(16, 42, 49) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti ec-on-dark",
+          "text": "把 2024 放回 146 年，它站在序列的顶端。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            810,
+            130
+          ],
+          "client": [
+            810,
+            124
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "PingFang SC",
+        "Inter Variable",
+        "Comic Neue",
+        "Caveat Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "ivory-on-noir",
+        "ink-on-paper",
+        "hand-note"
+      ],
+      "bgSystems": [
+        "monsoon-night"
+      ],
+      "cards": [
+        {
+          "kind": "chart",
+          "shape": "plate",
+          "grid": "split",
+          "repeat": false,
+          "width": 848,
+          "height": 516
+        },
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "rail",
+          "repeat": false,
+          "width": 541,
+          "height": 90
+        },
+        {
+          "kind": "data",
+          "shape": "ticket",
+          "grid": "stack",
+          "repeat": false,
+          "width": 541,
+          "height": 74
+        },
+        {
+          "kind": "data",
+          "shape": "rule-only",
+          "grid": "stack",
+          "repeat": false,
+          "width": 541,
+          "height": 65
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [
+        "gistemp-stripes"
+      ],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 7,
+      "id": "limits",
+      "title": "证据边界",
+      "screenshot": "qa/deck-audit/east-climate/08-limits.png",
+      "hash": "db925b200b7c8ac7529e64721e7828531d8098da3bbcf680bbbd0320d9672e60",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(900px 720px at 10% 8%, rgba(46, 90, 115, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 620px at 94% 92%, rgba(178, 58, 46, 0.22), rgba(0, 0, 0, 0) 60%), radial-gradient(720px 560px at 54% 36%, rgba(95, 125, 106, 0.18), rgba(0, 0, 0, 0) 62%), linear-gradient(140deg, rgb(9, 27, 33) 0%, rgb(13, 35, 42) 56%, rgb(16, 42, 49) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(900px 720px at 10% 8%, rgba(46, 90, 115, 0.55), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 620px at 94% 92%, rgba(178, 58, 46, 0.22), rgba(0, 0, 0, 0) 60%), radial-gradient(720px 560px at 54% 36%, rgba(95, 125, 106, 0.18), rgba(0, 0, 0, 0) 62%), linear-gradient(140deg, rgb(9, 27, 33) 0%, rgb(13, 35, 42) 56%, rgb(16, 42, 49) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti ec-on-dark",
+          "text": "这些图能证明什么，不能证明什么。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            760,
+            130
+          ],
+          "client": [
+            760,
+            124
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "h3",
+          "cls": "ec-limit__title ec-songti",
+          "text": "一年 ≠ 趋势",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            429,
+            38
+          ],
+          "client": [
+            429,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "ec-limit__mark ec-comic",
+          "text": "×",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            44,
+            132
+          ],
+          "client": [
+            44,
+            126
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "h3",
+          "cls": "ec-limit__title ec-songti",
+          "text": "再分析 ≠ 站点",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            495,
+            38
+          ],
+          "client": [
+            495,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "ec-limit__mark ec-comic",
+          "text": "×",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            44,
+            132
+          ],
+          "client": [
+            44,
+            126
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "h3",
+          "cls": "ec-limit__title ec-songti",
+          "text": "全球 ≠ 地方归因",
+          "delta": [
+            0,
+            3
+          ],
+          "scroll": [
+            382,
+            38
+          ],
+          "client": [
+            382,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "ec-limit__mark ec-comic",
+          "text": "×",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            44,
+            132
+          ],
+          "client": [
+            44,
+            126
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 7,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "PingFang SC",
+        "Comic Neue"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "ivory-on-noir",
+        "ink-on-paper",
+        "vermilion-emphasis"
+      ],
+      "bgSystems": [
+        "monsoon-night"
+      ],
+      "cards": [
+        {
+          "kind": "editorial",
+          "shape": "rule-only",
+          "grid": "rail",
+          "repeat": false,
+          "width": 465,
+          "height": 397
+        },
+        {
+          "kind": "editorial",
+          "shape": "cut-corner",
+          "grid": "split",
+          "repeat": false,
+          "width": 531,
+          "height": 397
+        },
+        {
+          "kind": "editorial",
+          "shape": "ticket",
+          "grid": "stack",
+          "repeat": false,
+          "width": 420,
+          "height": 397
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 8,
+      "id": "implications",
+      "title": "三个观察口径",
+      "screenshot": "qa/deck-audit/east-climate/09-implications.png",
+      "hash": "6a7cfb90a1e3c4eb0b4c075d1dd5fc2b2660486061d311274b5750750da8eb54",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(940px 720px at 88% 6%, rgba(178, 58, 46, 0.24), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 2% 94%, rgba(46, 90, 115, 0.18), rgba(0, 0, 0, 0) 62%), radial-gradient(720px 600px at 42% 42%, rgba(169, 113, 66, 0.12), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 239, 224) 0%, rgb(241, 232, 214) 56%, rgb(234, 222, 201) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(940px 720px at 88% 6%, rgba(178, 58, 46, 0.24), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 2% 94%, rgba(46, 90, 115, 0.18), rgba(0, 0, 0, 0) 62%), radial-gradient(720px 600px at 42% 42%, rgba(169, 113, 66, 0.12), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 239, 224) 0%, rgb(241, 232, 214) 56%, rgb(234, 222, 201) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-h2 ec-songti",
+          "text": "同一省份，两种体感；同一季节，两种风险。",
+          "delta": [
+            0,
+            6
+          ],
+          "scroll": [
+            810,
+            130
+          ],
+          "client": [
+            810,
+            124
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "PingFang SC",
+        "Inter Variable",
+        "Comic Neue",
+        "Caveat Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper",
+        "hand-note"
+      ],
+      "bgSystems": [
+        "heat-bloom"
+      ],
+      "cards": [
+        {
+          "kind": "chart",
+          "shape": "plate",
+          "grid": "split",
+          "repeat": false,
+          "width": 848,
+          "height": 516
+        },
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "rail",
+          "repeat": false,
+          "width": 566,
+          "height": 90
+        },
+        {
+          "kind": "data",
+          "shape": "ticket",
+          "grid": "stack",
+          "repeat": true,
+          "width": 566,
+          "height": 90
+        },
+        {
+          "kind": "editorial",
+          "shape": "rule-only",
+          "grid": "stack",
+          "repeat": false,
+          "width": 566,
+          "height": 94
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [
+        "scatter-diurnal"
+      ],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    },
+    {
+      "index": 9,
+      "id": "close",
+      "title": "一组同时成立的气候",
+      "screenshot": "qa/deck-audit/east-climate/10-close.png",
+      "hash": "de3c9b95d62f2a7266d4f6ab2c0d709105342a644ea876c1dca56e165bfef887",
+      "backgrounds": {
+        "root": [
+          "radial-gradient(940px 720px at 88% 6%, rgba(178, 58, 46, 0.24), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 2% 94%, rgba(46, 90, 115, 0.18), rgba(0, 0, 0, 0) 62%), radial-gradient(720px 600px at 42% 42%, rgba(169, 113, 66, 0.12), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 239, 224) 0%, rgb(241, 232, 214) 56%, rgb(234, 222, 201) 100%)"
+        ],
+        "elementCount": 1,
+        "elementValues": [
+          "radial-gradient(940px 720px at 88% 6%, rgba(178, 58, 46, 0.24), rgba(0, 0, 0, 0) 62%), radial-gradient(820px 680px at 2% 94%, rgba(46, 90, 115, 0.18), rgba(0, 0, 0, 0) 62%), radial-gradient(720px 600px at 42% 42%, rgba(169, 113, 66, 0.12), rgba(0, 0, 0, 0) 60%), linear-gradient(135deg, rgb(247, 239, 224) 0%, rgb(241, 232, 214) 56%, rgb(234, 222, 201) 100%)"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "h2",
+          "cls": "ec-close__statement ec-songti",
+          "text": "华东的 2024，不是一个平均温度，而是一组同时成立的气候。",
+          "delta": [
+            0,
+            7
+          ],
+          "scroll": [
+            1050,
+            209
+          ],
+          "client": [
+            1050,
+            202
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Songti SC",
+        "Comic Neue",
+        "PingFang SC",
+        "Caveat Variable"
+      ],
+      "typeSystems": [
+        "mineral-label",
+        "vermilion-emphasis",
+        "ink-on-paper",
+        "hand-note"
+      ],
+      "bgSystems": [
+        "heat-bloom"
+      ],
+      "cards": [
+        {
+          "kind": "data",
+          "shape": "cut-corner",
+          "grid": "free",
+          "repeat": false,
+          "width": 566,
+          "height": 155
+        },
+        {
+          "kind": "data",
+          "shape": "ticket",
+          "grid": "rail",
+          "repeat": false,
+          "width": 425,
+          "height": 155
+        },
+        {
+          "kind": "data",
+          "shape": "rule-only",
+          "grid": "stack",
+          "repeat": true,
+          "width": 425,
+          "height": 155
+        },
+        {
+          "kind": "editorial",
+          "shape": "rule-only",
+          "grid": "stack",
+          "repeat": false,
+          "width": 1080,
+          "height": 66
+        }
+      ],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [
+          "atlas-paper",
+          "monsoon-night",
+          "heat-bloom"
+        ],
+        "typeSystems": [
+          "ink-on-paper",
+          "vermilion-emphasis",
+          "ivory-on-noir",
+          "mineral-label",
+          "hand-note"
+        ],
+        "fontCount": 8
+      }
+    }
+  ],
+  "checks": {
+    "screenshotCount": 10,
+    "duplicateHashes": [],
+    "distinctRootBackgrounds": 3,
+    "distinctElementBackgrounds": 5,
+    "clippedTextCount": 0,
+    "visibleOverflowCount": 18,
+    "zeroOpacityCount": 0,
+    "fontsDetected": 8,
+    "declaredFontCount": 8,
+    "typeSystems": [
+      "mineral-label",
+      "vermilion-emphasis",
+      "ink-on-paper",
+      "hand-note",
+      "ivory-on-noir"
+    ],
+    "declaredTypeSystems": [
+      "ink-on-paper",
+      "vermilion-emphasis",
+      "ivory-on-noir",
+      "mineral-label",
+      "hand-note"
+    ],
+    "bgSystems": [
+      "atlas-paper",
+      "heat-bloom",
+      "monsoon-night"
+    ],
+    "declaredBgSystems": [
+      "atlas-paper",
+      "monsoon-night",
+      "heat-bloom"
+    ],
+    "cardCount": 33,
+    "duplicateCardRects": 0,
+    "distinctCardGrids": 4,
+    "distinctCardShapes": 4,
+    "brokenImages": 0,
+    "assetIds": [
+      "map-annual",
+      "calendar-monthly",
+      "dumbbell-extremes",
+      "series-shanghai",
+      "gistemp-stripes",
+      "scatter-diurnal"
+    ],
+    "consoleErrors": []
+  },
+  "verdict": {
+    "value": "CONDITIONAL_PASS",
+    "reasons": [
+      "18 soft text overflow warning(s)"
+    ],
+    "hardFailures": []
+  }
+}

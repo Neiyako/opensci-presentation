@@ -37,6 +37,7 @@ const DECK_DEFS = [
   { id: 'robotics', path: '/examples/robotics/' },
   { id: 'journal', path: '/examples/journal/' },
   { id: 'signals', path: '/examples/signals/' },
+  { id: 'east-climate', path: '/examples/east-climate/' },
 ];
 
 const argv = process.argv.slice(2);
@@ -137,6 +138,14 @@ for (const deck of decks) {
       undefined,
       { timeout: 15_000 },
     );
+    // Audit the delivered final state, not the first fragment step. Pending
+    // fragments are part of the slide the audience will see by the end.
+    await page.evaluate(() => window.__OPENSCI_DECK__?.finishSteps());
+    await page.waitForFunction(
+      () => document.querySelector('.deck-canvas')?.getAttribute('data-animating') === 'false',
+      undefined,
+      { timeout: 15_000 },
+    );
     await page.waitForTimeout(450);
 
     const file = join(
@@ -157,6 +166,29 @@ for (const deck of decks) {
         rootBackgrounds.push(rootStyle.backgroundImage);
       }
       const elementBackgrounds = new Set(rootBackgrounds);
+
+      const doc = document.documentElement;
+      const splitAttr = (name) =>
+        (doc.getAttribute(name) || '')
+          .split(',')
+          .map((value) => value.trim())
+          .filter(Boolean);
+      const declared = {
+        bgSystems: splitAttr('data-bg-systems'),
+        typeSystems: splitAttr('data-type-systems'),
+        fontCount: doc.getAttribute('data-font-count')
+          ? Number(doc.getAttribute('data-font-count'))
+          : null,
+      };
+      const fonts = new Set();
+      const typeSystems = new Set();
+      const bgSystems = new Set();
+      const cards = [];
+      const assetIds = new Set();
+      let brokenImages = 0;
+      if (slideEl.getAttribute('data-bg-system')) {
+        bgSystems.add(slideEl.getAttribute('data-bg-system'));
+      }
 
       const visible = (el) => {
         const style = getComputedStyle(el);
@@ -183,6 +215,41 @@ for (const deck of decks) {
           style.visibility !== 'hidden' &&
           rect.width > 1 &&
           rect.height > 1;
+        const visibleNow = visible(el);
+        // Pending [data-step] content is part of the work even while the
+        // audience cannot see it yet; count it for fonts/types/cards/assets,
+        // but not for broken-image or zero-opacity checks.
+        const auditVisible = visibleNow || (pendingStep(el) && rect.width > 1 && rect.height > 1);
+
+        if (auditVisible) {
+          if (el.hasAttribute('data-bg-system')) bgSystems.add(el.getAttribute('data-bg-system'));
+          if (el.hasAttribute('data-type-system')) typeSystems.add(el.getAttribute('data-type-system'));
+          if (el.hasAttribute('data-asset-id')) assetIds.add(el.getAttribute('data-asset-id'));
+          if (el.hasAttribute('data-card')) {
+            cards.push({
+              kind: el.getAttribute('data-card-kind') || '',
+              shape: el.getAttribute('data-shape') || '',
+              grid: el.getAttribute('data-grid') || '',
+              repeat: Boolean(el.getAttribute('data-card-repeat')),
+              width: Math.round(rect.width),
+              height: Math.round(rect.height),
+            });
+          }
+          const ownText = Array.from(el.childNodes).some(
+            (node) => node.nodeType === 3 && (node.textContent || '').trim().length > 0,
+          );
+          if (ownText && style.fontFamily) {
+            fonts.add(
+              style.fontFamily
+                .split(',')[0]
+                .trim()
+                .replace(/^["']|["']$/g, ''),
+            );
+          }
+          if (el.tagName === 'IMG' && el.complete && el.currentSrc && el.naturalWidth === 0) {
+            brokenImages += 1;
+          }
+        }
 
         if (visibleRaw && style.opacity === '0' && !pendingStep(el)) {
           if (!el.closest('[aria-hidden="true"]') && !el.hasAttribute('aria-hidden')) {
@@ -224,9 +291,27 @@ for (const deck of decks) {
         }
       }
 
+      const cardSizes = new Map();
+      for (const card of cards) {
+        if (card.repeat) continue;
+        const key = `${card.width}x${card.height}`;
+        cardSizes.set(key, (cardSizes.get(key) ?? 0) + 1);
+      }
+      const duplicateCardRects = [...cardSizes.values()]
+        .filter((count) => count > 1)
+        .reduce((sum, count) => sum + count, 0);
+
       return {
         rootBackgrounds: [...new Set(rootBackgrounds)],
         elementBackgrounds: [...elementBackgrounds],
+        declared,
+        fonts: [...fonts],
+        typeSystems: [...typeSystems],
+        bgSystems: [...bgSystems],
+        cards,
+        duplicateCardRects,
+        assetIds: [...assetIds],
+        brokenImages,
         overflow,
         zeroOpacity,
       };
@@ -254,6 +339,14 @@ for (const deck of decks) {
       clippedTextCount: audit.overflow.filter((row) => row.clipped).length,
       zeroOpacity: audit.zeroOpacity.slice(0, MAX_ROWS),
       zeroOpacityCount: audit.zeroOpacity.length,
+      fonts: audit.fonts,
+      typeSystems: audit.typeSystems,
+      bgSystems: audit.bgSystems,
+      cards: audit.cards,
+      duplicateCardRects: audit.duplicateCardRects,
+      assetIds: audit.assetIds,
+      brokenImages: audit.brokenImages,
+      declared: audit.declared,
     });
     console.log(
       `  ${String(index + 1).padStart(2, '0')}/${slides.length} ${slide.id} ` +
@@ -289,6 +382,20 @@ for (const deck of decks) {
     0,
   );
   const zeroOpacityCount = slideRows.reduce((sum, row) => sum + (row.zeroOpacityCount ?? 0), 0);
+  const declared = slideRows.find((row) => row.declared)?.declared ?? {
+    bgSystems: [],
+    typeSystems: [],
+    fontCount: null,
+  };
+  const renderedFonts = new Set(slideRows.flatMap((row) => row.fonts ?? []));
+  const renderedTypeSystems = new Set(slideRows.flatMap((row) => row.typeSystems ?? []));
+  const renderedBgSystems = new Set(slideRows.flatMap((row) => row.bgSystems ?? []));
+  const allCards = slideRows.flatMap((row) => row.cards ?? []);
+  const cardGrids = new Set(allCards.map((card) => card.grid).filter(Boolean));
+  const cardShapes = new Set(allCards.map((card) => card.shape).filter(Boolean));
+  const duplicateCardRects = slideRows.reduce((sum, row) => sum + (row.duplicateCardRects ?? 0), 0);
+  const brokenImages = slideRows.reduce((sum, row) => sum + (row.brokenImages ?? 0), 0);
+  const renderedAssets = new Set(slideRows.flatMap((row) => row.assetIds ?? []));
 
   const reasons = [];
   const hardFailures = [];
@@ -306,6 +413,56 @@ for (const deck of decks) {
   if (zeroOpacityCount) {
     reasons.push(`${zeroOpacityCount} visible element(s) at opacity 0 after settle`);
     hardFailures.push('zero-opacity');
+  }
+  if (brokenImages) {
+    reasons.push(`${brokenImages} broken image(s)`);
+    hardFailures.push('broken-images');
+  }
+  if (declared.bgSystems.length) {
+    const missing = declared.bgSystems.filter((id) => !renderedBgSystems.has(id));
+    const extra = [...renderedBgSystems].filter((id) => !declared.bgSystems.includes(id));
+    if (missing.length || extra.length) {
+      reasons.push(
+        `background system mismatch: declared-not-rendered [${missing.join(', ')}] · rendered-not-declared [${extra.join(', ')}]`,
+      );
+      hardFailures.push('backgrounds');
+    }
+  }
+  if (declared.fontCount) {
+    if (renderedFonts.size !== declared.fontCount) {
+      reasons.push(`data-font-count="${declared.fontCount}" but ${renderedFonts.size} distinct families rendered`);
+      hardFailures.push('fonts');
+    }
+    if (renderedFonts.size < 5 || renderedFonts.size > 15) {
+      reasons.push(`${renderedFonts.size} rendered families outside 5–15`);
+      hardFailures.push('font-count');
+    }
+  }
+  if (declared.typeSystems.length) {
+    const missing = declared.typeSystems.filter((id) => !renderedTypeSystems.has(id));
+    const extra = [...renderedTypeSystems].filter((id) => !declared.typeSystems.includes(id));
+    if (missing.length || extra.length) {
+      reasons.push(
+        `type system mismatch: declared-not-rendered [${missing.join(', ')}] · rendered-not-declared [${extra.join(', ')}]`,
+      );
+      hardFailures.push('type-systems');
+    }
+  }
+  if (allCards.length) {
+    if (duplicateCardRects) {
+      reasons.push(`${duplicateCardRects} card(s) share a width×height pair on the same slide`);
+      hardFailures.push('duplicate-cards');
+    }
+    if (cardGrids.size < 2) {
+      reasons.push(`${cardGrids.size} distinct data-grid value(s) across the deck; ≥2 required`);
+      hardFailures.push('card-grids');
+    }
+    if (cardShapes.size < 3) {
+      reasons.push(`${cardShapes.size} distinct data-shape value(s) across the deck; ≥3 required`);
+      hardFailures.push('card-shapes');
+    }
+  } else {
+    reasons.push('no [data-card] elements; card variance is signed by the visual critic');
   }
   if (visibleOverflowCount) {
     reasons.push(`${visibleOverflowCount} soft text overflow warning(s)`);
@@ -333,6 +490,18 @@ for (const deck of decks) {
       clippedTextCount,
       visibleOverflowCount,
       zeroOpacityCount,
+      fontsDetected: renderedFonts.size,
+      declaredFontCount: declared.fontCount,
+      typeSystems: [...renderedTypeSystems],
+      declaredTypeSystems: declared.typeSystems,
+      bgSystems: [...renderedBgSystems],
+      declaredBgSystems: declared.bgSystems,
+      cardCount: allCards.length,
+      duplicateCardRects,
+      distinctCardGrids: cardGrids.size,
+      distinctCardShapes: cardShapes.size,
+      brokenImages,
+      assetIds: [...renderedAssets],
       consoleErrors: errors,
     },
     verdict: {
@@ -346,8 +515,9 @@ for (const deck of decks) {
   results.push(result);
   console.log(
     `  ${verdict.padEnd(16)} slides=${slideRows.length} backgrounds=${distinctElementBackgrounds} ` +
-      `duplicates=${duplicateHashes.length} clipped=${clippedTextCount} ` +
-      `softOverflow=${visibleOverflowCount} zeroOpacity=${zeroOpacityCount} errors=${errors.length}`,
+      `fonts=${renderedFonts.size} cards=${allCards.length} duplicates=${duplicateHashes.length} ` +
+      `clipped=${clippedTextCount} softOverflow=${visibleOverflowCount} zeroOpacity=${zeroOpacityCount} ` +
+      `errors=${errors.length}`,
   );
   if (reasons.length) console.log(`  reasons: ${reasons.join('; ')}`);
 
@@ -369,6 +539,9 @@ const summary = {
     clippedText: result.checks.clippedTextCount,
     softOverflow: result.checks.visibleOverflowCount,
     zeroOpacity: result.checks.zeroOpacityCount,
+    fonts: result.checks.fontsDetected,
+    cards: result.checks.cardCount,
+    duplicateCards: result.checks.duplicateCardRects,
     errors: result.checks.consoleErrors.length,
   })),
   verdict: results.some((result) => result.verdict.value === 'FAIL')

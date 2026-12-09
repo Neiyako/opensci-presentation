@@ -1,100 +1,108 @@
-# OpenSci Presentation
+<p align="center">
+  <img src="assets/brand/logo.svg" alt="OpenSci Presentation" width="360" />
+</p>
 
-**An open-source, AI-native presentation and editorial design system for research, engineering and product narratives.**
+<h1 align="center">OpenSci Presentation</h1>
 
-[中文说明](README.zh-CN.md) · [Install](docs/install.md) · [Usage](docs/usage.md) · [Skills](docs/skills-index.md) · [QA](docs/qa-results.md)
+<p align="center">
+  <strong>Beyond Slides. Beyond Static Pages.</strong><br />
+  An AI-native presentation design system for research, engineering and product narratives.
+</p>
 
-![OpenSci Presentation landing page](assets/previews/landing.webp)
+<p align="center">
+  <a href="https://opensci.icu/">Live Demo</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="#install-as-an-agent-skill">Install</a> ·
+  <a href="https://opensci.icu/gallery.html">Motion Gallery</a> ·
+  <a href="https://github.com/Neiyako/opensci-presentation">GitHub</a>
+</p>
 
-OpenSci Presentation is not a prettier slide template. It is a working pipeline that starts from the claim and the evidence, chooses a visual world that belongs to the content, and then builds the artifact as a real frontend: a fixed 1600×900 canvas or a responsive scroll document, purposeful motion, working interactions, offline build, and browser-verified output.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Neiyako/opensci-presentation?color=0d5c50" alt="License: MIT" /></a>
+  <a href="https://github.com/Neiyako/opensci-presentation/releases"><img src="https://img.shields.io/github/v/release/Neiyako/opensci-presentation?color=b8412a" alt="Latest release" /></a>
+  <a href="https://github.com/Neiyako/opensci-presentation/actions/workflows/ci.yml"><img src="https://github.com/Neiyako/opensci-presentation/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Neiyako/opensci-presentation/stargazers"><img src="https://img.shields.io/github/stars/Neiyako/opensci-presentation?color=c58a2e" alt="GitHub stars" /></a>
+</p>
 
-It ships as an Agent Skill (one main skill + 21 sub-skills) and as a runnable Vite project with three benchmark decks, two additional decks and one responsive editorial report.
+<p align="center">
+  <a href="https://opensci.icu/">
+    <img src="assets/brand/opensci-og.png" alt="OpenSci Presentation — Beyond Slides. Beyond Static Pages." width="1200" />
+  </a>
+</p>
+
+Most AI deck tools stop at "generate slides". The difficult parts are before and after that: deciding what the deck argues, finding a visual language that belongs to the material, and proving the result actually renders.
+
+OpenSci Presentation treats a presentation as a small frontend project with an editorial argument — a claim, evidence, a visual world, motion, interaction and a browser check. It ships as an Agent Skill (one director plus 21 specialists) and as a runnable Vite project with seven entries. Every slide is real DOM; every chart, 3D scene and interaction is code. The repository also contains the evidence and the commands used to produce it.
+
+## Why this exists
+
+A deck is usually judged after it is finished. By then the argument is fixed, the visual language is borrowed, and the only remaining question is whether the template looks expensive. I wanted the opposite order: decide what the deck is for, find the material's own visual language, then build the thing and check it in a browser.
+
+That order is what the skills encode. It is also why the repository contains seven complete entries instead of one showcase: a research talk, an engineering defense, a product walkthrough, a course lecture, a visual essay, a system demo and a climate field note. They share an engine, not a skin.
 
 ## What is in the box
 
-- **22 skills** — a director that sequences the work, plus specialists for content analysis, storytelling, art direction, style selection and rotation, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA and delivery.
-- **A reference library** — 15 visual style families plus 30 compact style recipes (70/22/8 palettes, English prompt words, fusion pairs and a rotation playbook), 30 layout patterns, 20 palettes, 15 multilingual font pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures, 10 3D patterns, plus QA rubrics, engineering notes, the Editorial Visual Engine and the V3 Presentation Engine. Loaded on demand, not pasted into context.
-- **A V3 deck runtime** — fixed canvas with fit-to-window scaling, speaker-driven fragments, layer transitions, slide lifecycle and resource disposal, overview thumbnails, speaker notes, timer, presenter sync, hash routing, black screen, fullscreen HUD auto-hide and print/PDF mode.
-- **Scene and interaction libraries** — six Three.js scenes (particle field, shader background, wire object, data sculpture, dot sphere, network field) with quality caps, reduced-motion frames, CSS fallback and disposal; nine keyboard-operable components (tabs, disclosure, reveal answer, range, compare, hotspots, lightbox, stepper, timeline).
-- **Motion Design Engine (V5)** — one orchestrator clock, three quality tiers, six particle modes, SVG/network/radar line engines, nine ambient backgrounds, CJK-aware kinetic type, scroll motion, cinematic transitions and fifteen runnable demos at `gallery.html`; verify with `npm run motion:audit`.
-- **An editorial visual engine** — a shared contract and audit tooling for 2–3 background systems, 5–15 typefaces, 3–5 font-color systems, content-driven card variance and one-use licensed assets. It runs in two artifact modes: fixed-canvas decks and responsive reports.
-- **Six runnable entries** — every slide is real DOM, every chart and 3D scene is real code, every interaction works.
+- **Art direction starts with the content.** The research deck uses journal plates and error bars; the robotics deck uses a control-room blueprint; the product deck uses a pricing page. They do not share a palette, a type system or a layout.
+- **22 skills, read on demand.** A director skill sequences the work; specialists cover content analysis, storytelling, art direction, style selection, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA and delivery. A skill is loaded when a task needs it, not pasted into context at the start.
+- **A reference library with numbers.** 15 deep visual styles plus 30 style recipes, 30 layout patterns, 20 palettes, 15 type pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures and 10 3D patterns.
+- **A deck runtime that behaves like software.** Fixed 1600×900 canvas, fit-to-window scaling, speaker-driven fragments, layer transitions, slide lifecycle and resource disposal, overview thumbnails, speaker notes, timer, presenter sync, hash routing, black screen, fullscreen HUD and print/PDF mode.
+- **Motion that is actually running.** The V5 engine uses one orchestrator clock, three quality tiers, six particle modes, SVG/network/radar line engines, nine ambient backgrounds, CJK-aware kinetic type, scroll motion and 15 demos. The GIF below is a capture; the demo is live.
+- **Real scenes and interactions.** Six Three.js scenes with quality caps, reduced-motion frames, CSS fallback and disposal. Nine keyboard-operable components: tabs, disclosure, reveal, range, compare, hotspots, lightbox, stepper and timeline.
+- **Two output modes.** Fixed-canvas decks and a responsive editorial report, built from the same visual-engine contract.
+- **Verification you can re-run.** Playwright smoke tests, per-slide screenshots, overflow and console checks, interaction assertions, motion pixel proofs, performance budgets and deck audits. The release gate refuses `NOT_RUN` as `PASS`.
 
-## The three benchmarks
+The pipeline behind all of this is one line:
 
-| | Deck | Direction | What it proves |
-| --- | --- | --- | --- |
-| **A** | *Microplastics at the tidal margin* (research) | Scientific journal × field notebook; paper, teal, ochre, vermillion | Error bars, log axes, linked panels, residual diagnostics, honest synthetic-data labels |
-| **B** | *ORCA-1 inspection robot* (engineering) | Technical blueprint × cinematic engineering; navy/cream acts, cyan/amber | Procedural Three.js rover, exploded assembly, FOV toggles, SLAM grid, PID slider, timing budget |
-| **C** | *A deck is not a template* (system demo) | Soft-gradient journal plate with live 3D; Nature/Science/Lancet/NEJM/Cell palettes | Fragments, presenter notes, shader field, data plate, runtime walkthrough |
+```
+Content Analysis → Storytelling → Art Direction → Design System → Motion
+→ Interaction → Frontend Engineering → Visual QA → Delivery
+```
 
-### Additional decks
+## Gallery
 
-- *Signals & Systems — one world, six notations* (`examples/signals/`) — a course talk whose six visual languages are the argument; Three.js wave fields and custom scene code.
-- *Aperture spatial knowledge workbench* (`examples/product/`) — the product narrative: 3D aperture cover, interactive knowledge graph, README/MAP/COMPOSE demo, pricing toggle, 2×2 map. It does not use the V3 fragment library.
+Five disciplines and two more entries. Every image below is a real build. None is a mockup.
 
-Each entry has its own art direction, type voices, palette and motion grammar. The shared engine is the only common skin.
-
-### Preview
-
-| Scientific | Robotics | Product (additional) |
+| Scientific research | Engineering / Robotics | Product narrative |
 | --- | --- | --- |
-| ![Scientific data plate](assets/previews/scientific-data.webp) | ![Robotics exploded hardware](assets/previews/robotics-hardware.webp) | ![Product knowledge graph](assets/previews/product-insight.webp) |
+| <a href="https://opensci.icu/examples/scientific/"><img src="assets/previews/scientific-data.webp" alt="Scientific data plate with error bars and log axes" width="380" /></a> | <a href="https://opensci.icu/examples/robotics/"><img src="assets/previews/robotics-hardware.webp" alt="ORCA-1 exploded hardware view" width="380" /></a> | <a href="https://opensci.icu/examples/product/"><img src="assets/previews/product-insight.webp" alt="Aperture knowledge graph" width="380" /></a> |
+| **Microplastics at the tidal margin**<br>Journal plates, error bars, linked panels, residual diagnostics and labelled synthetic data. | **ORCA-1 inspection robot**<br>A procedural Three.js rover, exploded view, sensor FOV, SLAM grid, PID control and a timing budget. | **Aperture spatial knowledge desk**<br>An interactive knowledge graph, a READ / MAP / COMPOSE demo, a pricing toggle and stated assumptions. |
 
-| Journal (additional) | Signals (additional) |
-| --- | --- |
-| ![Journal cover](assets/previews/journal-cover.webp) | ![Signals frequency](assets/previews/signals-frequency.webp) |
+| Signals & Systems | Editorial report | Data field note |
+| --- | --- | --- |
+| <a href="https://opensci.icu/examples/signals/"><img src="assets/previews/signals-frequency.webp" alt="Signals frequency domain slide" width="380" /></a> | <a href="https://opensci.icu/examples/editorial/"><img src="assets/previews/editorial-cover.webp" alt="The Testimony of Images editorial report" width="380" /></a> | <a href="https://opensci.icu/examples/east-climate/"><img src="assets/previews/east-climate-cover.webp" alt="East China 2024 climate field note" width="380" /></a> |
+| **One world, six notations**<br>Six visual languages are the argument: time, convolution, spectrum, complex plane, sampling and systems. | **The Testimony of Images**<br>A scrollable visual essay. Desktop and phone layouts are both first-class; public-domain plates are recorded in a manifest. | **East China's 2024**<br>Real ERA5 and GISTEMP data shown through maps, anomalies, extreme days and global context. |
 
-## The editorial report
+There is also **A deck is not a template** — a print-proof system demo with fragments, speaker notes and a runtime walkthrough. Open it at [examples/journal](https://opensci.icu/examples/journal/).
 
-`examples/editorial/` is not a deck. It is a responsive, scrollable visual essay — *图像的证词 (The Testimony of Images)* — and the first artifact built in `report` mode: desktop and phone layouts are both first-class, with no fixed canvas and no mobile exception.
+The art direction changes between entries on purpose: paper, teal, ochre and vermillion for research; navy, cyan and amber for engineering; warm black, cream and vermillion for product; a deep green archival field for the editorial report.
 
-It declares its composition on the root element: three background systems, five font-color systems and the actual family count. The build computes 11 font families in 5 font-color systems across 10 cards and six archival plates, with the Latin faces bundled and three macOS CJK faces as system fallbacks; each plate is used once and recorded in `examples/editorial/assets.manifest.json` with source, license, sha256 hash and score. The browser audit passes at 1440×1000 and 390×844 with zero duplicate cards, zero horizontal overflow and zero console errors.
+## Motion Design Engine (V5)
 
-Read the engine contract in [`references/visual-engine/README.md`](references/visual-engine/README.md) and the worked build notes in [`examples/editorial/DESIGN-NOTES.md`](examples/editorial/DESIGN-NOTES.md).
+<p align="center">
+  <img src="assets/motion/opensci-motion.gif" alt="Real-time ambient particle field from the OpenSci motion engine" width="640" />
+</p>
 
-## Quick start
+The GIF is a capture of the real component. The component itself runs at [opensci.icu/gallery.html](https://opensci.icu/gallery.html): 15 demos, each with its own start, pause, reset and parameter controls. There is no video and no pre-rendered animation.
 
-```bash
-npm install
-npm run dev
-```
-
-Open `http://127.0.0.1:5173` for the landing page, or go directly to:
-
-- `http://127.0.0.1:5173/examples/scientific/`
-- `http://127.0.0.1:5173/examples/robotics/`
-- `http://127.0.0.1:5173/examples/journal/`
-- `http://127.0.0.1:5173/examples/signals/`
-- `http://127.0.0.1:5173/examples/product/`
-- `http://127.0.0.1:5173/examples/editorial/`
-
-Build and verify:
+- One orchestrator clock with named pause reasons, visibility handling and a shared FPS budget.
+- Three quality tiers (`high`, `balanced`, `lite`) that rescale particle counts, DPR, links, glow and WebGL availability.
+- Six particle modes (ambient, flow, network, morph, interactive, scientific), SVG line engines, network fields and radar sweeps.
+- Nine ambient backgrounds, CJK-aware kinetic type, scroll-linked motion and cinematic transitions.
+- Reduced-motion frames and static fallbacks are part of the component contract.
 
 ```bash
-npm run check         # TypeScript + skill/frontmatter/catalogue/placeholder checks
-npm run test          # Playwright smoke suite (five decks, landing, editorial)
-npm run qa            # per-slide screenshots, overflow, console/network, interactions
-npm run audit:assets  # static asset-manifest validation across the examples
-npm run audit:visual  # browser audit of the editorial report (dev server running)
-npm run build         # static output in dist/
+npm run motion:audit    # pixel-level motion evidence for every deck
+npm run motion:shots    # baseline screenshots
 ```
 
-For a WebGL deck, run `npm run perf` and `npm run audit:deck` with the dev server running. Evidence lands in `qa/perf/` and `qa/deck-audit/`; see `references/presentation-engine/performance.md` for the verdict rubric.
-
-Install as an Agent Skill:
-
-```bash
-npm run install:skills
-```
-
-## Presenting
+## Presentation Runtime (V3)
 
 | Key | Action |
 | --- | --- |
 | → / ↓ / Space / PageDown / Enter | next fragment, then next slide |
 | ← / ↑ / Backspace / PageUp | previous fragment, then previous slide |
-| Shift + → / Shift + ← | skip fragments and change slide |
+| Shift + → / Shift + ← | skip fragments, change slide |
 | Home / End | first / last |
 | G / O | overview |
 | N / S | speaker notes |
@@ -106,40 +114,132 @@ npm run install:skills
 | ? | shortcut help |
 | Esc | exit black / close overlay |
 
-Append `?print=1` to any deck URL for a printable 16:9 sequence; fragments print in their final state. Use the browser's “Save as PDF” — the export is the browser's print output, not a fabricated vector document.
+Append `?print=1` to any deck URL for a printable 16:9 sequence; fragments print in their final state. Use the browser's “Save as PDF”. The export is the browser's print output, not a fabricated vector document.
 
-## Offline
+Both artifact modes share one contract:
 
-The build uses relative asset paths and bundles every Latin font. CJK falls back to the platform's system faces. There are no API calls, CDN fonts or remote images at runtime. Build once and serve `dist/` with any static server:
+- **Deck** — fixed 1600×900 canvas, fit-to-window scaling, slide lifecycle and resource disposal.
+- **Report** — no fixed canvas; responsive desktop and phone layouts, scroll-driven reading rhythm.
+
+## Agent Skills architecture
+
+The repository root is a valid Agent Skill: `SKILL.md` + `skills/<name>/SKILL.md` + `references/`.
+
+```
+SKILL.md                         main skill: routing + hard rules
+skills/                          21 sub-skills
+  presentation-director/         workflow, evidence ledger, release gate
+  content-analysis/              claims, evidence, tension, cuts
+  storytelling/                  narrative arcs, beats, opening and close
+  art-direction/                 concept, type voices, color fields
+  design-language/               tokens, components, materials, states
+  style-atlas/                   30 recipes, fusions, chapter rotation
+  typography/ color-design/ layout-engine/
+  scientific-visualization/ diagram-engineering/ three-dimensional/
+  infographic-design/ visual-assets/ motion-design/
+  interaction-design/ presentation-navigation/
+  frontend-engineering/ accessibility/ visual-qa/ deployment-delivery/
+references/                      loaded on demand: styles, layouts, palettes,
+                                 charts, motion, interaction, diagrams, 3D, QA
+```
+
+The main skill keeps only routing and hard rules. When a task hits a domain, the matching `SKILL.md` and reference entries are read. That is why a 200-page catalogue does not occupy the context at the start.
+
+## QA & verification
 
 ```bash
-npm run serve
+npm run check         # TypeScript + project structure + skill/frontmatter + assets + SEO
+npm run test          # Playwright smoke suite (six decks, landing, English home, editorial)
+npm run qa            # per-slide screenshots, overflow, console/network, interactions
+npm run audit:assets  # static asset-manifest validation across the examples
+npm run audit:visual  # browser audit of the editorial report (dev server running)
+npm run build         # static output in dist/
 ```
+
+For a WebGL deck, run `npm run perf` and `npm run audit:deck` with the dev server running. Evidence lands in `qa/perf/` and `qa/deck-audit/`; the verdict rubric is in `references/presentation-engine/performance.md`.
+
+Current evidence, recorded on 2026-12-09:
+
+- Playwright QA: 62 slides, six decks, 0 blocking console errors, 0 failed local asset/font requests, 15 interaction readouts with 0 errors, 0 mobile overflow.
+- Performance audit: PASS for scientific, robotics, journal, signals and east-climate (0 console errors, 0 failed requests, 0 mobile overflow). FPS is advisory under headless SwiftShader.
+- Deck audit: CONDITIONAL_PASS for five decks, 0 clipped text, 0 duplicate screenshots, 0 zero-opacity slides. Only non-clipped glyph-bounding-box warnings remain.
+- ACQAS self-test: 14/14. Scientific and east-climate reach `PASSED WITH LIMITATIONS`; robotics stays `BLOCKED` because R003's 3D perception/SLAM/planning requirement is unmet (Canvas2D). The harness keeps it blocked instead of rewording the requirement.
+
+`IMPLEMENTED` is not `VERIFIED`, and `NOT_RUN` is never `PASS`. Synthetic data is labelled in every deck and every `data.ts`. Every asset is used once, with its source, license, sha256 hash and score recorded in the work's manifest. If a check fails, it is reported as `FAIL` or `NOT_RUN`. A slide nobody has looked at is not done. The three pressure-test works are labelled `simulated-pressure-test`: they prove the harness rejects incomplete delivery, not that a third-party agent was tested.
+
+## Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://127.0.0.1:5173` for the landing page, or go directly to:
+
+- [Scientific research](http://127.0.0.1:5173/examples/scientific/) — microplastics at the tidal margin
+- [Engineering / Robotics](http://127.0.0.1:5173/examples/robotics/) — ORCA-1 inspection robot
+- [Product narrative](http://127.0.0.1:5173/examples/product/) — Aperture spatial knowledge desk
+- [Signals & Systems](http://127.0.0.1:5173/examples/signals/) — one world, six notations
+- [Editorial report](http://127.0.0.1:5173/examples/editorial/) — The Testimony of Images
+- [System demo](http://127.0.0.1:5173/examples/journal/) — A deck is not a template
+- [Data field note](http://127.0.0.1:5173/examples/east-climate/) — East China's 2024
+
+Build and serve offline:
+
+```bash
+npm run build
+npm run serve          # serves dist/ at http://127.0.0.1:4173
+```
+
+The build uses relative asset paths and bundles every Latin font. CJK falls back to the platform's system faces. There are no API calls, CDN fonts or remote images at runtime.
+
+## Install as an Agent Skill
+
+```bash
+npm run install:skills
+```
+
+Default destination:
+
+```
+${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}/opensci-presentation
+```
+
+The installer copies `SKILL.md`, `skills/`, `references/` and `LICENSE`. It refuses to overwrite an existing install unless you pass `--force`:
+
+```bash
+npm run install:skills -- --force
+```
+
+Preview without writing:
+
+```bash
+npm run install:skills -- --dry-run
+```
+
+Restart the agent session after installing. Other Agent Skills-compatible hosts can copy the same four paths into their own skills directory.
 
 ## Project structure
 
 ```
 SKILL.md                  main skill: routing + hard rules
 skills/                   21 sub-skills
-references/               visual styles, layouts, palettes, charts, QA, visual-engine, presentation-engine…
-design-system/            tokens, fonts, color themes, materials, grids, backgrounds, cards
-engine/src/               deck runtime, steps, presenter, scenes, interactions, charts, 3D
-examples/                 benchmark decks, additional decks, a responsive report
-assets/previews/          WebP stills used by the landing page
-scripts/                  QA capture, interaction tests, checks, audits, installer
+references/               visual styles, layouts, palettes, charts, QA,
+                          visual-engine, presentation-engine, acqas
+design-system/            tokens, fonts, color themes, materials, grids,
+                          backgrounds, cards
+engine/src/               deck runtime, steps, presenter, scenes,
+                          interactions, charts, 3D, motion
+examples/                 seven runnable entries
+assets/previews/          real WebP stills used by the landing page and README
+assets/brand/             logo and 1200×630 social card
+assets/motion/            captured motion GIF
+scripts/                  QA capture, interaction tests, checks, audits,
+                          SEO gate, OG renderer, installer, deploy
 tests/                    Playwright smoke suite
 docs/                     install, usage, skills, architecture, QA, credits
+public/                   robots.txt, sitemap.xml, manifest, 404, OG image
 ```
-
-## Honesty rules
-
-- Synthetic and demo data are labelled in every deck and every `data.ts`.
-- Measured, simulated, designed, assumed and missing evidence are different states and are named as such.
-- A slide that has not been visually reviewed is not called done.
-- A failing check is reported as `FAIL` or `NOT_RUN`, never averaged away.
-- Every asset is used once; its source, license, sha256 hash and score are recorded in the work's manifest.
-- V3 evidence (2026-12-07): the Playwright suite passes; the performance audit is PASS for scientific, robotics, journal and signals (0 console errors, 0 failed requests, 0 mobile overflow); the deck audit is CONDITIONAL_PASS with 0 clipped text, 0 duplicate screenshots and only non-clipped glyph-bounding-box warnings. Composition, hierarchy and reading path remain human gates.
-- No commercial copyrighted assets are bundled. See [attributions](docs/attributions.md).
 
 ## Documentation
 

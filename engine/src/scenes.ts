@@ -13,6 +13,8 @@ export interface SceneOptions {
   speed?: number;
   /** Pointer parallax on the camera (desktop only). */
   parallax?: boolean;
+  /** Enable OrbitControls so the viewer can drag the scene. */
+  draggable?: boolean;
   className?: string;
   ariaLabel?: string;
 }
@@ -79,7 +81,7 @@ function sceneHost(
   let stage: Stage;
   try {
     stage = createStage(ctx, canvas, {
-      controls: false,
+      controls: options.draggable === true,
       position: [0, 0.8, 6.4],
       target: [0, 0, 0],
       background: null,

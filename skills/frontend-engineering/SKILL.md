@@ -140,3 +140,7 @@ FAILURES: none / list
 - A responsive reflow that breaks the 1600×900 composition.
 - CDN fonts in an offline deck.
 - A 3D scene that blocks the first slide from appearing.
+
+## ACQAS compliance
+
+Runtime claims need recorded evidence: zero console/page errors, zero failed local requests, offline build behavior, ready/switch budgets and memory from `perf-audit.mjs`. Evidence older than the newest source change is stale and cannot support `VERIFIED`. Source review, a type check, or a successful build is never a substitute for a browser run.

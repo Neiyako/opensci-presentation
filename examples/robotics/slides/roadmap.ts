@@ -148,7 +148,7 @@ export const roadmap: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '10 / ROADMAP & CLOSE'),
+            h('div', { class: 'rb-kicker' }, '12 / ROADMAP & CLOSE'),
             h('h1', { class: 'rb-title' }, '先失效安全，再追求性能'),
             h(
               'p',
@@ -159,7 +159,7 @@ export const roadmap: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '10'),
+            h('span', { class: 'rb-index' }, '12'),
             h('span', { class: 'rb-mono' }, 'ROADMAP / 2026–2027'),
             tag('CURRENT: LAB', 'amber'),
           ),

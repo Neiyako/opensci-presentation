@@ -215,7 +215,7 @@ export const cover: SlideMeta = {
           },
           h('span', null, 'OPENSCI ENGINEERING · DEMO SYSTEM'),
           h('span', null, '所有指标为设计目标或仿真结果'),
-          h('span', { class: 'rb-mono' }, '11 SLIDES / 18 MIN'),
+          h('span', { class: 'rb-mono' }, '12 SLIDES / 18 MIN'),
         ),
         h('div', { class: 'rb-cover__vertical' }, 'SYSTEMS / 01'),
         legal,

@@ -28,7 +28,7 @@ const VERSION = /^\d+\.\d+\.\d+$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const HASH = /^sha256:[0-9a-f]{64}$/;
-const REFERENCE = /data-asset-id\s*=\s*["']([^"']+)["']/g;
+const REFERENCE = /data-asset-id\s*=\s*["']([^"']+)["']|['"]data-asset-id['"]\s*:\s*['"]([^'"]+)['"]/g;
 const SOURCE_FILE = /\.(?:html|ts|tsx|css|js)$/;
 
 const ALLOWED_LICENSES = [
@@ -204,7 +204,7 @@ async function countReferences(workDir) {
       continue;
     }
     for (const match of source.matchAll(REFERENCE)) {
-      const id = match[1].trim();
+      const id = (match[1] ?? match[2]).trim();
       counts.set(id, (counts.get(id) ?? 0) + 1);
     }
   }

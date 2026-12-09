@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opensci.local/schemas/requirement-manifest.schema.json",
+  "title": "ACQAS Requirement Manifest",
+  "description": "One record per user requirement. VERIFIED requires fresh browser evidence; MUST requirements cannot be removed, downgraded or self-exempted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "work",
+    "mode",
+    "artifact",
+    "provenance",
+    "request",
+    "requirements"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "work": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+    "title": { "type": "string" },
+    "builder": { "type": "string" },
+    "mode": { "enum": ["strict", "balanced", "rapid"] },
+    "artifact": { "enum": ["deck", "report"] },
+    "prototype": { "type": "boolean" },
+    "provenance": { "enum": ["user", "simulated-pressure-test"] },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "pageCount": { "type": "integer", "minimum": 1 },
+    "stack": { "type": "array", "items": { "type": "string" } },
+    "features": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "motion",
+          "three-d",
+          "interaction",
+          "presenter",
+          "offline",
+          "fragments",
+          "charts",
+          "responsive"
+        ]
+      }
+    },
+    "dismissedCandidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "reason"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^C[0-9]{3}$" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/requirement" }
+    },
+    "amendments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/amendment" }
+    },
+    "simplifications": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/simplification" }
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "type",
+        "priority",
+        "modules",
+        "plan",
+        "verification",
+        "implementation",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^R[0-9]{3}$" },
+        "source": { "enum": ["user", "derived", "simulated-pressure-test"] },
+        "sourceQuote": { "type": "string", "minLength": 1 },
+        "type": {
+          "enum": [
+            "content",
+            "visual",
+            "layout",
+            "typography",
+            "color",
+            "asset",
+            "motion",
+            "interaction",
+            "three-d",
+            "presentation",
+            "performance",
+            "accessibility",
+            "engineering",
+            "delivery"
+          ]
+        },
+        "priority": { "enum": ["MUST", "SHOULD", "MAY"] },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "plan": { "type": "string", "minLength": 1 },
+        "verification": { "type": "string", "minLength": 1 },
+        "implementation": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "status": {
+          "enum": [
+            "NOT_STARTED",
+            "IN_PROGRESS",
+            "IMPLEMENTED",
+            "VERIFIED",
+            "BLOCKED",
+            "EXEMPTED"
+          ]
+        },
+        "blocker": { "type": "string", "minLength": 1 },
+        "exemption": { "$ref": "#/$defs/exemption" },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "BLOCKED" } }, "required": ["status"] },
+          "then": { "required": ["blocker"] }
+        },
+        {
+          "if": { "properties": { "status": { "const": "EXEMPTED" } }, "required": ["status"] },
+          "then": { "required": ["exemption"] }
+        },
+        {
+          "if": { "properties": { "status": { "const": "VERIFIED" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "implementation": { "minItems": 1 },
+              "evidence": { "minItems": 1 },
+              "verification": { "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "exemption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "approvedBy", "approvedAt"],
+      "properties": {
+        "reason": { "type": "string", "minLength": 1 },
+        "approvedBy": { "enum": ["user", "simulated-pressure-test"] },
+        "approvedAt": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string" }
+      }
+    },
+    "amendment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "summary", "approvedBy", "approvedAt"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^A[0-9]{3}$" },
+        "source": { "enum": ["user", "simulated-pressure-test"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "approvedBy": { "enum": ["user", "simulated-pressure-test"] },
+        "approvedAt": { "type": "string", "minLength": 1 },
+        "addedRequirementIds": { "type": "array", "items": { "type": "string" } },
+        "removedRequirementIds": { "type": "array", "items": { "type": "string" } },
+        "downgradedRequirementIds": { "type": "array", "items": { "type": "string" } },
+        "requestSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "simplification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["area", "detail", "approvedBy"],
+      "properties": {
+        "area": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 },
+        "approvedBy": { "enum": ["user", "mode-policy"] }
+      }
+    }
+  }
+}

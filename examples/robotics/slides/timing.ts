@@ -72,7 +72,7 @@ function donut(): SVGElement {
 
 export const timing: SlideMeta = {
   id: 'timing',
-  chapter: '系统',
+  chapter: '控制',
   title: '200 毫秒的闭环',
   kind: '时延预算',
   transition: 'blur',
@@ -89,7 +89,7 @@ export const timing: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '08 / SYSTEM CLOSED LOOP'),
+            h('div', { class: 'rb-kicker' }, '10 / SYSTEM CLOSED LOOP'),
             h('h1', { class: 'rb-title' }, '200 毫秒之内，完成一次看见与行动'),
             h(
               'p',
@@ -100,7 +100,7 @@ export const timing: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '08'),
+            h('span', { class: 'rb-index' }, '10'),
             h('span', { class: 'rb-mono' }, 'TIMING BUDGET / 5 Hz'),
             tag('BUDGET', 'amber'),
           ),
@@ -194,7 +194,7 @@ export const timing: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, 'SENSOR → PERCEPTION → PLAN → CONTROL → ACTUATION'),
           h('span', null, '每个模块都有失败方式，默认落到安全态'),
-          h('span', { class: 'rb-mono' }, '09 / 11'),
+          h('span', { class: 'rb-mono' }, '10 / 12'),
         ),
       ),
     );

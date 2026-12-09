@@ -16,13 +16,17 @@ npm install
 npm run dev
 ```
 
-打开 `http://127.0.0.1:5173`。首页列出五套案例：
+打开 `http://127.0.0.1:5173`。首页列出七个入口：
 
 - `/examples/scientific/` — 科研汇报
 - `/examples/robotics/` — 工程答辩
 - `/examples/product/` — 产品叙事
-- `/examples/journal/` — 顶刊图版专题
+- `/examples/journal/` — 系统演示
 - `/examples/signals/` — 概念教学演示
+- `/examples/editorial/` — 可滚动视觉论文
+- `/examples/east-climate/` — 气候数据案例
+
+英文首页在 `/en/`，动效库在 `/gallery.html`。
 
 ## 安装为 Agent Skill
 

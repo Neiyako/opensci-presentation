@@ -85,6 +85,20 @@ const required = [
   'design-system/cards/cards.css',
   'scripts/check-assets.mjs',
   'scripts/audit-visual.mjs',
+  'scripts/acqas.mjs',
+  'scripts/acqas-motion.mjs',
+  'scripts/acqas-probes.mjs',
+  'scripts/acqas-pressure.mjs',
+  'references/acqas/README.md',
+  'references/acqas/execution-protocol.md',
+  'references/acqas/requirement-manifest.md',
+  'references/acqas/requirement-manifest.schema.json',
+  'references/acqas/compliance-modes.md',
+  'references/acqas/forbidden-shortcuts.md',
+  'references/acqas/module-loading.md',
+  'references/acqas/pre-delivery-critic.md',
+  'references/acqas/delivery-report.md',
+  'references/acqas/audit-2026-12.md',
   'examples/editorial/index.html',
   'examples/editorial/assets.manifest.json',
   'examples/editorial/assets/ATTRIBUTION.md',
@@ -218,7 +232,20 @@ for (const path of sourceFiles) {
     if (pattern.test(source)) fail(path, `placeholder text ${pattern}`);
   }
   if (/https?:\/\/fonts\.googleapis\.com/.test(source)) fail(path, 'remote Google Fonts');
-  if (/(?:src|href)="https?:\/\//.test(source)) fail(path, 'remote script/style/image');
+  // Remote scripts, images and embedded media would break the offline build.
+  for (const match of source.matchAll(
+    /<(script|img|iframe|source|video|audio)\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["']/gi,
+  )) {
+    fail(path, `remote ${match[1]}: ${match[2]}`);
+  }
+  // <link> may point to the canonical URL or an hreflang alternate; other
+  // remote <link> targets (styles, preloads, icons) would still break offline.
+  for (const match of source.matchAll(/<link\b[^>]*>/gi)) {
+    const tag = match[0];
+    if (!/\bhref=["']https?:\/\//i.test(tag)) continue;
+    if (/\brel=["'](?:canonical|alternate)["']/i.test(tag)) continue;
+    fail(path, `remote link: ${tag}`);
+  }
   if (/url\(\s*['"]?https?:\/\//.test(source)) fail(path, 'remote CSS asset');
   if (/@import\s+(?:url\()?['"]https?:\/\//.test(source)) fail(path, 'remote CSS import');
 }

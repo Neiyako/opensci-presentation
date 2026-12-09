@@ -247,7 +247,31 @@ npm run perf
 npm run audit:deck
 ```
 
-Evidence lands in `qa/perf/` and `qa/deck-audit/`. The `qa` harness covers scientific, robotics, product, journal and signals.
+Evidence lands in `qa/perf/` and `qa/deck-audit/`. The `qa` harness covers scientific, robotics, east-climate, product, journal and signals.
+
+### ACQAS release gate
+
+For a work that must ship, ACQAS binds the brief to evidence instead of trusting a checklist:
+
+```bash
+npm run acqas -- init --work <work> --mode strict --artifact deck --request path/to/brief.md
+npm run acqas -- validate --work <work>
+npm run acqas -- scan --work <work>
+BASE_URL=http://127.0.0.1:5173 npm run acqas:motion -- --work <work>
+BASE_URL=http://127.0.0.1:5173 npm run acqas:probes -- --work <work>
+npm run acqas -- gate --work <work>
+npm run acqas -- report --work <work>
+```
+
+`validate` rejects an unmapped brief sentence, a missing module quote, a changed request hash, a removed requirement, a stale evidence file, and a `MUST` that is only `IMPLEMENTED`. `gate` requires the applicable deck/report audit, motion pixel proof, interaction/presenter/fragment probes, performance evidence for WebGL, and a two-round `critic.json`. `report` writes `qa/acqas/<work>/delivery-report.md` with one of four verdicts. The protocol and field rules are in `references/acqas/`.
+
+The three pressure-test works are rebuilt from simulated briefs:
+
+```bash
+npm run acqas:pressure
+```
+
+They prove the gate rejects incomplete delivery; they do not claim a third-party agent was tested.
 
 ### Build an editorial report
 

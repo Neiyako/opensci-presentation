@@ -1,0 +1,207 @@
+{
+  "version": "1.0.0",
+  "work": "east-climate",
+  "styleProfile": {
+    "primaryStyle": "scientific-atlas-plate",
+    "secondaryStyle": "field-note-editorial",
+    "palette": [
+      "#f2ead9",
+      "#1c1a17",
+      "#b23a2e",
+      "#2e5a73",
+      "#a97142"
+    ],
+    "material": "xuan paper grain + contour lines + ink rule",
+    "light": "flat daylight, no photographic light",
+    "imageLanguage": "locally generated data plates in paper, ink and mineral pigments",
+    "composition": "asymmetric plate with a wide chart field and a narrow reading rail",
+    "rules": [
+      "no stock photography",
+      "no 3D renders",
+      "every plate regenerated from vendored data",
+      "one use per plate"
+    ]
+  },
+  "items": [
+    {
+      "id": "map-annual",
+      "file": "map-annual.png",
+      "sourceUrl": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+      "originalName": "map-annual.png",
+      "topic": "华东 8 城 2024 年平均气温分布图",
+      "style": "paper atlas choropleth with schematic boundaries",
+      "dominantColor": "#2e5a73",
+      "width": 1920,
+      "height": 2010,
+      "license": "CC BY 4.0",
+      "author": "OpenSci East Climate (generated plate)",
+      "credit": "本地 Python 脚本生成；气温为 ERA5 再分析（Copernicus Climate Change Service，经 Open-Meteo 提取），省界为 Natural Earth 1:10m（public domain）。",
+      "hash": "sha256:f61669b10d32ab92a1b7f528c408c26d195845b958d9b43cfd1d554050f4b6a1",
+      "score": {
+        "relevance": 30,
+        "style": 24,
+        "color": 19,
+        "composition": 14,
+        "quality": 9,
+        "total": 96
+      },
+      "usage": {
+        "location": "space.plate.map",
+        "purpose": "空间页主图：同一年八个查询点的年均温梯度",
+        "role": "chart-plate",
+        "status": "generated"
+      },
+      "alt": "华东八城 2024 年平均气温地图：福州 22.4 度最深，青岛 14.5 度最浅，等温色带自南向北递减。"
+    },
+    {
+      "id": "calendar-monthly",
+      "file": "calendar-monthly.png",
+      "sourceUrl": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+      "originalName": "calendar-monthly.png",
+      "topic": "华东 8 城 2024 年逐月平均气温日历图",
+      "style": "calendar heat matrix on paper",
+      "dominantColor": "#b23a2e",
+      "width": 2280,
+      "height": 1440,
+      "license": "CC BY 4.0",
+      "author": "OpenSci East Climate (generated plate)",
+      "credit": "本地 Python 脚本生成；月均气温来自 ERA5 再分析日值（Copernicus Climate Change Service，经 Open-Meteo 提取）。",
+      "hash": "sha256:513f79980ab1f9041636b7dab8dc13f4f36660349e9245272e08044a374a1b09",
+      "score": {
+        "relevance": 29,
+        "style": 23,
+        "color": 19,
+        "composition": 13,
+        "quality": 9,
+        "total": 93
+      },
+      "usage": {
+        "location": "season.plate.calendar",
+        "purpose": "季节页主图：八城 × 十二月的月均温矩阵，显示同月南北差与年较差",
+        "role": "chart-plate",
+        "status": "generated"
+      },
+      "alt": "八座城市十二个月的月均气温矩阵：济南一月为零下 0.7 度，福州一月 12.7 度；年较差福州 19.3 度、济南 28.9 度。"
+    },
+    {
+      "id": "dumbbell-extremes",
+      "file": "dumbbell-extremes.png",
+      "sourceUrl": "https://open-meteo.com/en/docs/historical-weather-api",
+      "originalName": "dumbbell-extremes.png",
+      "topic": "华东 8 城 2024 年高温日与霜冻日对比",
+      "style": "diverging dumbbell chart, two mineral pigments",
+      "dominantColor": "#b23a2e",
+      "width": 2220,
+      "height": 1350,
+      "license": "CC BY 4.0",
+      "author": "OpenSci East Climate (generated plate)",
+      "credit": "本地 Python 脚本生成；日最高与日最低气温来自 ERA5 再分析（Copernicus Climate Change Service，经 Open-Meteo 提取）。",
+      "hash": "sha256:e0388f22c33010f678c7eb890525255c128e34b43d4f5d324ef2e0a51352a222",
+      "score": {
+        "relevance": 30,
+        "style": 23,
+        "color": 19,
+        "composition": 14,
+        "quality": 9,
+        "total": 95
+      },
+      "usage": {
+        "location": "extremes.plate.dumbbell",
+        "purpose": "极端页主图：霜冻日与高温日分列零线两侧，暴露同城两端",
+        "role": "chart-plate",
+        "status": "generated"
+      },
+      "alt": "八城高温日与霜冻日哑铃图：杭州 65 个高温日、15 个霜冻日；济南 12 个高温日、89 个霜冻日；青岛 0 个高温日、61 个霜冻日。"
+    },
+    {
+      "id": "series-shanghai",
+      "file": "series-shanghai.png",
+      "sourceUrl": "https://archive-api.open-meteo.com/v1/archive?latitude=31.2304&longitude=121.4737&start_date=2024-01-01&end_date=2024-12-31&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min&models=era5",
+      "originalName": "series-shanghai.png",
+      "topic": "上海 2024 年逐日气温序列与 31 日滑动平均",
+      "style": "daily envelope with rolling line on paper",
+      "dominantColor": "#2e5a73",
+      "width": 2280,
+      "height": 1200,
+      "license": "CC BY 4.0",
+      "author": "OpenSci East Climate (generated plate)",
+      "credit": "本地 Python 脚本生成；上海逐日气温查询自 Open-Meteo 历史 API（model=ERA5，Copernicus Climate Change Service）。",
+      "hash": "sha256:90c3ad1a7b3ca81f0774d696f80ec5036b54ea91c4732768ff7b0cd917101eab",
+      "score": {
+        "relevance": 30,
+        "style": 23,
+        "color": 18,
+        "composition": 14,
+        "quality": 9,
+        "total": 94
+      },
+      "usage": {
+        "location": "daily.plate.series",
+        "purpose": "日尺度页主图：逐日波动与 31 日滑动平均，说明均值掩盖极端",
+        "role": "chart-plate",
+        "status": "generated"
+      },
+      "alt": "上海 2024 年逐日气温序列：日均温细线在 5.3 至 31.5 度之间波动，31 日滑动平均线平滑穿过；日最高 37.8 度、日最低零下 4.8 度。"
+    },
+    {
+      "id": "gistemp-stripes",
+      "file": "gistemp-stripes.png",
+      "sourceUrl": "https://data.giss.nasa.gov/gistemp/",
+      "originalName": "gistemp-stripes.png",
+      "topic": "GISTEMP v4 全球年均距平 1880–2025",
+      "style": "warming stripes + anomaly line on ink ground",
+      "dominantColor": "#7f241c",
+      "width": 2280,
+      "height": 1260,
+      "license": "CC BY 4.0",
+      "author": "OpenSci East Climate (generated plate)",
+      "credit": "本地 Python 脚本生成；数据为 NASA GISS GISTEMP v4 全球陆海年均距平（基准期 1951–1980）。",
+      "hash": "sha256:ba4d67b88fd804fe19af4a9913d114c4dfa5640a8e99effa7febb23c968854f3",
+      "score": {
+        "relevance": 30,
+        "style": 24,
+        "color": 19,
+        "composition": 13,
+        "quality": 9,
+        "total": 95
+      },
+      "usage": {
+        "location": "global.plate.stripes",
+        "purpose": "全球背景页主图：把 2024 放回 146 年距平序列",
+        "role": "chart-plate",
+        "status": "generated"
+      },
+      "alt": "GISTEMP 全球年均距平条纹图：1880 年以来由蓝转红，2024 年以加 1.28 度位于序列顶端，2025 年加 1.19 度次之。"
+    },
+    {
+      "id": "scatter-diurnal",
+      "file": "scatter-diurnal.png",
+      "sourceUrl": "https://archive-api.open-meteo.com/v1/archive?latitude=36.6512&longitude=117.1201&start_date=2024-01-01&end_date=2024-12-31&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min&models=era5",
+      "originalName": "scatter-diurnal.png",
+      "topic": "华东 8 城 2024 年年均温与日较差散点",
+      "style": "annotated scatter on paper, coastal labels by hand",
+      "dominantColor": "#a97142",
+      "width": 1860,
+      "height": 1290,
+      "license": "CC BY 4.0",
+      "author": "OpenSci East Climate (generated plate)",
+      "credit": "本地 Python 脚本生成；年均温与日较差由 ERA5 再分析日值计算（Copernicus Climate Change Service，经 Open-Meteo 提取）。",
+      "hash": "sha256:69523891c65b587cec049888a8efdca3431fd6e9afcb1faca925f3a9ef80bf5f",
+      "score": {
+        "relevance": 29,
+        "style": 23,
+        "color": 18,
+        "composition": 13,
+        "quality": 9,
+        "total": 92
+      },
+      "usage": {
+        "location": "implications.plate.scatter",
+        "purpose": "读法页主图：年均温与日较差的关系，青岛与济南形成沿海—内陆对照",
+        "role": "chart-plate",
+        "status": "generated"
+      },
+      "alt": "八城年均温与日较差散点图：青岛年均 14.5 度、日较差 5.2 度，济南年均 15.4 度、日较差 9.6 度，沿海城市整体偏右下方。"
+    }
+  ]
+}

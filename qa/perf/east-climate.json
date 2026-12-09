@@ -1,0 +1,187 @@
+{
+  "deck": "east-climate",
+  "url": "http://127.0.0.1:5173/examples/east-climate/",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "generatedAt": "2026-12-08T15:29:53.548Z",
+    "headless": true,
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64",
+    "desktopViewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "gpuNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  },
+  "generatedAt": "2026-12-08T15:31:39.857Z",
+  "rubric": {
+    "readyBudgetMs": 6000,
+    "switchBudgetMs": 1200,
+    "overflowBudgetPx": 2,
+    "fpsAdvisory": ">=30 PASS, 15–30 note, <15 warn; never changes the verdict"
+  },
+  "raw": {
+    "readyMs": 272,
+    "slideCount": 10,
+    "slides": [
+      {
+        "id": "cover",
+        "title": "华东的 2024"
+      },
+      {
+        "id": "method",
+        "title": "数据与方法"
+      },
+      {
+        "id": "space",
+        "title": "南北梯度"
+      },
+      {
+        "id": "season",
+        "title": "季节结构"
+      },
+      {
+        "id": "extremes",
+        "title": "高温与霜冻"
+      },
+      {
+        "id": "daily",
+        "title": "上海日序列"
+      },
+      {
+        "id": "global",
+        "title": "146 年序列"
+      },
+      {
+        "id": "limits",
+        "title": "证据边界"
+      },
+      {
+        "id": "implications",
+        "title": "三个观察口径"
+      },
+      {
+        "id": "close",
+        "title": "一组同时成立的气候"
+      }
+    ],
+    "goTimes": [
+      {
+        "index": 1,
+        "id": "method",
+        "ms": 831.7
+      },
+      {
+        "index": 2,
+        "id": "space",
+        "ms": 850.1
+      },
+      {
+        "index": 3,
+        "id": "season",
+        "ms": 758.3
+      },
+      {
+        "index": 4,
+        "id": "extremes",
+        "ms": 802.2
+      },
+      {
+        "index": 5,
+        "id": "daily",
+        "ms": 780.6
+      },
+      {
+        "index": 6,
+        "id": "global",
+        "ms": 875.4
+      },
+      {
+        "index": 7,
+        "id": "limits",
+        "ms": 805.7
+      },
+      {
+        "index": 8,
+        "id": "implications",
+        "ms": 912.9
+      },
+      {
+        "index": 9,
+        "id": "close",
+        "ms": 903.9
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "ms": 6.9
+      }
+    ],
+    "switchMedianMs": 818.7,
+    "switchMaxMs": 912.9,
+    "fpsSamples": [
+      {
+        "index": 6,
+        "id": "global",
+        "frames": 48,
+        "elapsedMs": 1532.5,
+        "fps": 31.3
+      },
+      {
+        "index": 9,
+        "id": "close",
+        "frames": 57,
+        "elapsedMs": 1500.3,
+        "fps": 38
+      },
+      {
+        "index": 0,
+        "id": "cover",
+        "frames": 62,
+        "elapsedMs": 1522.3,
+        "fps": 40.7
+      }
+    ],
+    "fpsMedian": 38,
+    "webglContexts": 0,
+    "memory": {
+      "before": {
+        "usedJSHeapSize": 30354835,
+        "totalJSHeapSize": 33543439,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "after": {
+        "usedJSHeapSize": 28301236,
+        "totalJSHeapSize": 30930012,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "usedDeltaBytes": -2053599
+    },
+    "consoleErrors": [],
+    "failedRequests": [],
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "documentPx": 0,
+        "bodyPx": 0,
+        "deckPx": 0
+      },
+      "overflowPx": 0
+    }
+  },
+  "verdict": {
+    "value": "PASS",
+    "reasons": [],
+    "budgetFailures": [],
+    "hardFailures": [],
+    "fpsAdvisory": "PASS",
+    "environmentNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
+  }
+}

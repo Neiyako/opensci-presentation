@@ -93,3 +93,7 @@ Make research evidence legible and explorable without distorting it. Choose the 
 ## Hand-off
 
 Return to `presentation-director`: chart specifications, data provenance, integrity notes, professional/presentation modes, interaction map, and rendered evidence. Pass layout slots to `layout-engine`; pass annotations and explanatory framing to `infographic-design`; pass implementation details to `frontend-engineering`.
+
+## ACQAS compliance
+
+Every number must trace to the source ledger or be labelled synthetic on the artifact. A chart counts as verified only when it renders in the browser, its interaction (filter, hover, range) changes state, and the critic signs its reading path. Fabricated data, unlabelled simulation, or a chart that exists only in source is a critical finding; the gate blocks release.

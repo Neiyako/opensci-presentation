@@ -1521,12 +1521,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 7px;
+  padding: 4px 8px;
   border: 1px solid rgba(125, 180, 199, 0.4);
   background: rgba(4, 16, 23, 0.84);
   color: var(--fg-2);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1539,6 +1539,12 @@
 .rb-3d-label:hover,
 .rb-3d-label.is-active {
   border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.rb-3d-label:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
   color: var(--accent-2);
 }
 

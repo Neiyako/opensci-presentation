@@ -206,7 +206,8 @@ export const methods: SlideMeta = {
     scene = dataSculpture(ctx, sceneHost, {
       values: SITES.map((site) => site.abundance),
       palette: SITES.map((site) => site.color),
-      ariaLabel: '四个站点微塑料丰度的三维柱状示意，数值为合成演示数据',
+      draggable: true,
+      ariaLabel: '四个站点微塑料丰度的三维柱状示意，可拖拽旋转，数值为合成演示数据',
     });
     scene.setProgress(0);
 

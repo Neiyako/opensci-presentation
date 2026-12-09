@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:5173/examples/signals/",
   "environment": {
     "baseUrl": "http://127.0.0.1:5173",
-    "generatedAt": "2026-12-07T14:43:24.316Z",
+    "generatedAt": "2026-12-08T15:29:53.548Z",
     "headless": true,
     "chromium": "159.0.8154.6",
     "platform": "darwin arm64",
@@ -17,7 +17,7 @@
     },
     "gpuNote": "Headless Chromium may render with SwiftShader/software GPU; fps is advisory only."
   },
-  "generatedAt": "2026-12-07T14:44:42.667Z",
+  "generatedAt": "2026-12-08T15:31:24.755Z",
   "rubric": {
     "readyBudgetMs": 6000,
     "switchBudgetMs": 1200,
@@ -25,7 +25,7 @@
     "fpsAdvisory": ">=30 PASS, 15–30 note, <15 warn; never changes the verdict"
   },
   "raw": {
-    "readyMs": 364,
+    "readyMs": 527,
     "slideCount": 8,
     "slides": [
       {
@@ -65,111 +65,111 @@
       {
         "index": 1,
         "id": "time",
-        "ms": 612.7
+        "ms": 614.2
       },
       {
         "index": 2,
         "id": "sampling",
-        "ms": 599.4
+        "ms": 594.3
       },
       {
         "index": 3,
         "id": "convolution",
-        "ms": 594.7
+        "ms": 599.3
       },
       {
         "index": 4,
         "id": "frequency",
-        "ms": 750.7
+        "ms": 841
       },
       {
         "index": 5,
         "id": "laplace",
-        "ms": 594.5
+        "ms": 582.1
       },
       {
         "index": 6,
         "id": "systems",
-        "ms": 566.1
+        "ms": 579.9
       },
       {
         "index": 7,
         "id": "close",
-        "ms": 680.2
+        "ms": 679.7
       },
       {
         "index": 0,
         "id": "cover",
-        "ms": 11.4
+        "ms": 11.3
       }
     ],
-    "switchMedianMs": 597.1,
-    "switchMaxMs": 750.7,
+    "switchMedianMs": 596.8,
+    "switchMaxMs": 841,
     "fpsSamples": [
       {
         "index": 1,
         "id": "time",
-        "frames": 91,
-        "elapsedMs": 1500.8,
-        "fps": 60.6
+        "frames": 92,
+        "elapsedMs": 1514.1,
+        "fps": 60.8
       },
       {
         "index": 2,
         "id": "sampling",
         "frames": 92,
-        "elapsedMs": 1509.8,
+        "elapsedMs": 1510.3,
         "fps": 60.9
       },
       {
         "index": 3,
         "id": "convolution",
         "frames": 92,
-        "elapsedMs": 1515.3,
-        "fps": 60.7
+        "elapsedMs": 1508,
+        "fps": 61
       },
       {
         "index": 4,
         "id": "frequency",
         "frames": 91,
-        "elapsedMs": 1505,
-        "fps": 60.5
+        "elapsedMs": 1509.5,
+        "fps": 60.3
       },
       {
         "index": 5,
         "id": "laplace",
         "frames": 92,
-        "elapsedMs": 1509.1,
-        "fps": 61
+        "elapsedMs": 1501.9,
+        "fps": 61.3
       },
       {
         "index": 7,
         "id": "close",
         "frames": 91,
-        "elapsedMs": 1506.4,
+        "elapsedMs": 1507.6,
         "fps": 60.4
       },
       {
         "index": 0,
         "id": "cover",
         "frames": 91,
-        "elapsedMs": 1502.6,
+        "elapsedMs": 1501.6,
         "fps": 60.6
       }
     ],
-    "fpsMedian": 60.6,
+    "fpsMedian": 60.8,
     "webglContexts": 8,
     "memory": {
       "before": {
-        "usedJSHeapSize": 29348049,
-        "totalJSHeapSize": 33886617,
+        "usedJSHeapSize": 29577737,
+        "totalJSHeapSize": 35027741,
         "jsHeapSizeLimit": 4395630592
       },
       "after": {
-        "usedJSHeapSize": 29998093,
-        "totalJSHeapSize": 33653981,
+        "usedJSHeapSize": 30784574,
+        "totalJSHeapSize": 35352114,
         "jsHeapSizeLimit": 4395630592
       },
-      "usedDeltaBytes": 650044
+      "usedDeltaBytes": 1206837
     },
     "consoleErrors": [],
     "failedRequests": [],

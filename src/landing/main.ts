@@ -1,4 +1,7 @@
 import './landing.css';
+import { MotionOrchestrator } from '../../engine/src/motion/orchestrator';
+import { createParticles } from '../../engine/src/motion/particles';
+import { detectQualityTier, isQualityTier } from '../../engine/src/motion/quality';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -173,3 +176,123 @@ if (stage && !reduceMotion.matches) {
    hidden behind an observer: the index must read in screenshots, print and
    reduced-motion alike.
    ------------------------------------------------------------------------- */
+
+/* -------------------------------------------------------------------------
+   Mobile navigation
+   ------------------------------------------------------------------------- */
+
+const masthead = document.querySelector<HTMLElement>('.masthead');
+const menuButton = document.querySelector<HTMLButtonElement>('.masthead__menu');
+
+if (masthead && menuButton) {
+  const setMenuOpen = (open: boolean): void => {
+    masthead.classList.toggle('masthead--open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? '关闭目录' : '打开目录');
+  };
+
+  menuButton.addEventListener('click', () => {
+    setMenuOpen(!masthead.classList.contains('masthead--open'));
+  });
+
+  for (const link of Array.from(masthead.querySelectorAll<HTMLAnchorElement>('.masthead__nav a'))) {
+    link.addEventListener('click', () => setMenuOpen(false));
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!masthead.contains(event.target as Node)) setMenuOpen(false);
+  });
+}
+
+/* -------------------------------------------------------------------------
+   Engine sampler: a real Canvas 2D particle field from the runtime, with a
+   user pause, a quality tier switch and off-screen suspension.
+   ------------------------------------------------------------------------- */
+
+const engineHost = document.querySelector<HTMLElement>('#engine-canvas');
+const engineToggle = document.querySelector<HTMLButtonElement>('#engine-toggle');
+const engineTier = document.querySelector<HTMLSelectElement>('#engine-tier');
+const engineStatus = document.querySelector<HTMLElement>('#engine-status');
+
+if (engineHost) {
+  const initialTier = detectQualityTier(reduceMotion.matches);
+  const motion = new MotionOrchestrator({
+    tier: initialTier,
+    reduced: reduceMotion.matches,
+    enabled: !reduceMotion.matches,
+  });
+  const particles = createParticles(engineHost, motion, {
+    mode: 'ambient',
+    count: 800,
+    size: 2,
+    opacity: 0.8,
+    speed: 0.8,
+    palette: ['#5fd4e8', '#ffb454', '#7ee787'],
+    seed: 20261209,
+  });
+
+  let userPaused = reduceMotion.matches;
+  if (userPaused) particles.pause();
+
+  const sync = (): void => {
+    if (engineStatus) {
+      engineStatus.textContent = particles.playing
+        ? `MOTION ON · ${motion.tier.toUpperCase()}`
+        : reduceMotion.matches
+          ? 'REDUCED MOTION'
+          : 'MOTION OFF';
+    }
+    if (engineToggle) {
+      engineToggle.textContent = particles.playing ? '暂停' : '播放';
+      engineToggle.setAttribute('aria-pressed', String(!particles.playing));
+    }
+    if (engineTier) engineTier.value = motion.tier;
+  };
+  sync();
+
+  engineToggle?.addEventListener('click', () => {
+    if (particles.playing) {
+      particles.pause();
+      userPaused = true;
+    } else {
+      particles.play();
+      userPaused = false;
+    }
+    sync();
+  });
+
+  engineTier?.addEventListener('change', () => {
+    if (!isQualityTier(engineTier.value)) return;
+    motion.setTier(engineTier.value);
+    sync();
+  });
+
+  let entered = false;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        entered = true;
+        if (!userPaused) particles.play();
+      } else if (entered) {
+        particles.pause();
+      }
+      sync();
+    },
+    { threshold: 0.15 },
+  );
+  observer.observe(engineHost);
+
+  window.addEventListener(
+    'pagehide',
+    () => {
+      observer.disconnect();
+      particles.dispose();
+      motion.dispose();
+    },
+    { once: true },
+  );
+}

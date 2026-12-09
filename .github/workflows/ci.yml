@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Project, skill, asset and SEO checks
+        run: npm run check
+
+      - name: Playwright smoke suite
+        run: npm run test
+
+      - name: Visual QA and interaction readouts
+        run: npm run qa
+
+      - name: Static build
+        run: npm run build
+
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-evidence
+          if-no-files-found: ignore
+          path: |
+            qa/report.json
+            qa/interactions.json
+            qa/verdict.json

@@ -276,7 +276,7 @@ export const control: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '07 / MOTION CONTROL'),
+            h('div', { class: 'rb-kicker' }, '09 / MOTION CONTROL'),
             h('h1', { class: 'rb-title' }, '把速度指令变成稳定运动'),
             h(
               'p',
@@ -287,7 +287,7 @@ export const control: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '07'),
+            h('span', { class: 'rb-index' }, '09'),
             h('span', { class: 'rb-mono' }, 'PID / 2ND-ORDER APPROX.'),
             tag('INTERACTIVE', 'green'),
           ),
@@ -365,7 +365,7 @@ export const control: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, 'CONTROL / PID'),
           h('span', null, '目标 → PID → 底盘 → 编码器 → 反馈'),
-          h('span', { class: 'rb-mono' }, '08 / 11'),
+          h('span', { class: 'rb-mono' }, '09 / 12'),
         ),
       ),
     );

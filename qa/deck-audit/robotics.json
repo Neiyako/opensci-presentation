@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:5173/examples/robotics/",
   "environment": {
     "baseUrl": "http://127.0.0.1:5173",
-    "generatedAt": "2026-12-07T14:43:24.317Z",
+    "generatedAt": "2026-12-08T14:59:02.950Z",
     "headless": true,
     "chromium": "159.0.8154.6",
     "platform": "darwin arm64",
@@ -13,14 +13,14 @@
     },
     "reducedMotion": "reduce"
   },
-  "generatedAt": "2026-12-07T14:43:43.632Z",
+  "generatedAt": "2026-12-08T14:59:13.729Z",
   "slides": [
     {
       "index": 0,
       "id": "cover",
       "title": "ORCA-1 自主巡检机器人",
       "screenshot": "qa/deck-audit/robotics/01-cover.png",
-      "hash": "993665faa0523a56d33213d3ec1505eb0dd4a72706c025d8e812c09d70ea2020",
+      "hash": "a226127f6b4751f664c3171992eda65101d67e62ad30f46ec6e65e2b35fd151a",
       "backgrounds": {
         "root": [],
         "elementCount": 3,
@@ -112,14 +112,34 @@
       "textOverflowCount": 4,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Xiaolai",
+        "Newsreader Variable",
+        "Fraunces Variable",
+        "Comic Neue",
+        "Caveat Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 1,
       "id": "mission",
       "title": "把巡检变成持续在场",
       "screenshot": "qa/deck-audit/robotics/02-mission.png",
-      "hash": "b8c8a2565b52319497106a1558ea9d653288fa3e539ef8e0c47510d8285d2c21",
+      "hash": "6366199f47384ea859a36e7f9b2f35907827e6dd8b561d6af95226b2ee577b3a",
       "backgrounds": {
         "root": [],
         "elementCount": 2,
@@ -133,7 +153,7 @@
         {
           "tag": "span",
           "cls": "rb-index",
-          "text": "01",
+          "text": "02",
           "delta": [
             0,
             10
@@ -210,63 +230,42 @@
       "textOverflowCount": 4,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Newsreader Variable",
+        "Fraunces Variable",
+        "Xiaolai",
+        "Caveat Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 2,
       "id": "architecture",
       "title": "五层解耦的系统架构",
       "screenshot": "qa/deck-audit/robotics/03-architecture.png",
-      "hash": "adba5297ec8d9e18bc1aaff3d7e10c6750ff30252b585b77d76744b015166a47",
+      "hash": "ee46d92812156fa0c3f7197fad526271f18aba91ce9d931b0cad0f279d4ef7e9",
       "backgrounds": {
         "root": [],
-        "elementCount": 3,
+        "elementCount": 4,
         "elementValues": [
           "radial-gradient(circle at 84% 10%, rgba(216, 239, 106, 0.12), rgba(0, 0, 0, 0) 32%), radial-gradient(circle at 8% 90%, rgba(95, 212, 232, 0.12), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(4, 18, 26) 0%, rgb(7, 27, 36) 52%, rgb(4, 16, 24) 100%)",
           "radial-gradient(circle at 50% 40%, rgba(95, 212, 232, 0.06), rgba(0, 0, 0, 0) 64%), none",
+          "radial-gradient(circle at 40% 30%, rgb(95, 212, 232) 0%, rgb(8, 13, 12) 72%)",
           "linear-gradient(160deg, rgba(95, 212, 232, 0.07), rgba(0, 0, 0, 0) 50%), none"
-        ],
-        "truncated": false
-      },
-      "textOverflow": [
-        {
-          "tag": "span",
-          "cls": "rb-index",
-          "text": "02",
-          "delta": [
-            0,
-            10
-          ],
-          "scroll": [
-            61,
-            50
-          ],
-          "client": [
-            61,
-            40
-          ],
-          "overflow": "visible/visible",
-          "clipped": false
-        }
-      ],
-      "textOverflowCount": 1,
-      "clippedTextCount": 0,
-      "zeroOpacity": [],
-      "zeroOpacityCount": 0
-    },
-    {
-      "index": 3,
-      "id": "hardware",
-      "title": "硬件平台与可维护性",
-      "screenshot": "qa/deck-audit/robotics/04-hardware.png",
-      "hash": "27e00292a8d15a142d012c40d5dcae28cb101e7a6d53b423d11cdb7060e1a895",
-      "backgrounds": {
-        "root": [],
-        "elementCount": 3,
-        "elementValues": [
-          "radial-gradient(circle at 78% 8%, rgba(255, 180, 84, 0.14), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 12% 88%, rgba(95, 212, 232, 0.14), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(4, 16, 24) 0%, rgb(7, 26, 36) 55%, rgb(4, 14, 21) 100%)",
-          "radial-gradient(circle at 52% 42%, rgba(95, 212, 232, 0.08), rgba(0, 0, 0, 0) 58%), linear-gradient(rgba(7, 22, 31, 0.6), rgba(3, 11, 16, 0.9))",
-          "linear-gradient(160deg, rgba(255, 180, 84, 0.09), rgba(0, 0, 0, 0) 55%), none"
         ],
         "truncated": false
       },
@@ -294,14 +293,90 @@
       "textOverflowCount": 1,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
+    },
+    {
+      "index": 3,
+      "id": "hardware",
+      "title": "硬件平台与可维护性",
+      "screenshot": "qa/deck-audit/robotics/04-hardware.png",
+      "hash": "27c8c0078ed18c010b442caef4c5417dcfb80b04870f8d51052744577fff6788",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 3,
+        "elementValues": [
+          "radial-gradient(circle at 78% 8%, rgba(255, 180, 84, 0.14), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 12% 88%, rgba(95, 212, 232, 0.14), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(4, 16, 24) 0%, rgb(7, 26, 36) 55%, rgb(4, 14, 21) 100%)",
+          "radial-gradient(circle at 52% 42%, rgba(95, 212, 232, 0.08), rgba(0, 0, 0, 0) 58%), linear-gradient(rgba(7, 22, 31, 0.6), rgba(3, 11, 16, 0.9))",
+          "linear-gradient(160deg, rgba(255, 180, 84, 0.09), rgba(0, 0, 0, 0) 55%), none"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "span",
+          "cls": "rb-index",
+          "text": "04",
+          "delta": [
+            0,
+            10
+          ],
+          "scroll": [
+            61,
+            50
+          ],
+          "client": [
+            61,
+            40
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 4,
       "id": "sensors",
       "title": "四类传感器，互相补盲",
       "screenshot": "qa/deck-audit/robotics/05-sensors.png",
-      "hash": "dc84f561f81f8af536ed1114649186605374462af7eb6e677c4c8d10de6c7242",
+      "hash": "e7d07f9c40e431878c672fab2aeec23b9f3f00ecca1744bbc5a875f48fc28543",
       "backgrounds": {
         "root": [],
         "elementCount": 3,
@@ -316,7 +391,7 @@
         {
           "tag": "span",
           "cls": "rb-index",
-          "text": "04",
+          "text": "05",
           "delta": [
             0,
             10
@@ -450,14 +525,33 @@
       "textOverflowCount": 7,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Caveat Variable",
+        "Xiaolai",
+        "Fraunces Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 5,
       "id": "perception",
       "title": "一帧点云如何变成事件",
       "screenshot": "qa/deck-audit/robotics/06-perception.png",
-      "hash": "ad32e369757a701158dd0b0376dfeca3441fd6948a0168135204d4c3cd78af08",
+      "hash": "c4c29b80f37fc8232e447b4755e1572545b22eae26031b296cceff679a8e52cc",
       "backgrounds": {
         "root": [],
         "elementCount": 2,
@@ -471,7 +565,7 @@
         {
           "tag": "span",
           "cls": "rb-index",
-          "text": "05",
+          "text": "06",
           "delta": [
             0,
             10
@@ -567,14 +661,31 @@
       "textOverflowCount": 5,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 6,
       "id": "slam",
       "title": "先知道自己在哪，再决定往哪走",
       "screenshot": "qa/deck-audit/robotics/07-slam.png",
-      "hash": "5dc4505baa498c9fc0adb797086996363a16fc3fc87180a43398d38e233285d2",
+      "hash": "a635e3f11cff2b0474c0aafbd71b4f86f7aca38bb91436a4deb3ecc8bb78bf17",
       "backgrounds": {
         "root": [],
         "elementCount": 2,
@@ -588,7 +699,7 @@
         {
           "tag": "span",
           "cls": "rb-index",
-          "text": "06",
+          "text": "07",
           "delta": [
             0,
             10
@@ -627,62 +738,38 @@
       "textOverflowCount": 2,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Xiaolai",
+        "Fraunces Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 7,
-      "id": "control",
-      "title": "把速度指令变成稳定运动",
-      "screenshot": "qa/deck-audit/robotics/08-control.png",
-      "hash": "b7df5eada99c6c30de4759ea7426f68013c2f1dc9507ba3e8bb09d75bfc8f331",
-      "backgrounds": {
-        "root": [],
-        "elementCount": 3,
-        "elementValues": [
-          "radial-gradient(circle at 84% 8%, rgba(255, 180, 84, 0.35), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 8% 92%, rgba(13, 92, 80, 0.15), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(243, 236, 219) 0%, rgb(239, 232, 215) 56%, rgb(231, 220, 196) 100%)",
-          "radial-gradient(circle at 50% 40%, rgba(95, 212, 232, 0.1), rgba(0, 0, 0, 0) 58%), none",
-          "linear-gradient(165deg, rgba(255, 255, 255, 0.55), rgba(239, 228, 204, 0.4)), none"
-        ],
-        "truncated": false
-      },
-      "textOverflow": [
-        {
-          "tag": "span",
-          "cls": "rb-index",
-          "text": "07",
-          "delta": [
-            0,
-            10
-          ],
-          "scroll": [
-            61,
-            50
-          ],
-          "client": [
-            61,
-            40
-          ],
-          "overflow": "visible/visible",
-          "clipped": false
-        }
-      ],
-      "textOverflowCount": 1,
-      "clippedTextCount": 0,
-      "zeroOpacity": [],
-      "zeroOpacityCount": 0
-    },
-    {
-      "index": 8,
-      "id": "timing",
-      "title": "200 毫秒的闭环",
-      "screenshot": "qa/deck-audit/robotics/09-timing.png",
-      "hash": "1ab46e8ce76bc29cbe1169be4e6ad0b6f90538da72301d4078667758374b8b12",
+      "id": "planning",
+      "title": "把可通行变成可执行",
+      "screenshot": "qa/deck-audit/robotics/08-planning.png",
+      "hash": "590f79428c6308e7b1c0ff0405bcea6f77a6b00d1a43cb47477b1af052b0d281",
       "backgrounds": {
         "root": [],
         "elementCount": 2,
         "elementValues": [
-          "radial-gradient(circle at 80% 8%, rgba(255, 180, 84, 0.16), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 10% 90%, rgba(95, 212, 232, 0.14), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(4, 18, 26) 0%, rgb(7, 26, 36) 56%, rgb(4, 14, 21) 100%)",
-          "linear-gradient(100deg, rgba(255, 180, 84, 0.12), rgba(0, 0, 0, 0) 62%), none"
+          "radial-gradient(circle at 14% 8%, rgba(95, 212, 232, 0.12), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 88% 92%, rgba(255, 180, 84, 0.09), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(4, 18, 26) 0%, rgb(6, 28, 36) 58%, rgb(4, 16, 20) 100%)",
+          "radial-gradient(circle at 50% 42%, rgba(95, 212, 232, 0.05), rgba(0, 0, 0, 0) 66%), none"
         ],
         "truncated": false
       },
@@ -710,20 +797,37 @@
       "textOverflowCount": 1,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
-      "index": 9,
-      "id": "validation",
-      "title": "先说明边界，再展示结果",
-      "screenshot": "qa/deck-audit/robotics/10-validation.png",
-      "hash": "90ed1fde2b4bd65b25c8eb4775e5258d7c948971c12046f515d8e2a3e7a609ae",
+      "index": 8,
+      "id": "control",
+      "title": "把速度指令变成稳定运动",
+      "screenshot": "qa/deck-audit/robotics/09-control.png",
+      "hash": "e3e8658af19e07bb1bc82d04e053966b3e21f469a5b7926f9874a368f486c7d6",
       "backgrounds": {
         "root": [],
-        "elementCount": 2,
+        "elementCount": 3,
         "elementValues": [
-          "radial-gradient(circle at 88% 8%, rgba(179, 58, 44, 0.12), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 8% 92%, rgba(216, 239, 106, 0.3), rgba(0, 0, 0, 0) 38%), linear-gradient(rgba(16, 32, 41, 0.05) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(16, 32, 41, 0.05) 1px, rgba(0, 0, 0, 0) 1px), none",
-          "repeating-linear-gradient(45deg, rgba(179, 58, 44, 0.1) 0px, rgba(179, 58, 44, 0.1) 10px, rgba(0, 0, 0, 0) 10px, rgba(0, 0, 0, 0) 20px), none"
+          "radial-gradient(circle at 84% 8%, rgba(255, 180, 84, 0.35), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 8% 92%, rgba(13, 92, 80, 0.15), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(243, 236, 219) 0%, rgb(239, 232, 215) 56%, rgb(231, 220, 196) 100%)",
+          "radial-gradient(circle at 50% 40%, rgba(95, 212, 232, 0.1), rgba(0, 0, 0, 0) 58%), none",
+          "linear-gradient(165deg, rgba(255, 255, 255, 0.55), rgba(239, 228, 204, 0.4)), none"
         ],
         "truncated": false
       },
@@ -751,14 +855,148 @@
       "textOverflowCount": 1,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Newsreader Variable",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
+    },
+    {
+      "index": 9,
+      "id": "timing",
+      "title": "200 毫秒的闭环",
+      "screenshot": "qa/deck-audit/robotics/10-timing.png",
+      "hash": "8cc030d3fe4448bacafe29c2e9e47f885346c3fac3aee0f23432c2385162349d",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 2,
+        "elementValues": [
+          "radial-gradient(circle at 80% 8%, rgba(255, 180, 84, 0.16), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 10% 90%, rgba(95, 212, 232, 0.14), rgba(0, 0, 0, 0) 38%), linear-gradient(150deg, rgb(4, 18, 26) 0%, rgb(7, 26, 36) 56%, rgb(4, 14, 21) 100%)",
+          "linear-gradient(100deg, rgba(255, 180, 84, 0.12), rgba(0, 0, 0, 0) 62%), none"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "span",
+          "cls": "rb-index",
+          "text": "10",
+          "delta": [
+            0,
+            10
+          ],
+          "scroll": [
+            61,
+            50
+          ],
+          "client": [
+            61,
+            40
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Newsreader Variable"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     },
     {
       "index": 10,
+      "id": "validation",
+      "title": "先说明边界，再展示结果",
+      "screenshot": "qa/deck-audit/robotics/11-validation.png",
+      "hash": "8946f42c9994e37b542f2a9c73d790bf77a9f56cb301105a4184f249dbecca7f",
+      "backgrounds": {
+        "root": [],
+        "elementCount": 2,
+        "elementValues": [
+          "radial-gradient(circle at 88% 8%, rgba(179, 58, 44, 0.12), rgba(0, 0, 0, 0) 34%), radial-gradient(circle at 8% 92%, rgba(216, 239, 106, 0.3), rgba(0, 0, 0, 0) 38%), linear-gradient(rgba(16, 32, 41, 0.05) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(16, 32, 41, 0.05) 1px, rgba(0, 0, 0, 0) 1px), none",
+          "repeating-linear-gradient(45deg, rgba(179, 58, 44, 0.1) 0px, rgba(179, 58, 44, 0.1) 10px, rgba(0, 0, 0, 0) 10px, rgba(0, 0, 0, 0) 20px), none"
+        ],
+        "truncated": false
+      },
+      "textOverflow": [
+        {
+          "tag": "span",
+          "cls": "rb-index",
+          "text": "11",
+          "delta": [
+            0,
+            10
+          ],
+          "scroll": [
+            61,
+            50
+          ],
+          "client": [
+            61,
+            40
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        }
+      ],
+      "textOverflowCount": 1,
+      "clippedTextCount": 0,
+      "zeroOpacity": [],
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
+    },
+    {
+      "index": 11,
       "id": "roadmap",
       "title": "先失效安全，再追求性能",
-      "screenshot": "qa/deck-audit/robotics/11-roadmap.png",
-      "hash": "2fa80e9b2aa570691887280d42df59b7ef33f4f620f115517d85a6b022c576d3",
+      "screenshot": "qa/deck-audit/robotics/12-roadmap.png",
+      "hash": "fc40d9b5f666b8dcf79fd1ec0741a22a3ccce1d8dfce24bcc86fb5af6bdef8ff",
       "backgrounds": {
         "root": [],
         "elementCount": 1,
@@ -771,7 +1009,7 @@
         {
           "tag": "span",
           "cls": "rb-index",
-          "text": "10",
+          "text": "12",
           "delta": [
             0,
             10
@@ -826,45 +1064,380 @@
           "clipped": false
         },
         {
-          "tag": "div",
-          "cls": "rb-road__year",
-          "text": "2026 → 2027",
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "把",
           "delta": [
             0,
-            19
+            4
           ],
           "scroll": [
-            594,
-            92
+            34,
+            39
           ],
           "client": [
-            594,
-            73
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "巡",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "检",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "变成",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            68,
+            39
+          ],
+          "client": [
+            68,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "一条",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            68,
+            39
+          ],
+          "client": [
+            68,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "可",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "复",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "位",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "的",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "链",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "路",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "而不是",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            101,
+            39
+          ],
+          "client": [
+            101,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "一台",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            68,
+            39
+          ],
+          "client": [
+            68,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "需要",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            68,
+            39
+          ],
+          "client": [
+            68,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "被",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "照顾",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            68,
+            39
+          ],
+          "client": [
+            68,
+            35
+          ],
+          "overflow": "visible/visible",
+          "clipped": false
+        },
+        {
+          "tag": "span",
+          "cls": "kinetic-word",
+          "text": "的",
+          "delta": [
+            0,
+            4
+          ],
+          "scroll": [
+            34,
+            39
+          ],
+          "client": [
+            34,
+            35
           ],
           "overflow": "visible/visible",
           "clipped": false
         }
       ],
-      "textOverflowCount": 4,
+      "textOverflowCount": 22,
       "clippedTextCount": 0,
       "zeroOpacity": [],
-      "zeroOpacityCount": 0
+      "zeroOpacityCount": 0,
+      "fonts": [
+        "IBM Plex Mono",
+        "Archivo Variable",
+        "Inter Variable",
+        "Fraunces Variable",
+        "Xiaolai"
+      ],
+      "typeSystems": [],
+      "bgSystems": [],
+      "cards": [],
+      "duplicateCardRects": 0,
+      "assetIds": [],
+      "brokenImages": 0,
+      "declared": {
+        "bgSystems": [],
+        "typeSystems": [],
+        "fontCount": null
+      }
     }
   ],
   "checks": {
-    "screenshotCount": 11,
+    "screenshotCount": 12,
     "duplicateHashes": [],
     "distinctRootBackgrounds": 0,
-    "distinctElementBackgrounds": 26,
+    "distinctElementBackgrounds": 29,
     "clippedTextCount": 0,
-    "visibleOverflowCount": 31,
+    "visibleOverflowCount": 50,
     "zeroOpacityCount": 0,
+    "fontsDetected": 8,
+    "declaredFontCount": null,
+    "typeSystems": [],
+    "declaredTypeSystems": [],
+    "bgSystems": [],
+    "declaredBgSystems": [],
+    "cardCount": 0,
+    "duplicateCardRects": 0,
+    "distinctCardGrids": 0,
+    "distinctCardShapes": 0,
+    "brokenImages": 0,
+    "assetIds": [],
     "consoleErrors": []
   },
   "verdict": {
     "value": "CONDITIONAL_PASS",
     "reasons": [
-      "31 soft text overflow warning(s)"
+      "no [data-card] elements; card variance is signed by the visual critic",
+      "50 soft text overflow warning(s)"
     ],
     "hardFailures": []
   }

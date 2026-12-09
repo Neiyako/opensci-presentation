@@ -359,7 +359,7 @@ export const architecture: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '02 / SYSTEM ARCHITECTURE'),
+            h('div', { class: 'rb-kicker' }, '03 / SYSTEM ARCHITECTURE'),
             titleEl,
             h(
               'p',
@@ -370,7 +370,7 @@ export const architecture: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '02'),
+            h('span', { class: 'rb-index' }, '03'),
             h('span', { class: 'rb-mono' }, 'SYSTEM MAP / 13 NODES'),
             tag('INTERACTIVE', 'green'),
           ),
@@ -386,7 +386,7 @@ export const architecture: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, '13 NODES / 16 EDGES'),
           note('架构与失效策略为系统设计示例；时延为预算值，非实测。'),
-          h('span', { class: 'rb-mono' }, '03 / 11'),
+          h('span', { class: 'rb-mono' }, '03 / 12'),
         ),
       ),
     );

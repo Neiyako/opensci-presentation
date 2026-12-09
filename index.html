@@ -5,18 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="OpenSci Presentation：面向科研、工程与产品的 AI 原生演示设计系统。22 个技能、3 套真实案例、可离线运行的演示引擎。"
+      content="OpenSci Presentation 是一套面向科研、工程与产品叙事的开源 AI 原生演示设计系统：22 个 Agent Skills、7 个可运行案例、Three.js、动效引擎与浏览器验收。"
     />
     <meta name="theme-color" content="#f1ead9" />
-    <meta property="og:title" content="OpenSci Presentation — 演示不是模板的复读" />
+    <link rel="canonical" href="https://opensci.icu/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://opensci.icu/" />
+    <link rel="alternate" hreflang="en" href="https://opensci.icu/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://opensci.icu/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenSci Presentation" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
     <meta
       property="og:description"
-      content="一套把内容分析、叙事、艺术指导、排版、动效与前端实现连成可验证流水线的开源演示系统。"
+      content="22 个 Agent Skills、7 个可运行案例、Three.js 与动效引擎。一套从内容分析到浏览器验收的 AI 原生演示设计系统。"
     />
+    <meta property="og:url" content="https://opensci.icu/" />
+    <meta property="og:image" content="https://opensci.icu/og/opensci-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
+    <meta
+      name="twitter:description"
+      content="An AI-native presentation design system for research, engineering and product narratives."
+    />
+    <meta name="twitter:image" content="https://opensci.icu/og/opensci-og.png" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>OpenSci Presentation — 演示不是模板的复读</title>
+    <title>OpenSci Presentation — AI 原生演示设计系统 · Beyond Slides</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://opensci.icu/#organization",
+            "name": "OpenSci Presentation",
+            "url": "https://opensci.icu/",
+            "logo": "https://opensci.icu/apple-touch-icon.png",
+            "sameAs": ["https://github.com/Neiyako/opensci-presentation"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://opensci.icu/#website",
+            "url": "https://opensci.icu/",
+            "name": "OpenSci Presentation",
+            "inLanguage": ["zh-CN", "en"],
+            "publisher": { "@id": "https://opensci.icu/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://opensci.icu/#software",
+            "name": "OpenSci Presentation",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Any (web browser)",
+            "url": "https://opensci.icu/",
+            "codeRepository": "https://github.com/Neiyako/opensci-presentation",
+            "license": "https://opensci.icu/LICENSE",
+            "description": "An AI-native presentation design system for research, engineering and product narratives: 22 agent skills, a V3 deck runtime, a V5 motion engine, Three.js scenes, interaction components and browser-verified QA.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "featureList": [
+              "22 composable Agent Skills loaded on demand",
+              "Fixed 1600×900 deck runtime with fragments and presenter view",
+              "Responsive editorial report mode",
+              "Three.js scenes and interactive components",
+              "Motion Design Engine with 15 runnable demos",
+              "Playwright visual QA and offline static build"
+            ],
+            "publisher": { "@id": "https://opensci.icu/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#cases">跳到案例</a>
@@ -38,18 +103,35 @@
           </span>
         </a>
 
-        <nav class="masthead__nav" aria-label="页面目录">
+        <nav class="masthead__nav" id="site-nav" aria-label="页面目录">
           <a href="#cases" data-nav="cases">案例</a>
           <a href="#system" data-nav="system">系统</a>
-          <a href="gallery.html">动效库</a>
+          <a href="#engine" data-nav="engine">引擎</a>
           <a href="#skills" data-nav="skills">技能</a>
           <a href="#evidence" data-nav="evidence">证据</a>
           <a href="#start" data-nav="start">开始</a>
+          <a class="masthead__nav-ext" href="gallery.html">动效库 ↗</a>
         </nav>
 
         <div class="masthead__meta">
-          <span class="mono">ISSUE 01 · 2026</span>
+          <a class="masthead__lang" href="./en/" hreflang="en" lang="en">EN</a>
+          <a
+            class="masthead__github"
+            href="https://github.com/Neiyako/opensci-presentation"
+            rel="noopener"
+            >GitHub ↗</a
+          >
+          <span class="mono masthead__issue">ISSUE 01 · 2026</span>
           <a class="masthead__cta" href="examples/scientific/">打开案例 <span aria-hidden="true">→</span></a>
+          <button
+            class="masthead__menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="打开目录"
+          >
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
         </div>
       </div>
       <div class="masthead__progress" aria-hidden="true"><span id="read-progress"></span></div>
@@ -65,8 +147,10 @@
           <div class="hero__copy">
             <p class="eyebrow">
               <span class="eyebrow__rule" aria-hidden="true"></span>
-              ART DIRECTION SYSTEM FOR RESEARCH · ENGINEERING · PRODUCT
+              AI-NATIVE PRESENTATION SYSTEM · RESEARCH / ENGINEERING / PRODUCT
             </p>
+
+            <p class="hero__tagline">Beyond Slides. Beyond Static Pages.</p>
 
             <h1 class="hero__title">
               演示不是<br />
@@ -76,20 +160,28 @@
             </h1>
 
             <p class="hero__lede">
-              OpenSci Presentation 是一套开源的 AI 原生演示系统。它先问「这一页为什么存在」，
+              OpenSci Presentation 是一套开源的 AI 原生演示设计系统。它先问「这一页为什么存在」，
               再决定它长什么样——内容分析、叙事、艺术指导、排版、动效与前端实现，被连成一条
               可以逐项验证的流水线。
             </p>
 
             <div class="hero__actions">
-              <a class="btn btn--ink" href="examples/scientific/">
-                打开科研案例<span aria-hidden="true">↗</span>
+              <a class="btn btn--ink" href="#cases">
+                浏览现场案例<span aria-hidden="true">↓</span>
               </a>
-              <a class="btn btn--ghost" href="#system">浏览系统</a>
+              <a class="btn btn--ghost" href="#start">快速开始</a>
             </div>
 
+            <p class="hero__links mono">
+              <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
+              <span aria-hidden="true">/</span>
+              <a href="#skills">22 个技能</a>
+              <span aria-hidden="true">/</span>
+              <a href="gallery.html">动效库 ↗</a>
+            </p>
+
             <dl class="hero__facts">
-              <div><dt>案例</dt><dd>3 套完整演示</dd></div>
+              <div><dt>案例</dt><dd>7 个可运行入口</dd></div>
               <div><dt>技能</dt><dd>22 个，按需加载</dd></div>
               <div><dt>运行时</dt><dd>离线 · 1600×900</dd></div>
               <div><dt>许可</dt><dd>MIT</dd></div>
@@ -207,6 +299,7 @@
             </ul>
             <div class="plate__actions">
               <a class="btn btn--field" href="examples/scientific/">查看案例<span aria-hidden="true">↗</span></a>
+              <a class="plate__source mono" href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/scientific" rel="noopener">源码 ↗</a>
               <span class="plate__dir mono">examples/scientific</span>
             </div>
           </div>
@@ -312,6 +405,7 @@
             </ul>
             <div class="plate__actions">
               <a class="btn btn--field" href="examples/robotics/">查看案例<span aria-hidden="true">↗</span></a>
+              <a class="plate__source mono" href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/robotics" rel="noopener">源码 ↗</a>
               <span class="plate__dir mono">examples/robotics</span>
             </div>
           </div>
@@ -334,6 +428,7 @@
             </ul>
             <div class="plate__actions">
               <a class="btn btn--field" href="examples/product/">查看案例<span aria-hidden="true">↗</span></a>
+              <a class="plate__source mono" href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/product" rel="noopener">源码 ↗</a>
               <span class="plate__dir mono">examples/product</span>
             </div>
           </div>
@@ -380,6 +475,126 @@
             </p>
           </div>
         </article>
+
+        <div class="field-index" id="gallery">
+          <header class="field-index__head">
+            <p class="field-index__label mono">01B / FIELD INDEX</p>
+            <h3 class="field-index__title">还有四个入口，<em>四种问题</em></h3>
+            <p class="field-index__desc">
+              同一套引擎，不同的证据与叙事。每个入口都能在线运行，源码在同名目录。
+            </p>
+          </header>
+
+          <div class="field-index__grid">
+            <article class="index-card">
+              <a class="index-card__media" href="examples/journal/">
+                <img
+                  src="./assets/previews/journal-cover.webp"
+                  alt="系统演示《演示不是模板》封面"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">01</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">SYSTEM DEMO / PRINT PROOF</p>
+                <h4 class="index-card__title"><a href="examples/journal/">演示不是模板</a></h4>
+                <p class="index-card__desc">把演示当成一次前端交付：印刷校样、分步、讲者视图与运行时走查。</p>
+                <ul class="index-card__chips" aria-label="关键能力">
+                  <li>Fragments</li>
+                  <li>Presenter</li>
+                  <li>Print / PDF</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="examples/journal/">在线体验 ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/journal" rel="noopener">源码 ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="index-card">
+              <a class="index-card__media" href="examples/signals/">
+                <img
+                  src="./assets/previews/signals-cover.webp"
+                  alt="信号与系统课程汇报封面"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">02</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">COURSE TALK / SIX NOTATIONS</p>
+                <h4 class="index-card__title"><a href="examples/signals/">同一个世界，六种写法</a></h4>
+                <p class="index-card__desc">六种视觉语言本身就是论点：时域、卷积、频谱、复平面、采样与系统。</p>
+                <ul class="index-card__chips" aria-label="关键能力">
+                  <li>Three.js</li>
+                  <li>Wave fields</li>
+                  <li>Sampling</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="examples/signals/">在线体验 ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/signals" rel="noopener">源码 ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="index-card">
+              <a class="index-card__media" href="examples/editorial/">
+                <img
+                  src="./assets/previews/editorial-cover.webp"
+                  alt="响应式编辑报告《图像的证词》首屏"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">03</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">RESPONSIVE REPORT / VISUAL ESSAY</p>
+                <h4 class="index-card__title"><a href="examples/editorial/">图像的证词</a></h4>
+                <p class="index-card__desc">不是 deck，而是可滚动的响应式视觉论文；桌面与手机都是一等公民。</p>
+                <ul class="index-card__chips" aria-label="关键能力">
+                  <li>Responsive</li>
+                  <li>Scroll</li>
+                  <li>Public domain</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="examples/editorial/">在线体验 ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/editorial" rel="noopener">源码 ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="index-card">
+              <a class="index-card__media" href="examples/east-climate/">
+                <img
+                  src="./assets/previews/east-climate-cover.webp"
+                  alt="华东地区气温变化数据汇报封面"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">04</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">DATA-LED FIELD NOTE / CLIMATE</p>
+                <h4 class="index-card__title"><a href="examples/east-climate/">华东的 2024</a></h4>
+                <p class="index-card__desc">真实 ERA5 与 GISTEMP 数据：地图、距平、极端日数与全球背景。</p>
+                <ul class="index-card__chips" aria-label="关键能力">
+                  <li>ERA5</li>
+                  <li>GIS layers</li>
+                  <li>Real data</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="examples/east-climate/">在线体验 ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/east-climate" rel="noopener">源码 ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <!-- =========================================================== SYSTEM -->
@@ -467,10 +682,89 @@
         </div>
       </section>
 
+      <!-- ============================================================ ENGINE -->
+      <section class="engine" id="engine">
+        <div class="engine__in">
+          <header class="section-head">
+            <span class="section-head__num mono">03 / ENGINE</span>
+            <h2 class="section-head__title">动效、三维与交互，<br /><em>都是真代码</em></h2>
+            <p class="section-head__desc">
+              左边这块粒子场由引擎的 <code>createParticles()</code> 实时绘制，不是 GIF。
+              同一套运行时还负责 Three.js 场景、九个交互组件、演讲者视图与响应式报告。
+            </p>
+          </header>
+
+          <div class="engine__layout">
+            <figure class="engine__stage">
+              <div class="engine__canvas" id="engine-canvas" aria-hidden="true"></div>
+              <div class="engine__stage-bar">
+                <span class="mono">LIVE / CANVAS 2D</span>
+                <span class="mono" id="engine-status">MOTION ON</span>
+              </div>
+              <figcaption class="engine__caption">
+                <span>FIELD PARTICLES · 800 DOTS · 60 FPS TARGET</span>
+                <span class="mono">engine/src/motion/particles.ts</span>
+              </figcaption>
+              <div class="engine__controls">
+                <button type="button" id="engine-toggle" aria-pressed="false">暂停</button>
+                <label class="engine__tier"
+                  >TIER
+                  <select id="engine-tier">
+                    <option value="high">HIGH</option>
+                    <option value="balanced">BALANCED</option>
+                    <option value="lite">LITE</option>
+                  </select>
+                </label>
+                <a href="gallery.html">打开 15 个动效 demo ↗</a>
+              </div>
+            </figure>
+
+            <div class="engine__cards">
+              <a class="engine-card" href="gallery.html">
+                <span class="engine-card__num mono">01</span>
+                <h3>Motion Design Engine</h3>
+                <p>单一编排时钟、三档性能、粒子 / 线条 / 环境背景与中文动态排版。</p>
+                <span class="engine-card__meta mono">15 RUNNABLE DEMOS ↗</span>
+              </a>
+              <a class="engine-card" href="examples/robotics/">
+                <span class="engine-card__num mono">02</span>
+                <h3>Three.js Scenes</h3>
+                <p>六个场景：粒子场、着色器背景、线框物体、数据雕塑、点球、网络场。</p>
+                <span class="engine-card__meta mono">QUALITY CAPS · DISPOSAL ↗</span>
+              </a>
+              <a class="engine-card" href="examples/product/">
+                <span class="engine-card__num mono">03</span>
+                <h3>Interaction Components</h3>
+                <p>九个可键盘操作的组件：tabs、滑杆、对比、热点、灯箱、步骤与时间线。</p>
+                <span class="engine-card__meta mono">KEYBOARD OPERABLE ↗</span>
+              </a>
+              <a class="engine-card" href="examples/journal/">
+                <span class="engine-card__num mono">04</span>
+                <h3>Presentation Runtime</h3>
+                <p>固定画布、fragments、讲者备注、hash 路由、总览、计时器与打印模式。</p>
+                <span class="engine-card__meta mono">1600 × 900 · G / N / P / F ↗</span>
+              </a>
+              <a class="engine-card" href="examples/editorial/">
+                <span class="engine-card__num mono">05</span>
+                <h3>Editorial Report</h3>
+                <p>没有固定画布的响应式视觉论文；桌面与手机版式都是一等公民。</p>
+                <span class="engine-card__meta mono">RESPONSIVE MODE ↗</span>
+              </a>
+              <a class="engine-card" href="./SKILL.md">
+                <span class="engine-card__num mono">06</span>
+                <h3>Agent Skills</h3>
+                <p>一个主技能加二十一个子技能，按任务触发读取，不一次性塞进上下文。</p>
+                <span class="engine-card__meta mono">22 SKILLS · ON DEMAND ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- =========================================================== SKILLS -->
       <section class="skills" id="skills">
         <header class="section-head">
-          <span class="section-head__num mono">03 / SKILLS</span>
+          <span class="section-head__num mono">04 / SKILLS</span>
           <h2 class="section-head__title"><span class="keep">一条流水线，</span><em class="keep">二十二个技能</em></h2>
           <p class="section-head__desc">
             技能按任务触发，而不是一次性塞进上下文。主技能负责编排与验收；
@@ -663,7 +957,7 @@ references/
       <section class="evidence" id="evidence">
         <div class="evidence__in">
           <header class="section-head section-head--light">
-            <span class="section-head__num mono">04 / EVIDENCE</span>
+            <span class="section-head__num mono">05 / EVIDENCE</span>
             <h2 class="section-head__title"><span class="keep">好看不是判据，</span><em class="keep">可见才是</em></h2>
             <p class="section-head__desc">
               三套案例都在真实浏览器中逐页截图、检查控制台与网络、检测溢出与遮挡，
@@ -673,20 +967,20 @@ references/
 
           <div class="evidence__grid">
             <div class="metric">
-              <strong>33</strong>
+              <strong>62</strong>
               <span>张幻灯片逐页截图</span>
+            </div>
+            <div class="metric">
+              <strong>6</strong>
+              <span>套案例全量验收</span>
             </div>
             <div class="metric">
               <strong>0</strong>
               <span>阻塞性 console error</span>
             </div>
             <div class="metric">
-              <strong>0</strong>
-              <span>失败的本地位图/字体请求</span>
-            </div>
-            <div class="metric">
-              <strong>12</strong>
-              <span>项交互断言通过</span>
+              <strong>15</strong>
+              <span>组交互读数通过</span>
             </div>
           </div>
 
@@ -706,7 +1000,7 @@ references/
             </div>
             <div class="evidence__row">
               <span>交互可用性</span>
-              <span>图谱筛选、滑杆、开关、步骤、定价切换</span>
+              <span>图谱筛选、滑杆、采样、定价等 15 组读数 · 0 errors</span>
               <span class="verdict verdict--pass">PASS</span>
             </div>
             <div class="evidence__row">
@@ -727,7 +1021,7 @@ references/
           </div>
 
           <p class="evidence__foot mono">
-            RECORDED 2026-12 · qa/report.json · 证据文件随仓库提供，可复跑
+            RECORDED 2026-12-09 · qa/report.json · 证据文件随仓库提供，可复跑
           </p>
         </div>
       </section>
@@ -736,7 +1030,7 @@ references/
       <section class="start" id="start">
         <div class="start__in">
           <header class="section-head">
-            <span class="section-head__num mono">05 / START</span>
+            <span class="section-head__num mono">06 / START</span>
             <h2 class="section-head__title">把它变成<em>你的</em>演示</h2>
             <p class="section-head__desc">
               克隆、安装、运行。没有账号，没有云端依赖；构建产物可以直接拷进 U 盘。
@@ -799,6 +1093,24 @@ npm run build   # 静态构建到 dist/</code></pre>
               </div>
             </aside>
           </div>
+
+          <nav class="start__dev" aria-label="开发者入口">
+            <p class="mono start__dev-label">DEVELOPER ENTRY</p>
+            <div class="start__dev-links">
+              <a href="#start"><span class="mono">01</span>快速开始</a>
+              <a href="#skills"><span class="mono">02</span>浏览技能</a>
+              <a href="./docs/zh-CN/install.md"><span class="mono">03</span>安装与部署</a>
+              <a href="./docs/install.md" hreflang="en" lang="en"><span class="mono">04</span>English docs</a>
+              <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener"
+                ><span class="mono">05</span>GitHub 仓库 ↗</a
+              >
+              <a
+                href="https://github.com/Neiyako/opensci-presentation/blob/main/CONTRIBUTING.md"
+                rel="noopener"
+                ><span class="mono">06</span>贡献指南 ↗</a
+              >
+            </div>
+          </nav>
         </div>
       </section>
     </main>
@@ -818,24 +1130,38 @@ npm run build   # 静态构建到 dist/</code></pre>
             <a href="examples/scientific/">A · 科研</a>
             <a href="examples/robotics/">B · 工程</a>
             <a href="examples/product/">C · 产品</a>
+            <a href="#gallery">全部 7 个入口</a>
           </div>
           <div>
-            <p class="mono">SYSTEM</p>
-            <a href="./SKILL.md">主技能</a>
-            <a href="./skills/">子技能</a>
-            <a href="./references/README.md">参考库</a>
+            <p class="mono">ENGINE</p>
+            <a href="gallery.html">动效库</a>
+            <a href="examples/journal/">演示运行时</a>
+            <a href="examples/editorial/">编辑报告</a>
+            <a href="examples/east-climate/">数据案例</a>
           </div>
           <div>
             <p class="mono">PROJECT</p>
+            <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
             <a href="./README.md">README</a>
             <a href="./CONTRIBUTING.md">贡献指南</a>
             <a href="./LICENSE">MIT License</a>
           </div>
+          <div>
+            <p class="mono">DOCS</p>
+            <a href="./docs/zh-CN/install.md">安装与部署</a>
+            <a href="./docs/zh-CN/usage.md">使用指南</a>
+            <a href="./docs/zh-CN/skills-index.md">技能索引</a>
+            <a href="./docs/zh-CN/qa-results.md">验收记录</a>
+          </div>
         </div>
       </div>
       <div class="footer__base">
-        <span class="mono">OPENSCI PRESENTATION · 2026 · MIT</span>
-        <span class="mono">NO FABRICATED DATA · SYNTHETIC CONTENT LABELED</span>
+        <span class="mono">© 2026 OPENSCI PRESENTATION · MIT</span>
+        <span class="mono footer__base-links">
+          <a href="https://opensci.icu/">LIVE DEMO</a> ·
+          <a href="./en/" hreflang="en" lang="en">ENGLISH</a> ·
+          <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GITHUB</a>
+        </span>
       </div>
     </footer>
 

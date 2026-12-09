@@ -296,7 +296,7 @@ export const sensors: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '04 / SENSOR SUITE'),
+            h('div', { class: 'rb-kicker' }, '05 / SENSOR SUITE'),
             h('h1', { class: 'rb-title' }, '四类传感器，互相补盲'),
             h(
               'p',
@@ -307,7 +307,7 @@ export const sensors: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '04'),
+            h('span', { class: 'rb-index' }, '05'),
             h('span', { class: 'rb-mono' }, 'FOV / SCHEMATIC'),
             tag('INTERACTIVE', 'green'),
           ),
@@ -345,7 +345,7 @@ export const sensors: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, '4 SENSOR CLASSES / 16 CHANNELS'),
           h('span', null, 'LiDAR · RGB-D · IMU · Ultrasonic'),
-          h('span', { class: 'rb-mono' }, '05 / 11'),
+          h('span', { class: 'rb-mono' }, '05 / 12'),
         ),
       ),
     );

@@ -83,3 +83,7 @@ Guarantee that the presentation opens, navigates, and renders on the presentatio
 ## Hand-off
 
 Return to `presentation-director`: build artifact path, offline test evidence, PDF limitations, hosting URL, and the completed presenter-day checklist. Require a final `visual-qa` pass on the built artifact, not only on the dev server.
+
+## ACQAS compliance
+
+Delivery is not complete until `acqas gate` returns `PASSED` or `PASSED WITH LIMITATIONS` and `acqas report` writes the delivery report. The report's counts come from the manifest, its verdict from the gate, and its limitations from recorded evidence. An offline claim needs an offline test with the network blocked; a PDF claim needs the print layout opened. "Build succeeded" is not a delivery verdict.

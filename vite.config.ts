@@ -46,6 +46,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         landing: resolve(root, 'index.html'),
+        landingEn: resolve(root, 'en/index.html'),
         gallery: resolve(root, 'gallery.html'),
         scientific: resolve(root, 'examples/scientific/index.html'),
         robotics: resolve(root, 'examples/robotics/index.html'),

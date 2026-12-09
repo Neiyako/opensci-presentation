@@ -124,3 +124,7 @@ A11Y: keyboard + announcements
 - Deep links that restore a slide but not its readable state.
 - Wheel navigation that skips slides.
 - Hidden navigation that the speaker cannot discover.
+
+## ACQAS compliance
+
+A presenter or notes requirement needs `qa/acqas/<work>/presenter.json`: popup opens, step text syncs, notes text is absent from the audience canvas, black screen toggles. A fragments requirement needs `fragments.json`: advance, `Shift + →` skip, `finishSteps()`, zero pending steps. Code that defines these behaviors is not evidence that they work in the browser.

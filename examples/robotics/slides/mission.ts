@@ -204,7 +204,7 @@ export const mission: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '01 / MISSION & CONSTRAINTS'),
+            h('div', { class: 'rb-kicker' }, '02 / MISSION & CONSTRAINTS'),
             h('h1', { class: 'rb-title' }, '把巡检变成持续在场'),
             h(
               'p',
@@ -215,7 +215,7 @@ export const mission: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '01'),
+            h('span', { class: 'rb-index' }, '02'),
             h('span', { class: 'rb-mono' }, 'MISSION / CONSTRAINTS'),
             tag('DESIGN TARGET', 'amber'),
           ),
@@ -294,7 +294,7 @@ export const mission: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, 'MISSION / 04 CONSTRAINTS'),
           h('span', null, '不依赖云端 · 故障可降级 · 默认安全态'),
-          h('span', { class: 'rb-mono' }, '02 / 11'),
+          h('span', { class: 'rb-mono' }, '02 / 12'),
         ),
       ),
     );

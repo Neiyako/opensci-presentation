@@ -1,94 +1,102 @@
-# OpenSci Presentation
+<p align="center">
+  <img src="assets/brand/logo.svg" alt="OpenSci Presentation" width="360" />
+</p>
 
-**面向科研、工程与产品叙事的开源 AI 原生演示与编辑设计系统。**
+<h1 align="center">OpenSci Presentation</h1>
 
-[English](README.md) · [安装](docs/zh-CN/install.md) · [使用](docs/zh-CN/usage.md) · [技能索引](docs/zh-CN/skills-index.md) · [验收记录](docs/zh-CN/qa-results.md)
+<p align="center">
+  <strong>Beyond Slides. Beyond Static Pages.</strong><br />
+  不只是制作幻灯片，而是构建有叙事、有设计、有交互、可验证的数字演示作品。
+</p>
 
-![OpenSci Presentation 首页](assets/previews/landing.webp)
+<p align="center">
+  <a href="https://opensci.icu/">在线演示</a> ·
+  <a href="README.md">English</a> ·
+  <a href="docs/zh-CN/install.md">文档</a> ·
+  <a href="#安装为-agent-skill">安装</a> ·
+  <a href="https://opensci.icu/gallery.html">动效库</a> ·
+  <a href="https://github.com/Neiyako/opensci-presentation">GitHub</a>
+</p>
 
-OpenSci Presentation 不是一套更漂亮的 PPT 模板，而是一条能跑通的流水线：先从主张与证据出发，为内容找到属于它的视觉世界，再把作品当作真正的前端项目来构建——固定 1600×900 画布或响应式滚动文档、有目的的动效、可用的交互、离线构建，以及真实浏览器验收。
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Neiyako/opensci-presentation?color=0d5c50" alt="License: MIT" /></a>
+  <a href="https://github.com/Neiyako/opensci-presentation/releases"><img src="https://img.shields.io/github/v/release/Neiyako/opensci-presentation?color=b8412a" alt="Latest release" /></a>
+  <a href="https://github.com/Neiyako/opensci-presentation/actions/workflows/ci.yml"><img src="https://github.com/Neiyako/opensci-presentation/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Neiyako/opensci-presentation/stargazers"><img src="https://img.shields.io/github/stars/Neiyako/opensci-presentation?color=c58a2e" alt="GitHub stars" /></a>
+</p>
 
-它以 Agent Skill（1 个主技能 + 21 个子技能）和可运行的 Vite 项目两种形态发布，并附带三套标杆案例、两个附加案例和一份响应式编辑报告。
+<p align="center">
+  <a href="https://opensci.icu/">
+    <img src="assets/brand/opensci-og.png" alt="OpenSci Presentation — Beyond Slides. Beyond Static Pages." width="1200" />
+  </a>
+</p>
+
+大多数 AI 演示工具停在「生成幻灯片」这一步。真正难的是两端：先决定这套演示要论证什么，再为材料找到属于它的视觉语言，最后证明它真的能在浏览器里跑起来。
+
+OpenSci Presentation 把演示当成一个小型前端项目来做，只是它同时要承担编辑式的论证——主张、证据、视觉世界、动效、交互，以及一次真实的浏览器验收。它以 Agent Skill（1 个导演技能 + 21 个专家技能）和可运行的 Vite 项目两种形态发布，包含七个入口。每一页都是真实 DOM，每个图表、3D 场景和交互都是代码；仓库里也保留了验收证据和复跑命令。
+
+## 为什么做这个
+
+一套演示通常在完成后才被评价。那时论点已经定死，视觉语言是借来的，剩下的问题只是「模板看起来贵不贵」。我想把顺序倒过来：先想清楚这套演示要干什么，再找材料自己的视觉语言，然后把东西做出来，最后在浏览器里检查。
+
+技能编码的就是这个顺序。仓库里有七个完整入口而不是一个样板，也是因为这个：科研汇报、工程答辩、产品走查、课程讲座、视觉论文、系统演示和气候数据。它们共享引擎，不共享皮肤。
 
 ## 包含什么
 
-- **22 个技能**——主技能负责编排；子技能分别处理内容分析、叙事、艺术指导、风格选择与轮换、设计语言、字体、色彩、版式、科学可视化、图示、3D、信息图、素材、动效、交互、导航、前端工程、无障碍、视觉验收与交付。
-- **参考库**——15 种深度视觉风格 + 30 张风格配方（70/22/8 色板、英文提示词、融合对与轮换手册）、30 种版式、20 套配色、15 组多语言字体配对、20 个图表案例、25 种动效、25 种交互、12 种图示结构、10 种 3D 场景，以及验收量表、工程说明、编辑视觉引擎与 V3 演示引擎。按需读取，不一次性塞进上下文。
-- **V3 演示引擎**——固定画布自适应缩放、演讲者驱动的分步、分层转场、幻灯片生命周期与资源释放、总览缩略图、讲者备注、计时器、演讲者同步、hash 路由、黑屏、全屏 HUD 自动隐藏与打印 / PDF 模式。
-- **Motion Design Engine（V5）** —— 单一编排时钟、三档性能、六种粒子模式、SVG/网络/雷达线条引擎、九种环境背景、中文分词动态排版、滚动动效、电影转场，以及 `gallery.html` 的 15 个可运行 demo；`npm run motion:audit` 输出验收报告。
-- **场景与交互库**——六个 Three.js 场景（粒子场、着色器背景、线框物体、数据雕塑、点球、网络场），带画质限制、减少动态静态帧、CSS 回退与资源释放；九个可键盘操作的组件（tabs、disclosure、reveal、range、compare、hotspots、lightbox、stepper、timeline）。
-- **编辑视觉引擎**——一套共享契约与审计工具：2–3 套背景系统、5–15 种字体、3–5 套字色系统、内容驱动的卡片差异与一次性授权素材；支持两种产物模式：固定画布 deck 与响应式 report。
-- **六个可运行入口**——每一页都是真实 DOM，每个图表与 3D 场景都是真实代码，每个交互都能用。
+- **艺术指导从内容开始。** 科研案例用期刊图版与误差棒，机器人案例用控制室蓝本，产品案例用定价页。它们不共享色板、字体系统或版式。
+- **22 个技能，按需读取。** 导演技能负责编排；专家技能覆盖内容分析、叙事、艺术指导、风格选择、设计语言、字体、色彩、版式、科学可视化、图示、3D、信息图、素材、动效、交互、导航、前端工程、无障碍、视觉验收与交付。任务命中时才读取对应技能，而不是一开始就塞进上下文。
+- **带数字的参考库。** 15 种深度视觉风格 + 30 张风格配方、30 种版式、20 套配色、15 组字体配对、20 个图表案例、25 种动效、25 种交互、12 种图示结构、10 种 3D 场景。
+- **像软件一样工作的演示运行时。** 固定 1600×900 画布、自适应缩放、演讲者驱动的分步、分层转场、幻灯片生命周期与资源释放、总览缩略图、讲者备注、计时器、演讲者同步、hash 路由、黑屏、全屏 HUD 与打印 / PDF 模式。
+- **真的在运行的动效。** V5 引擎用单一编排时钟、三档性能、六种粒子模式、SVG/网络/雷达线条引擎、九种环境背景、中文分词动态排版、滚动动效和 15 个 demo。下面的 GIF 是录屏，demo 本身是实时的。
+- **真实的场景与交互。** 六个 Three.js 场景，带画质限制、减少动态静态帧、CSS 回退与资源释放；九个可键盘操作的组件：tabs、disclosure、reveal、range、compare、hotspots、lightbox、stepper、timeline。
+- **两种产物模式。** 固定画布 deck 与响应式编辑报告，共用同一套视觉引擎契约。
+- **可以复跑的验收。** Playwright 冒烟测试、逐页截图、溢出与控制台检查、交互断言、动效像素证据、性能预算与结构审计。发布门禁拒绝把 `NOT_RUN` 当 `PASS`。
 
-## 三套标杆案例
+这套流程可以写成一行：
 
-| | 案例 | 视觉方向 | 证明了什么 |
-| --- | --- | --- | --- |
-| **A** | 《潮汐边缘的微塑料》（科研） | 科学期刊 × 野簿；纸色、墨绿、赭石、朱砂 | 误差棒、对数轴、联动多面板、残差诊断、合成数据明确标注 |
-| **B** | 《ORCA-1 自主巡检机器人》（工程） | 技术蓝本 × 电影级工程图；海军蓝/米色交替，青色/琥珀 | 程序化 Three.js 车体、爆炸视图、视场开关、SLAM 栅格、PID 滑杆、时延预算 |
-| **C** | 《演示不是模板》（系统演示） | 柔和渐变期刊图版 + 实时 3D；Nature/Science/Lancet/NEJM/Cell 色板 | 分步、讲者备注、着色器场、数据图版、运行时走查 |
+```
+内容分析 → 叙事 → 艺术指导 → 设计系统 → 动效
+→ 交互 → 前端工程 → 视觉验收 → 交付
+```
 
-### 附加案例
+## 案例 Gallery
 
-- 《同一个世界，六种写法》（`examples/signals/`）——课程汇报，六种视觉语言本身就是论点；使用 Three.js 波场与自定义场景代码。
-- 《Aperture 空间知识工作台》（`examples/product/`）——产品叙事：3D 光圈封面、可交互知识图谱、READ/MAP/COMPOSE 演示、定价切换、2×2 竞争图。未使用 V3 分步库。
+五个领域，外加两个入口。下面每一张图都是真实构建，不是效果图。
 
-每个入口都有独立的艺术指导、字体声部、色板与动效语法。共享的只有引擎。
-
-### 预览
-
-| 科研 | 工程 | 产品（附加） |
+| 科研 | 工程 / 机器人 | 产品叙事 |
 | --- | --- | --- |
-| ![科研数据图版](assets/previews/scientific-data.webp) | ![机器人硬件爆炸图](assets/previews/robotics-hardware.webp) | ![产品知识图谱](assets/previews/product-insight.webp) |
+| <a href="https://opensci.icu/examples/scientific/"><img src="assets/previews/scientific-data.webp" alt="科研数据图版：误差棒与对数轴" width="380" /></a> | <a href="https://opensci.icu/examples/robotics/"><img src="assets/previews/robotics-hardware.webp" alt="ORCA-1 硬件爆炸图" width="380" /></a> | <a href="https://opensci.icu/examples/product/"><img src="assets/previews/product-insight.webp" alt="Aperture 知识图谱" width="380" /></a> |
+| **潮汐边缘的微塑料**<br>期刊图版、误差棒、联动多面板、残差诊断，以及明确标注的合成数据。 | **ORCA-1 巡检机器人**<br>程序化 Three.js 车体、爆炸视图、传感器视场、SLAM 栅格、PID 控制与时延预算。 | **Aperture 空间知识台**<br>可交互知识图谱、READ / MAP / COMPOSE 演示、定价切换与明示的假设。 |
 
-| 期刊（附加） | 信号与系统（附加） |
-| --- | --- |
-| ![期刊封面](assets/previews/journal-cover.webp) | ![信号频域图](assets/previews/signals-frequency.webp) |
+| 信号与系统 | 编辑报告 | 数据案例 |
+| --- | --- | --- |
+| <a href="https://opensci.icu/examples/signals/"><img src="assets/previews/signals-frequency.webp" alt="信号频域图" width="380" /></a> | <a href="https://opensci.icu/examples/editorial/"><img src="assets/previews/editorial-cover.webp" alt="《图像的证词》编辑报告" width="380" /></a> | <a href="https://opensci.icu/examples/east-climate/"><img src="assets/previews/east-climate-cover.webp" alt="华东 2024 气温数据案例" width="380" /></a> |
+| **同一个世界，六种写法**<br>六种视觉语言本身就是论点：时域、卷积、频谱、复平面、采样与系统。 | **图像的证词**<br>可滚动的视觉论文。桌面与手机版式都是一等公民；公共领域图版记录在 manifest 中。 | **华东的 2024**<br>真实 ERA5 与 GISTEMP 数据，用地图、距平、极端日数与全球背景讲清楚。 |
 
-## 编辑报告
+仓库里还有 **《演示不是模板》**——一套印刷校样风格的系统演示，含分步、讲者备注与运行时走查。入口：[examples/journal](https://opensci.icu/examples/journal/)。
 
-`examples/editorial/` 不是一套 deck，而是一份可滚动的响应式视觉论文——《图像的证词》——也是第一个以 `report` 模式构建的产物：桌面与手机版式都是一等公民，没有固定画布，也没有移动端例外。
+每个入口的艺术指导都不同，这是有意为之：科研用纸色、墨绿、赭石与朱砂；工程用海军蓝、青色与琥珀；产品用暖黑、奶油与朱砂；编辑报告用深绿档案场。
 
-它在根元素上声明构图：三套背景系统、五套字色系统与实际字体数量。构建计算 11 个字体家族、5 套字色系统、10 张卡片和 6 张档案图版；拉丁字体随包分发，三款中文使用 macOS 系统字体回退。每张图版只使用一次，来源、许可、sha256 与评分记录在 `examples/editorial/assets.manifest.json`。浏览器审计在 1440×1000 与 390×844 下通过：0 重复卡片、0 水平溢出、0 控制台错误。
+## Motion Design Engine（V5）
 
-引擎契约见 [`references/visual-engine/README.md`](references/visual-engine/README.md)，完整构建记录见 [`examples/editorial/DESIGN-NOTES.md`](examples/editorial/DESIGN-NOTES.md)。
+<p align="center">
+  <img src="assets/motion/opensci-motion.gif" alt="OpenSci 动效引擎的实时环境粒子场" width="640" />
+</p>
 
-## 快速开始
+GIF 是真实组件的录屏，组件本身运行在 [opensci.icu/gallery.html](https://opensci.icu/gallery.html)：15 个 demo，每个都能独立启动、暂停、重置和调参。没有视频，没有预渲染动画。
 
-```bash
-npm install
-npm run dev
-```
-
-打开 `http://127.0.0.1:5173` 查看案例索引，或直接访问：
-
-- `http://127.0.0.1:5173/examples/scientific/`
-- `http://127.0.0.1:5173/examples/robotics/`
-- `http://127.0.0.1:5173/examples/journal/`
-- `http://127.0.0.1:5173/examples/signals/`
-- `http://127.0.0.1:5173/examples/product/`
-- `http://127.0.0.1:5173/examples/editorial/`
-
-检查与验收：
+- 单一编排时钟，命名式暂停原因、页面可见性处理与共享 FPS 预算。
+- 三档性能（`high`、`balanced`、`lite`），自动缩放粒子数、DPR、连线、辉光与 WebGL 可用性。
+- 六种粒子模式（ambient、flow、network、morph、interactive、scientific）、SVG 线条引擎、网络场与雷达扫描。
+- 九种环境背景、CJK 感知动态排版、滚动动效与电影转场。
+- 减少动态静态帧与降级路径是组件契约的一部分。
 
 ```bash
-npm run check         # TypeScript + 技能 frontmatter/目录/占位符检查
-npm run test          # Playwright 冒烟测试（五套案例、首页、编辑报告）
-npm run qa            # 逐页截图、溢出、控制台/网络、交互断言
-npm run audit:assets  # 静态校验全部案例的素材清单
-npm run audit:visual  # 编辑报告的浏览器审计（需 dev server 运行）
-npm run build         # 静态构建到 dist/
+npm run motion:audit    # 每套 deck 的像素级动效证据
+npm run motion:shots    # 基线截图
 ```
 
-含 WebGL 的 deck 运行 `npm run perf` 与 `npm run audit:deck`（需 dev server）。证据落在 `qa/perf/` 与 `qa/deck-audit/`，判定标准见 `references/presentation-engine/performance.md`；`npm run qa` 覆盖全部五套案例。
-
-安装为 Agent Skill：
-
-```bash
-npm run install:skills
-```
-
-## 演讲操作
+## 演示运行时（V3）
 
 | 按键 | 动作 |
 | --- | --- |
@@ -106,40 +114,130 @@ npm run install:skills
 | ? | 快捷键帮助 |
 | Esc | 退出黑屏 / 关闭浮层 |
 
-在任意案例 URL 后加 `?print=1` 得到可打印的 16:9 序列；分步内容按最终态打印。用浏览器的「另存为 PDF」导出——输出是浏览器打印结果，不冒充矢量排版文件。
+在任意案例 URL 后加 `?print=1` 得到可打印的 16:9 序列；分步内容按最终态打印。用浏览器的「另存为 PDF」导出。输出是浏览器打印结果，不冒充矢量排版文件。
 
-## 离线
+两种产物模式共享同一套契约：
 
-构建使用相对资源路径，拉丁字体全部随包分发；中文回退到系统字体。运行时没有 API、CDN 字体或远程图片。构建一次，用任意静态服务器打开 `dist/`：
+- **Deck**——固定 1600×900 画布、自适应缩放、幻灯片生命周期与资源释放。
+- **Report**——没有固定画布；桌面与手机版式均为响应式，滚动驱动阅读节奏。
+
+## Agent Skills 架构
+
+仓库根目录本身就是合法的 Agent Skill：`SKILL.md` + `skills/<name>/SKILL.md` + `references/`。
+
+```
+SKILL.md                         主技能：路由 + 硬规则
+skills/                          21 个子技能
+  presentation-director/         流程、证据台账、发布门禁
+  content-analysis/              主张、证据、张力、删减
+  storytelling/                  三种叙事弧、节拍、开场与收束
+  art-direction/                 概念、字体声部、色场
+  design-language/               tokens、组件、材质与状态
+  style-atlas/                   30 张风格配方、融合与章节轮换
+  typography/ color-design/ layout-engine/
+  scientific-visualization/ diagram-engineering/ three-dimensional/
+  infographic-design/ visual-assets/ motion-design/
+  interaction-design/ presentation-navigation/
+  frontend-engineering/ accessibility/ visual-qa/ deployment-delivery/
+references/                      按需读取：风格、版式、配色、图表、动效、
+                                 交互、图示、3D、验收
+```
+
+主技能只保留路由与硬规则。任务命中某个领域时，才读取对应的 `SKILL.md` 与参考条目。这样 200 页目录不会一开始就占满上下文。
+
+## 验收与证据
 
 ```bash
-npm run serve
+npm run check         # TypeScript + 项目结构 + 技能/frontmatter + 素材 + SEO
+npm run test          # Playwright 冒烟测试（六套 deck、首页、英文首页、编辑报告）
+npm run qa            # 逐页截图、溢出、控制台/网络、交互断言
+npm run audit:assets  # 静态校验全部案例的素材清单
+npm run audit:visual  # 编辑报告的浏览器审计（需 dev server）
+npm run build         # 静态构建到 dist/
 ```
+
+含 WebGL 的 deck 运行 `npm run perf` 与 `npm run audit:deck`（需 dev server）。证据落在 `qa/perf/` 与 `qa/deck-audit/`，判定标准见 `references/presentation-engine/performance.md`。
+
+当前证据，记录于 2026-12-09：
+
+- Playwright QA：62 张幻灯片、6 套 deck、0 阻塞性 console error、0 失败的本地位图/字体请求、15 组交互读数 0 errors、0 移动端水平溢出。
+- 性能审计：scientific、robotics、journal、signals、east-climate 均为 PASS（0 console error、0 失败请求、0 移动端溢出）。headless SwiftShader 下 FPS 仅作参考。
+- 结构审计：五套 deck 为 CONDITIONAL_PASS，0 裁切文本、0 重复截图、0 零透明度页面。仅剩不裁切的字框溢出警告。
+- ACQAS 自测：14/14。scientific 与 east-climate 达到 `PASSED WITH LIMITATIONS`；robotics 保持 `BLOCKED`，因为 R003 的 3D 感知/SLAM/规划要求未满足（Canvas2D）。harness 拒绝改写要求。
+
+`IMPLEMENTED` 不等于 `VERIFIED`，`NOT_RUN` 永远不是 `PASS`。合成数据在每套案例、每个 `data.ts` 中明确标注。每份素材只使用一次，来源、许可、sha256 与评分记录在该作品的 manifest 中。检查失败就报 `FAIL` 或 `NOT_RUN`。没有经过视觉复核的页面，不叫完成。三套压测作品标记为 `simulated-pressure-test`：证明门禁会拒绝不完整交付，不是第三方 Agent 实测。
+
+## 快速开始
+
+```bash
+npm install
+npm run dev
+```
+
+打开 `http://127.0.0.1:5173` 查看首页，或直接访问：
+
+- [科研](http://127.0.0.1:5173/examples/scientific/)——潮汐边缘的微塑料
+- [工程 / 机器人](http://127.0.0.1:5173/examples/robotics/)——ORCA-1 巡检机器人
+- [产品叙事](http://127.0.0.1:5173/examples/product/)——Aperture 空间知识台
+- [信号与系统](http://127.0.0.1:5173/examples/signals/)——同一个世界，六种写法
+- [编辑报告](http://127.0.0.1:5173/examples/editorial/)——图像的证词
+- [系统演示](http://127.0.0.1:5173/examples/journal/)——演示不是模板
+- [数据案例](http://127.0.0.1:5173/examples/east-climate/)——华东的 2024
+
+构建并离线服务：
+
+```bash
+npm run build
+npm run serve          # 在 http://127.0.0.1:4173 服务 dist/
+```
+
+构建使用相对资源路径，拉丁字体全部随包分发；中文回退到系统字体。运行时没有 API、CDN 字体或远程图片。
+
+## 安装为 Agent Skill
+
+```bash
+npm run install:skills
+```
+
+默认目标：
+
+```
+${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}/opensci-presentation
+```
+
+安装脚本复制 `SKILL.md`、`skills/`、`references/` 与 `LICENSE`。已有安装时拒绝覆盖，除非传入 `--force`：
+
+```bash
+npm run install:skills -- --force
+```
+
+只预览不写入：
+
+```bash
+npm run install:skills -- --dry-run
+```
+
+安装后重启 Agent 会话。其他兼容 Agent Skills 的环境可以复制同样的四个路径到自己的技能目录。
 
 ## 项目结构
 
 ```
-SKILL.md                  主技能：路由与硬规则
+SKILL.md                  主技能：路由 + 硬规则
 skills/                   21 个子技能
-references/               视觉风格、版式、配色、图表、验收、visual-engine、presentation-engine……
-design-system/            设计 token、字体、主题、材质、网格、背景、卡片
-engine/src/               演示引擎、分步、演讲者、场景、交互、图表、3D
-examples/                 标杆案例、附加案例、响应式编辑报告
-assets/previews/          首页使用的真实构建截图
-scripts/                  截图、交互测试、项目检查、审计、安装脚本
+references/               视觉风格、版式、配色、图表、验收、
+                          visual-engine、presentation-engine、acqas
+design-system/            design token、字体、主题、材质、网格、背景、卡片
+engine/src/               演示引擎、分步、演讲者、场景、交互、图表、3D、动效
+examples/                 七个可运行入口
+assets/previews/          首页与 README 使用的真实 WebP 截图
+assets/brand/             Logo 与 1200×630 社交分享图
+assets/motion/            动效 GIF 录屏
+scripts/                  截图、交互测试、检查、审计、SEO 门禁、
+                          OG 渲染、安装脚本、部署
 tests/                    Playwright 冒烟测试
 docs/                     安装、使用、技能、架构、验收、许可
+public/                   robots.txt、sitemap.xml、manifest、404、OG 图
 ```
-
-## 诚实规则
-
-- 合成与演示数据在每套案例、每个 `data.ts` 中明确标注。
-- 实测、模拟、设计、假设、缺失是不同状态，必须分别命名。
-- 没有经过视觉复核的页面，不叫完成。
-- 检查失败就报 `FAIL` 或 `NOT_RUN`，不用平均分掩盖。
-- 每份素材只使用一次，来源、许可、sha256 与评分记录在该作品的 manifest 中。
-- V3 证据仍在收集中：现有 `qa` 覆盖 scientific/robotics/product，不含 journal/signals；性能审计与结构审计脚本是规范契约，当前检出尚未提供。这些状态是 `NOT_RUN`，不是通过。
-- 不打包任何商业版权素材。见[许可与致谢](docs/zh-CN/attributions.md)。
 
 ## 文档
 
@@ -150,6 +248,8 @@ docs/                     安装、使用、技能、架构、验收、许可
 - [演示引擎参考](references/presentation-engine/README.md)
 - [验收记录](docs/zh-CN/qa-results.md)
 - [许可与致谢](docs/zh-CN/attributions.md)
+
+English docs: [Install](docs/install.md) · [Usage](docs/usage.md) · [Skills](docs/skills-index.md) · [Architecture](docs/architecture.md) · [QA](docs/qa-results.md) · [Licenses](docs/attributions.md)
 
 ## 贡献
 

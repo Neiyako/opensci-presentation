@@ -222,3 +222,7 @@ Relevance, style consistency, and whether an image means anything remain human g
 ## Hand-off
 
 Return to `presentation-director`: manifest path, asset count and roles, scores, rejected ledger, attribution path, and audit results. Pass crops and focal points to `layout-engine`; pass chart and diagram assets to `scientific-visualization` and `diagram-engineering`; hand the final audit evidence to `visual-qa`.
+
+## ACQAS compliance
+
+The manifest is the evidence. `scripts/check-assets.mjs` must PASS with the item count recorded; a duplicate binary, a missing license, a score below 80, or relevance below 24 is a blocker. A visual asset that is not in the manifest, or a manifest entry never rendered, cannot be counted as delivered. Hand-picked images without a search brief and scores are a forbidden shortcut, not curation.

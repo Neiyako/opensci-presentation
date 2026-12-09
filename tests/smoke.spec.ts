@@ -5,6 +5,7 @@ type Deck = { id: string; path: string; minSlides: number };
 const decks: Deck[] = [
   { id: 'scientific', path: '/examples/scientific/', minSlides: 10 },
   { id: 'robotics', path: '/examples/robotics/', minSlides: 10 },
+  { id: 'east-climate', path: '/examples/east-climate/', minSlides: 10 },
   { id: 'product', path: '/examples/product/', minSlides: 9 },
   { id: 'journal', path: '/examples/journal/', minSlides: 8 },
   { id: 'signals', path: '/examples/signals/', minSlides: 8 },
@@ -261,12 +262,14 @@ test('landing: index loads and preview tabs switch', async ({ page }) => {
 
 test('landing: no horizontal overflow at desktop and mobile widths', async ({ page }) => {
   for (const width of [1600, 1280, 820, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(2);
+    for (const path of ['/', '/en/']) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `horizontal overflow at ${width}px on ${path}`).toBeLessThanOrEqual(2);
+    }
   }
 });
 
@@ -300,4 +303,73 @@ test('editorial: responsive report loads, cards render, tabs work', async ({ pag
   }
 
   expect(errors).toEqual([]);
+});
+
+test('landing: English page mirrors the Chinese entry and links back', async ({ page }) => {
+  await page.goto('/en/');
+  await expect(page.locator('h1')).toContainText('Slides');
+  await expect(page.locator('.masthead__lang')).toHaveAttribute('href', '../');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://opensci.icu/en/',
+  );
+  await expect(page.locator('.field-index .index-card')).toHaveCount(4);
+  await expect(page.locator('.engine-card')).toHaveCount(6);
+  await expect(page.locator('.skills__list .skill')).toHaveCount(22);
+});
+
+test.describe('landing engine and mobile menu', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('engine renders a real canvas and the pause control works', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#engine').scrollIntoViewIfNeeded();
+    await expect(page.locator('#engine-canvas canvas')).toBeVisible();
+    await expect(page.locator('#engine-status')).toContainText('MOTION ON', { timeout: 15_000 });
+    await page.locator('#engine-toggle').click();
+    await expect(page.locator('#engine-status')).toContainText('MOTION OFF');
+    await page.locator('#engine-tier').selectOption('lite');
+    await expect(page.locator('#engine-tier')).toHaveValue('lite');
+  });
+
+  test('mobile menu opens, closes with Escape and leaves no overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.locator('.masthead__nav')).toBeHidden();
+    await page.locator('.masthead__menu').click();
+    await expect(page.locator('.masthead__nav')).toBeVisible();
+    await expect(page.locator('.masthead__menu')).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.masthead__nav')).toBeHidden();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(2);
+  });
+});
+
+test('SEO: canonical pair, robots, sitemap and manifest are served', async ({ request }) => {
+  const zh = await request.get('/');
+  expect(zh.ok()).toBeTruthy();
+  expect(await zh.text()).toContain('rel="canonical" href="https://opensci.icu/"');
+
+  const en = await request.get('/en/');
+  expect(en.ok()).toBeTruthy();
+  expect(await en.text()).toContain('rel="canonical" href="https://opensci.icu/en/"');
+
+  const robots = await request.get('/robots.txt');
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain('Sitemap: https://opensci.icu/sitemap.xml');
+
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain('https://opensci.icu/examples/editorial/');
+
+  const manifest = await request.get('/manifest.webmanifest');
+  expect(manifest.ok()).toBeTruthy();
+  expect((await manifest.json()).name).toBe('OpenSci Presentation');
+
+  const notFound = await request.get('/404.html');
+  expect(notFound.ok()).toBeTruthy();
+  expect(await notFound.text()).toContain('noindex');
 });

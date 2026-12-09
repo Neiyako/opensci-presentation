@@ -16,13 +16,17 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. The landing page links to five demos:
+Open `http://127.0.0.1:5173`. The landing page links to seven entries:
 
 - `/examples/scientific/` — research talk
 - `/examples/robotics/` — engineering defense
 - `/examples/product/` — product narrative
-- `/examples/journal/` — journal figure showcase
+- `/examples/journal/` — system demo
 - `/examples/signals/` — concept teaching deck
+- `/examples/editorial/` — scrollable visual essay
+- `/examples/east-climate/` — climate data field note
+
+The English landing page is at `/en/`; the motion gallery is at `/gallery.html`.
 
 ## Install as an Agent Skill
 

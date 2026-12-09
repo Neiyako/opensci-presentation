@@ -221,3 +221,7 @@ LIMITATIONS: list
 - Declaring a print mode that was never opened.
 - Claiming offline support without disabling the network.
 - Treating a script PASS as a human-gate PASS.
+
+## ACQAS compliance
+
+The deck gate is `scripts/deck-audit.mjs` over every slide; `scripts/audit-visual.mjs` is the report gate. The pre-delivery critic is mandatory: `qa/acqas/<work>/critic.json` carries all four dimensions and the five screenshot-backed sign-offs. `acqas gate` aggregates the audits and is authoritative; a `CONDITIONAL_PASS` is a named limitation, not a silent pass. `NOT_RUN` in any required audit blocks release.

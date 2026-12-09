@@ -19,3 +19,8 @@ qa/verdict.json
 qa/inspect*.png
 references/style-atlas/assets/.tmp/
 references/style-atlas/assets/candidates.json
+
+qa/release-audit/
+qa/motion/
+qa/acqas/
+qa/visual/east-climate/

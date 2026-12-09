@@ -140,6 +140,17 @@ if (parsedInteractions?.errors?.length) {
 
 if (!parsedInteractions) failures.push('interaction: no JSON result');
 
+console.log('QA: running ACQAS probes…');
+const probeFailures = [];
+for (const work of ['scientific', 'robotics', 'east-climate']) {
+  const probe = spawnSync(process.execPath, ['scripts/acqas-probes.mjs', '--work', work], {
+    stdio: 'inherit',
+    env,
+  });
+  if (probe.status !== 0) probeFailures.push(work);
+}
+for (const work of probeFailures) failures.push(`acqas probes failed: ${work}`);
+
 const summary = {
   generatedAt: new Date().toISOString(),
   base: BASE,

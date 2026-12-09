@@ -638,7 +638,7 @@ export const slam: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '06 / SLAM & MAPPING'),
+            h('div', { class: 'rb-kicker' }, '07 / SLAM & MAPPING'),
             h('h1', { class: 'rb-title' }, '先知道自己在哪，再决定往哪走'),
             h(
               'p',
@@ -649,7 +649,7 @@ export const slam: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '06'),
+            h('span', { class: 'rb-index' }, '07'),
             h('span', { class: 'rb-mono' }, '2D OCCUPANCY / SIMULATED'),
             tag('INTERACTIVE', 'green'),
           ),
@@ -728,7 +728,7 @@ export const slam: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, 'SLAM / 2D GRID'),
           h('span', null, '射线清空 · 障碍标记 · 回环优化'),
-          h('span', { class: 'rb-mono' }, '07 / 11'),
+          h('span', { class: 'rb-mono' }, '07 / 12'),
         ),
       ),
     );

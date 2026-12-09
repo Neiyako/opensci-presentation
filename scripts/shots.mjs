@@ -7,6 +7,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5173';
 const decks = [
   { id: 'scientific', path: '/examples/scientific/', expectedMin: 10 },
   { id: 'robotics', path: '/examples/robotics/', expectedMin: 10 },
+  { id: 'east-climate', path: '/examples/east-climate/', expectedMin: 10 },
   { id: 'product', path: '/examples/product/', expectedMin: 9 },
   { id: 'journal', path: '/examples/journal/', expectedMin: 8 },
   { id: 'signals', path: '/examples/signals/', expectedMin: 8 },

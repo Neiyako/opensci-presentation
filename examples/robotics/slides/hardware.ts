@@ -40,6 +40,12 @@ export const hardware: SlideMeta = {
       canvas,
       h(
         'div',
+        { class: 'rb-fallback' },
+        h('strong', null, '3D 视图不可用'),
+        h('p', null, '当前浏览器或动效档位不加载 WebGL；部件清单、规格与可维护性说明仍然可读。'),
+      ),
+      h(
+        'div',
         {
           class: 'rb-hw__view-overlay',
           'data-step': '1',
@@ -127,7 +133,9 @@ export const hardware: SlideMeta = {
     function selectPart(part: RoverPart): void {
       renderPart(part.key);
       view.querySelectorAll('.rb-3d-label').forEach((el) => {
-        el.classList.toggle('is-active', (el as HTMLElement).dataset.key === part.key);
+        const active = (el as HTMLElement).dataset.key === part.key;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-pressed', String(active));
       });
     }
 
@@ -146,7 +154,7 @@ export const hardware: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__left' },
-            h('div', { class: 'rb-kicker' }, '03 / HARDWARE PLATFORM'),
+            h('div', { class: 'rb-kicker' }, '04 / HARDWARE PLATFORM'),
             h('h1', { class: 'rb-title' }, '把可维护性做进结构里'),
             h(
               'p',
@@ -157,7 +165,7 @@ export const hardware: SlideMeta = {
           h(
             'div',
             { class: 'rb-head__meta' },
-            h('span', { class: 'rb-index' }, '03'),
+            h('span', { class: 'rb-index' }, '04'),
             h('span', { class: 'rb-mono' }, 'EXPLODED VIEW / 3D'),
             tag('WEBGL', 'green'),
           ),
@@ -206,7 +214,7 @@ export const hardware: SlideMeta = {
           { class: 'rb-slide__foot' },
           h('span', { class: 'rb-mono' }, '6 MODULES / FIELD SERVICEABLE'),
           h('span', null, '关键部件可独立更换 · 单件质量 < 12 kg'),
-          h('span', { class: 'rb-mono' }, '04 / 11'),
+          h('span', { class: 'rb-mono' }, '04 / 12'),
         ),
       ),
     );
@@ -247,6 +255,7 @@ export const hardware: SlideMeta = {
             class: 'rb-3d-label',
             type: 'button',
             'data-key': part.key,
+            'aria-pressed': 'false',
             onclick: () => {
               if (rover) selectPart(part);
             },
@@ -254,6 +263,13 @@ export const hardware: SlideMeta = {
           h('span', { class: 'rb-3d-label__dot', 'aria-hidden': 'true' }),
           h('span', null, part.label.title),
         );
+        const setRotate = (on: boolean): void => {
+          if (stage?.controls) stage.controls.autoRotate = on && !reducedMotion;
+        };
+        el.addEventListener('pointerenter', () => setRotate(false));
+        el.addEventListener('pointerleave', () => setRotate(true));
+        el.addEventListener('focus', () => setRotate(false));
+        el.addEventListener('blur', () => setRotate(true));
         const object = new CSS2DObject(el);
         object.position.set(...part.label.offset);
         part.object.add(object);

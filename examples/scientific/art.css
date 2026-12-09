@@ -1385,10 +1385,13 @@
 }
 
 .deck-layer[data-slide="mechanism"] .sci-sim__tag,
-.deck-layer[data-slide="mechanism"] .sci-sim__pyc,
 .deck-layer[data-slide="mechanism"] .sci-sim__legend,
 .deck-layer[data-slide="mechanism"] .sci-sim__percent-wrap {
   color: rgba(242, 236, 221, 0.7);
+}
+
+.deck-layer[data-slide="mechanism"] .sci-sim__pyc {
+  color: var(--ink);
 }
 
 .deck-layer[data-slide="mechanism"] .sci-mech__caption {

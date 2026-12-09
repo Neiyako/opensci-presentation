@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OpenSci Presentation is an open-source, AI-native presentation design system for research, engineering and product narratives: 22 agent skills, 7 live demos, Three.js, a motion engine and browser-verified QA."
+    />
+    <meta name="theme-color" content="#f1ead9" />
+    <link rel="canonical" href="https://opensci.icu/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://opensci.icu/" />
+    <link rel="alternate" hreflang="en" href="https://opensci.icu/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://opensci.icu/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenSci Presentation" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
+    <meta
+      property="og:description"
+      content="22 agent skills, 7 live demos, Three.js and a motion engine. An AI-native presentation design system from content analysis to browser-verified delivery."
+    />
+    <meta property="og:url" content="https://opensci.icu/en/" />
+    <meta property="og:image" content="https://opensci.icu/og/opensci-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
+    <meta
+      name="twitter:description"
+      content="An AI-native presentation design system for research, engineering and product narratives."
+    />
+    <meta name="twitter:image" content="https://opensci.icu/og/opensci-og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>OpenSci Presentation — AI-native presentation design system</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://opensci.icu/#organization",
+            "name": "OpenSci Presentation",
+            "url": "https://opensci.icu/",
+            "logo": "https://opensci.icu/apple-touch-icon.png",
+            "sameAs": ["https://github.com/Neiyako/opensci-presentation"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://opensci.icu/#website",
+            "url": "https://opensci.icu/",
+            "name": "OpenSci Presentation",
+            "inLanguage": ["en", "zh-CN"],
+            "publisher": { "@id": "https://opensci.icu/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://opensci.icu/#software",
+            "name": "OpenSci Presentation",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Any (web browser)",
+            "url": "https://opensci.icu/",
+            "codeRepository": "https://github.com/Neiyako/opensci-presentation",
+            "license": "https://opensci.icu/LICENSE",
+            "description": "An AI-native presentation design system for research, engineering and product narratives: 22 agent skills, a V3 deck runtime, a V5 motion engine, Three.js scenes, interaction components and browser-verified QA.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "featureList": [
+              "22 composable Agent Skills loaded on demand",
+              "Fixed 1600×900 deck runtime with fragments and presenter view",
+              "Responsive editorial report mode",
+              "Three.js scenes and interactive components",
+              "Motion Design Engine with 15 runnable demos",
+              "Playwright visual QA and offline static build"
+            ],
+            "publisher": { "@id": "https://opensci.icu/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#cases">Skip to cases</a>
+
+    <header class="masthead" id="masthead">
+      <div class="masthead__in">
+        <a class="wordmark" href="#top" aria-label="OpenSci Presentation home">
+          <span class="wordmark__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1" />
+              <path d="M20 1.5v37M1.5 20h37" stroke="currentColor" stroke-width="0.8" />
+              <circle cx="20" cy="20" r="6.5" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="20" cy="20" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="wordmark__text">
+            <span class="wordmark__name">OpenSci</span>
+            <span class="wordmark__sub">PRESENTATION</span>
+          </span>
+        </a>
+
+        <nav class="masthead__nav" id="site-nav" aria-label="Page sections">
+          <a href="#cases" data-nav="cases">Cases</a>
+          <a href="#system" data-nav="system">System</a>
+          <a href="#engine" data-nav="engine">Engine</a>
+          <a href="#skills" data-nav="skills">Skills</a>
+          <a href="#evidence" data-nav="evidence">Evidence</a>
+          <a href="#start" data-nav="start">Start</a>
+          <a class="masthead__nav-ext" href="../gallery.html">Motion ↗</a>
+        </nav>
+
+        <div class="masthead__meta">
+          <a class="masthead__lang" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+          <a
+            class="masthead__github"
+            href="https://github.com/Neiyako/opensci-presentation"
+            rel="noopener"
+            >GitHub ↗</a
+          >
+          <span class="mono masthead__issue">ISSUE 01 · 2026</span>
+          <a class="masthead__cta" href="../examples/scientific/">Open a case <span aria-hidden="true">→</span></a>
+          <button
+            class="masthead__menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open menu"
+          >
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="masthead__progress" aria-hidden="true"><span id="read-progress"></span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="hero__halftone" aria-hidden="true"></div>
+
+        <div class="hero__in">
+          <div class="hero__copy">
+            <p class="eyebrow">
+              <span class="eyebrow__rule" aria-hidden="true"></span>
+              AI-NATIVE PRESENTATION SYSTEM · RESEARCH / ENGINEERING / PRODUCT
+            </p>
+
+            <p class="hero__tagline">Beyond Slides. Beyond Static Pages.</p>
+
+            <h1 class="hero__title hero__title--en">
+              Slides,<br />
+              <span class="hero__title-line"
+                >not <span class="hero__title-italic">templates</span>.</span
+              >
+            </h1>
+
+            <p class="hero__lede">
+              OpenSci Presentation is an open-source, AI-native presentation design system. It asks
+              why a page exists before deciding what it looks like — content analysis, storytelling,
+              art direction, typography, motion and frontend engineering connected into a pipeline
+              you can verify step by step.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--ink" href="#cases">
+                Explore live demos<span aria-hidden="true">↓</span>
+              </a>
+              <a class="btn btn--ghost" href="#start">Get started</a>
+            </div>
+
+            <p class="hero__links mono">
+              <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
+              <span aria-hidden="true">/</span>
+              <a href="#skills">22 skills</a>
+              <span aria-hidden="true">/</span>
+              <a href="../gallery.html">Motion gallery ↗</a>
+            </p>
+
+            <dl class="hero__facts">
+              <div><dt>Cases</dt><dd>7 runnable entries</dd></div>
+              <div><dt>Skills</dt><dd>22, loaded on demand</dd></div>
+              <div><dt>Runtime</dt><dd>Offline · 1600×900</dd></div>
+              <div><dt>License</dt><dd>MIT</dd></div>
+            </dl>
+
+            <p class="hero__hand hero__hand--en" aria-hidden="true">
+              Argue first,<br />then set type.
+              <svg viewBox="0 0 120 34" fill="none" aria-hidden="true">
+                <path
+                  d="M2 26c22-16 52-21 84-15 10 2 20 5 31 9m0 0-11-6m11 6-9 7"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </p>
+          </div>
+
+          <div class="hero__stage" id="hero-stage">
+            <figure class="stack stack--back" data-depth="0.4">
+              <img
+                src="../assets/previews/robotics-cover.webp"
+                alt="ORCA-1 robotics case cover"
+                width="1200"
+                height="675"
+              />
+              <figcaption class="mono">B / ENGINEERING</figcaption>
+            </figure>
+
+            <figure class="stack stack--mid" data-depth="0.7">
+              <img
+                src="../assets/previews/product-cover.webp"
+                alt="Aperture product case cover"
+                width="1200"
+                height="675"
+              />
+              <figcaption class="mono">C / PRODUCT</figcaption>
+            </figure>
+
+            <figure class="stack stack--front" data-depth="1">
+              <img
+                src="../assets/previews/scientific-cover.webp"
+                alt="Estuarine microplastics research case cover"
+                width="1200"
+                height="675"
+              />
+              <figcaption>
+                <span class="mono">A / RESEARCH</span>
+                <span class="stack__badge">Built, not mocked</span>
+              </figcaption>
+            </figure>
+
+            <span class="stamp stamp--hero" aria-hidden="true">
+              <span>PAGE BY PAGE</span>
+              <span>NO TEMPLATE</span>
+              <span>2026 · 12</span>
+            </span>
+
+            <span class="hero__crosshair hero__crosshair--a" aria-hidden="true"></span>
+            <span class="hero__crosshair hero__crosshair--b" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="hero__foot">
+          <span class="mono">SCROLL / READ ON</span>
+          <span class="hero__foot-line" aria-hidden="true"></span>
+          <span class="mono">OPEN SCIENCE · OPEN SOURCE</span>
+        </div>
+      </section>
+
+      <section class="spec" aria-label="System scale">
+        <ul class="spec__list">
+          <li><strong>30</strong><span>Layout patterns</span></li>
+          <li><strong>20</strong><span>Palettes</span></li>
+          <li><strong>15</strong><span>Type pairs</span></li>
+          <li><strong>20</strong><span>Chart cases</span></li>
+          <li><strong>25</strong><span>Motion patterns</span></li>
+          <li><strong>25</strong><span>Interaction patterns</span></li>
+          <li><strong>12</strong><span>Diagram structures</span></li>
+          <li><strong>10</strong><span>3D scenes</span></li>
+          <li><strong>15</strong><span>Visual styles</span></li>
+        </ul>
+        <p class="spec__note">
+          <span class="mono">REFERENCE LIBRARY</span>
+          Every entry lives in <code>references/</code> and is loaded on demand, never pasted into
+          context.
+        </p>
+      </section>
+
+      <section class="cases" id="cases">
+        <header class="section-head">
+          <span class="section-head__num mono">01 / CASES</span>
+          <h2 class="section-head__title">Three cases, <em class="keep">three worldviews</em></h2>
+          <p class="section-head__desc">
+            One engine, never one skin. Each case starts from the material of its content: journal
+            plates and transects, a robot's test bench and tolerance table, a product's pricing page
+            and a user's hand.
+          </p>
+        </header>
+
+        <article class="plate plate--scientific" data-plate="scientific">
+          <div class="plate__copy">
+            <p class="plate__index mono">PLATE 01 / RESEARCH</p>
+            <h3 class="plate__title">Microplastics at the<br />tidal margin</h3>
+            <p class="plate__kicker">Vertical transport in an estuary · research talk</p>
+            <p class="plate__body">
+              An oceanography journal's plate language organizes the evidence: field labels,
+              transect profiles and error bars. Key numbers earn weight from axes, intervals and
+              source footnotes — not from being enlarged.
+            </p>
+            <ul class="plate__points">
+              <li><span class="mono">01</span> Error bars and log axes keep intervals readable</li>
+              <li><span class="mono">02</span> Linked multi-panel figures and residual diagnostics</li>
+              <li><span class="mono">03</span> Synthetic data labelled throughout, never passed off as a finding</li>
+            </ul>
+            <div class="plate__actions">
+              <a class="btn btn--field" href="../examples/scientific/">Open case<span aria-hidden="true">↗</span></a>
+              <a class="plate__source mono" href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/scientific" rel="noopener">Source ↗</a>
+              <span class="plate__dir mono">examples/scientific</span>
+            </div>
+          </div>
+
+          <div class="plate__visual">
+            <div class="plate__frame">
+              <img
+                class="plate__img is-active"
+                data-view="0"
+                src="../assets/previews/scientific-cover.webp"
+                alt="Research case cover: microplastics at the tidal margin"
+                width="1200"
+                height="675"
+              />
+              <img
+                class="plate__img"
+                data-view="1"
+                src="../assets/previews/scientific-data.webp"
+                alt="Research evidence plate"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="2"
+                src="../assets/previews/scientific-mechanism.webp"
+                alt="Research mechanism slide"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <span class="plate__corner" aria-hidden="true"></span>
+              <span class="plate__scale mono" aria-hidden="true">1600 × 900 / LIVE</span>
+            </div>
+            <div class="plate__tabs" role="group" aria-label="Switch research case preview">
+              <button type="button" data-view="0" aria-pressed="true">Cover</button>
+              <button type="button" data-view="1" aria-pressed="false">Evidence plate</button>
+              <button type="button" data-view="2" aria-pressed="false">Mechanism</button>
+            </div>
+            <p class="plate__caption mono">
+              FIG. A — <span data-caption>Cover · Microplastics at the tidal margin</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="plate plate--robotics" data-plate="robotics">
+          <div class="plate__visual">
+            <div class="plate__frame">
+              <img
+                class="plate__img is-active"
+                data-view="0"
+                src="../assets/previews/robotics-cover.webp"
+                alt="Robotics case cover: ORCA-1 autonomous inspection robot"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="1"
+                src="../assets/previews/robotics-hardware.webp"
+                alt="Robotics hardware exploded view"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="2"
+                src="../assets/previews/robotics-perception.webp"
+                alt="Robotics perception pipeline"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <span class="plate__corner" aria-hidden="true"></span>
+              <span class="plate__scale mono" aria-hidden="true">THREE.JS / 3D</span>
+            </div>
+            <div class="plate__tabs" role="group" aria-label="Switch robotics case preview">
+              <button type="button" data-view="0" aria-pressed="true">Cover</button>
+              <button type="button" data-view="1" aria-pressed="false">Exploded view</button>
+              <button type="button" data-view="2" aria-pressed="false">Perception</button>
+            </div>
+            <p class="plate__caption mono">
+              FIG. B — <span data-caption>Cover · ORCA-1</span>
+            </p>
+          </div>
+
+          <div class="plate__copy">
+            <p class="plate__index mono">PLATE 02 / ENGINEERING</p>
+            <h3 class="plate__title">ORCA–1<br />inspection robot</h3>
+            <p class="plate__kicker">Engineering defense · system design review</p>
+            <p class="plate__body">
+              Control-room blueprint meets cinematic engineering drawing: navy night acts alternate
+              with cream day acts; cyan carries signal, amber marks safety boundaries. Parts
+              explode, and the perception pipeline can be switched off stage by stage.
+            </p>
+            <ul class="plate__points">
+              <li><span class="mono">01</span> Procedural 3D rover · exploded view</li>
+              <li><span class="mono">02</span> Interactive sensor FOV and SLAM grid</li>
+              <li><span class="mono">03</span> A PID slider changes overshoot instead of replaying a recording</li>
+            </ul>
+            <div class="plate__actions">
+              <a class="btn btn--field" href="../examples/robotics/">Open case<span aria-hidden="true">↗</span></a>
+              <a class="plate__source mono" href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/robotics" rel="noopener">Source ↗</a>
+              <span class="plate__dir mono">examples/robotics</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate plate--product" data-plate="product">
+          <div class="plate__copy">
+            <p class="plate__index mono">PLATE 03 / PRODUCT</p>
+            <h3 class="plate__title">Aperture<br />spatial knowledge desk</h3>
+            <p class="plate__kicker">Product narrative · prototype walkthrough</p>
+            <p class="plate__body">
+              Warm black, cream paper, vermillion and sage. Editorial serif carries the claim,
+              Grotesk the interface, mono the evidence; handwriting appears only in the margins.
+              The aperture is both product metaphor and spatial motif.
+            </p>
+            <ul class="plate__points">
+              <li><span class="mono">01</span> Knowledge graph: filter, search, trace relations</li>
+              <li><span class="mono">02</span> READ / MAP / COMPOSE state demo</li>
+              <li><span class="mono">03</span> Pricing toggle and a subjective competitive map, assumptions stated</li>
+            </ul>
+            <div class="plate__actions">
+              <a class="btn btn--field" href="../examples/product/">Open case<span aria-hidden="true">↗</span></a>
+              <a class="plate__source mono" href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/product" rel="noopener">Source ↗</a>
+              <span class="plate__dir mono">examples/product</span>
+            </div>
+          </div>
+
+          <div class="plate__visual">
+            <div class="plate__frame">
+              <img
+                class="plate__img is-active"
+                data-view="0"
+                src="../assets/previews/product-cover.webp"
+                alt="Product case cover: Aperture"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="1"
+                src="../assets/previews/product-insight.webp"
+                alt="Product knowledge graph"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <img
+                class="plate__img"
+                data-view="2"
+                src="../assets/previews/product-product.webp"
+                alt="Product interface demo"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <span class="plate__corner" aria-hidden="true"></span>
+              <span class="plate__scale mono" aria-hidden="true">DEMO DATA / LABELLED</span>
+            </div>
+            <div class="plate__tabs" role="group" aria-label="Switch product case preview">
+              <button type="button" data-view="0" aria-pressed="true">Cover</button>
+              <button type="button" data-view="1" aria-pressed="false">Insight graph</button>
+              <button type="button" data-view="2" aria-pressed="false">Interface</button>
+            </div>
+            <p class="plate__caption mono">
+              FIG. C — <span data-caption>Cover · Aperture</span>
+            </p>
+          </div>
+        </article>
+
+        <div class="field-index" id="gallery">
+          <header class="field-index__head">
+            <p class="field-index__label mono">01B / FIELD INDEX</p>
+            <h3 class="field-index__title">Four more entries, <em>four more questions</em></h3>
+            <p class="field-index__desc">
+              One engine, different evidence and narratives. Every entry runs live; source sits in
+              the matching directory.
+            </p>
+          </header>
+
+          <div class="field-index__grid">
+            <article class="index-card">
+              <a class="index-card__media" href="../examples/journal/">
+                <img
+                  src="../assets/previews/journal-cover.webp"
+                  alt="System demo A deck is not a template cover"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">01</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">SYSTEM DEMO / PRINT PROOF</p>
+                <h4 class="index-card__title"><a href="../examples/journal/">A deck is not a template</a></h4>
+                <p class="index-card__desc">Treat the deck as a frontend delivery: print proof, fragments, presenter view and a runtime walkthrough.</p>
+                <ul class="index-card__chips" aria-label="Key capabilities">
+                  <li>Fragments</li>
+                  <li>Presenter</li>
+                  <li>Print / PDF</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="../examples/journal/">Live ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/journal" rel="noopener">Source ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="index-card">
+              <a class="index-card__media" href="../examples/signals/">
+                <img
+                  src="../assets/previews/signals-cover.webp"
+                  alt="Signals and systems course talk cover"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">02</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">COURSE TALK / SIX NOTATIONS</p>
+                <h4 class="index-card__title"><a href="../examples/signals/">One world, six notations</a></h4>
+                <p class="index-card__desc">Six visual languages are the argument: time domain, convolution, spectrum, complex plane, sampling and systems.</p>
+                <ul class="index-card__chips" aria-label="Key capabilities">
+                  <li>Three.js</li>
+                  <li>Wave fields</li>
+                  <li>Sampling</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="../examples/signals/">Live ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/signals" rel="noopener">Source ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="index-card">
+              <a class="index-card__media" href="../examples/editorial/">
+                <img
+                  src="../assets/previews/editorial-cover.webp"
+                  alt="Responsive editorial report The Testimony of Images, first screen"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">03</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">RESPONSIVE REPORT / VISUAL ESSAY</p>
+                <h4 class="index-card__title"><a href="../examples/editorial/">The Testimony of Images</a></h4>
+                <p class="index-card__desc">Not a deck but a scrollable visual essay; desktop and phone layouts are both first-class.</p>
+                <ul class="index-card__chips" aria-label="Key capabilities">
+                  <li>Responsive</li>
+                  <li>Scroll</li>
+                  <li>Public domain</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="../examples/editorial/">Live ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/editorial" rel="noopener">Source ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="index-card">
+              <a class="index-card__media" href="../examples/east-climate/">
+                <img
+                  src="../assets/previews/east-climate-cover.webp"
+                  alt="East China temperature field note cover"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                />
+                <span class="index-card__num mono" aria-hidden="true">04</span>
+              </a>
+              <div class="index-card__body">
+                <p class="index-card__meta mono">DATA-LED FIELD NOTE / CLIMATE</p>
+                <h4 class="index-card__title"><a href="../examples/east-climate/">East China's 2024</a></h4>
+                <p class="index-card__desc">Real ERA5 and GISTEMP data: maps, anomalies, extreme days and global context.</p>
+                <ul class="index-card__chips" aria-label="Key capabilities">
+                  <li>ERA5</li>
+                  <li>GIS layers</li>
+                  <li>Real data</li>
+                </ul>
+                <div class="index-card__links">
+                  <a href="../examples/east-climate/">Live ↗</a>
+                  <a href="https://github.com/Neiyako/opensci-presentation/tree/main/examples/east-climate" rel="noopener">Source ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="system" id="system">
+        <div class="system__grid" aria-hidden="true"></div>
+        <div class="system__in">
+          <header class="section-head section-head--dark">
+            <span class="section-head__num mono">02 / SYSTEM</span>
+            <h2 class="section-head__title">Judgement first, <em>style second</em></h2>
+            <p class="section-head__desc">
+              A design system is not a component set; it is a set of testable decisions. Type size,
+              color fields, shapes and motion must answer why they are here.
+            </p>
+          </header>
+
+          <div class="system__columns">
+            <div class="system__type">
+              <p class="system__label mono">TYPE VOICES</p>
+              <p class="voice voice--display">Argument</p>
+              <p class="voice voice--serif">A claim, set in serif.</p>
+              <p class="voice voice--grotesk">INTERFACE / GROTESK</p>
+              <p class="voice voice--mono">meas 03 · 95% CI · p &lt; 0.01</p>
+              <p class="voice voice--comic">A human sentence can live here.</p>
+              <p class="voice voice--hand">Read the error bars before the conclusion.</p>
+              <p class="system__scale mono">
+                196 / 148 / 108 / 62 / 26 / 21 / 14 / 9 px<br />
+                Not the 32 / 24 / 16 three-step repeat
+              </p>
+            </div>
+
+            <div class="system__fields">
+              <p class="system__label mono">COLOR FIELDS</p>
+              <div class="swatches">
+                <span class="swatch swatch--paper"><i></i><b class="mono">PAPER</b></span>
+                <span class="swatch swatch--ink"><i></i><b class="mono">INK</b></span>
+                <span class="swatch swatch--teal"><i></i><b class="mono">TEAL</b></span>
+                <span class="swatch swatch--vermillion"><i></i><b class="mono">VERMILION</b></span>
+                <span class="swatch swatch--ochre"><i></i><b class="mono">OCHRE</b></span>
+                <span class="swatch swatch--sage"><i></i><b class="mono">SAGE</b></span>
+              </div>
+              <p class="system__note">
+                Decide the field before the accent. A page without a color field is just cards on
+                white.
+              </p>
+
+              <p class="system__label mono system__label--mt">SHAPE &amp; MATERIAL</p>
+              <div class="shapes" aria-hidden="true">
+                <span class="shape shape--cut">Cut</span>
+                <span class="shape shape--tag">Tag</span>
+                <span class="shape shape--tape">Tape</span>
+                <span class="shape shape--rule">Rule</span>
+                <span class="shape shape--stamp">Stamp</span>
+                <span class="shape shape--circle">Field</span>
+              </div>
+              <p class="system__note">
+                Rectangles, rounded corners and pills are not the only answer. A container can be
+                cut, ticketed, or just two rules.
+              </p>
+            </div>
+
+            <div class="system__rules">
+              <p class="system__label mono">RULES</p>
+              <ol class="rules-list">
+                <li>
+                  <span class="mono">R1</span>
+                  <p><strong>Content before form.</strong> Every visual decision maps to an argument, a piece of evidence or a beat — not to looking good.</p>
+                </li>
+                <li>
+                  <span class="mono">R2</span>
+                  <p><strong>The anti-template test.</strong> Remove the logo and title: can a stranger still tell which field this belongs to?</p>
+                </li>
+                <li>
+                  <span class="mono">R3</span>
+                  <p><strong>Break form on purpose.</strong> Once or twice is fine, but each violation needs a reason; everything else stays restrained.</p>
+                </li>
+                <li>
+                  <span class="mono">R4</span>
+                  <p><strong>Traceable evidence.</strong> Data carries sources; synthetic data is labelled; unfinished work says so.</p>
+                </li>
+                <li>
+                  <span class="mono">R5</span>
+                  <p><strong>Readable first, motion second.</strong> Motion expresses change; with reduced motion, the conclusion remains complete.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="engine" id="engine">
+        <div class="engine__in">
+          <header class="section-head">
+            <span class="section-head__num mono">03 / ENGINE</span>
+            <h2 class="section-head__title">Motion, 3D and interaction,<br /><em>all real code</em></h2>
+            <p class="section-head__desc">
+              The particle field on the left is drawn live by the engine's
+              <code>createParticles()</code> — not a GIF. The same runtime drives Three.js scenes,
+              nine interaction components, presenter view and the responsive report.
+            </p>
+          </header>
+
+          <div class="engine__layout">
+            <figure class="engine__stage">
+              <div class="engine__canvas" id="engine-canvas" aria-hidden="true"></div>
+              <div class="engine__stage-bar">
+                <span class="mono">LIVE / CANVAS 2D</span>
+                <span class="mono" id="engine-status">MOTION ON</span>
+              </div>
+              <figcaption class="engine__caption">
+                <span>FIELD PARTICLES · 800 DOTS · 60 FPS TARGET</span>
+                <span class="mono">engine/src/motion/particles.ts</span>
+              </figcaption>
+              <div class="engine__controls">
+                <button type="button" id="engine-toggle" aria-pressed="false">Pause</button>
+                <label class="engine__tier"
+                  >TIER
+                  <select id="engine-tier">
+                    <option value="high">HIGH</option>
+                    <option value="balanced">BALANCED</option>
+                    <option value="lite">LITE</option>
+                  </select>
+                </label>
+                <a href="../gallery.html">Open 15 motion demos ↗</a>
+              </div>
+            </figure>
+
+            <div class="engine__cards">
+              <a class="engine-card" href="../gallery.html">
+                <span class="engine-card__num mono">01</span>
+                <h3>Motion Design Engine</h3>
+                <p>One orchestrator clock, three quality tiers, particle / line / ambient backgrounds and CJK-aware kinetic type.</p>
+                <span class="engine-card__meta mono">15 RUNNABLE DEMOS ↗</span>
+              </a>
+              <a class="engine-card" href="../examples/robotics/">
+                <span class="engine-card__num mono">02</span>
+                <h3>Three.js Scenes</h3>
+                <p>Six scenes: particle field, shader background, wire object, data sculpture, dot sphere, network field.</p>
+                <span class="engine-card__meta mono">QUALITY CAPS · DISPOSAL ↗</span>
+              </a>
+              <a class="engine-card" href="../examples/product/">
+                <span class="engine-card__num mono">03</span>
+                <h3>Interaction Components</h3>
+                <p>Nine keyboard-operable components: tabs, sliders, compare, hotspots, lightbox, stepper and timeline.</p>
+                <span class="engine-card__meta mono">KEYBOARD OPERABLE ↗</span>
+              </a>
+              <a class="engine-card" href="../examples/journal/">
+                <span class="engine-card__num mono">04</span>
+                <h3>Presentation Runtime</h3>
+                <p>Fixed canvas, fragments, speaker notes, hash routing, overview, timer and print mode.</p>
+                <span class="engine-card__meta mono">1600 × 900 · G / N / P / F ↗</span>
+              </a>
+              <a class="engine-card" href="../examples/editorial/">
+                <span class="engine-card__num mono">05</span>
+                <h3>Editorial Report</h3>
+                <p>A responsive visual essay with no fixed canvas; desktop and phone layouts are both first-class.</p>
+                <span class="engine-card__meta mono">RESPONSIVE MODE ↗</span>
+              </a>
+              <a class="engine-card" href="../SKILL.md">
+                <span class="engine-card__num mono">06</span>
+                <h3>Agent Skills</h3>
+                <p>One main skill plus twenty-one specialists, read on demand instead of pasted into context.</p>
+                <span class="engine-card__meta mono">22 SKILLS · ON DEMAND ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills" id="skills">
+        <header class="section-head">
+          <span class="section-head__num mono">04 / SKILLS</span>
+          <h2 class="section-head__title"><span class="keep">One pipeline,</span><em class="keep">twenty-two skills</em></h2>
+          <p class="section-head__desc">
+            Skills trigger per task instead of filling the context. The main skill orchestrates and
+            verifies; each specialist answers one concrete question. Open any entry to read the raw
+            Markdown.
+          </p>
+        </header>
+
+        <div class="skills__layout">
+          <ol class="skills__list">
+            <li class="skill skill--main">
+              <a href="../SKILL.md">
+                <span class="skill__num mono">00</span>
+                <span class="skill__name">opensci-presentation<em>Main skill · orchestration and verification</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/presentation-director/SKILL.md">
+                <span class="skill__num mono">01</span>
+                <span class="skill__name">presentation-director<em>Workflow, evidence ledger, release gate</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/content-analysis/SKILL.md">
+                <span class="skill__num mono">02</span>
+                <span class="skill__name">content-analysis<em>Claims, evidence, tension, cuts</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/storytelling/SKILL.md">
+                <span class="skill__num mono">03</span>
+                <span class="skill__name">storytelling<em>Three narrative arcs, beats, opening and close</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/art-direction/SKILL.md">
+                <span class="skill__num mono">04</span>
+                <span class="skill__name">art-direction<em>Concept, type voices, color fields, anti-template test</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/design-language/SKILL.md">
+                <span class="skill__num mono">05</span>
+                <span class="skill__name">design-language<em>Tokens, components, materials and states</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/style-atlas/SKILL.md">
+                <span class="skill__num mono">21</span>
+                <span class="skill__name">style-atlas<em>30 style recipes, fusions and chapter rotation</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/typography/SKILL.md">
+                <span class="skill__num mono">06</span>
+                <span class="skill__name">typography<em>Type jumps, voice assignment, CJK setting</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/color-design/SKILL.md">
+                <span class="skill__num mono">07</span>
+                <span class="skill__name">color-design<em>Color fields, semantic color, contrast</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/layout-engine/SKILL.md">
+                <span class="skill__num mono">08</span>
+                <span class="skill__name">layout-engine<em>30 layouts, density, focus and edge checks</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/scientific-visualization/SKILL.md">
+                <span class="skill__num mono">09</span>
+                <span class="skill__name">scientific-visualization<em>Chart selection, statistical honesty</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/diagram-engineering/SKILL.md">
+                <span class="skill__num mono">10</span>
+                <span class="skill__name">diagram-engineering<em>Architecture, flow, control loop, assembly</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/three-dimensional/SKILL.md">
+                <span class="skill__num mono">11</span>
+                <span class="skill__name">three-dimensional<em>3D scenes, camera, labels, fallback</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/infographic-design/SKILL.md">
+                <span class="skill__num mono">12</span>
+                <span class="skill__name">infographic-design<em>Big numbers, infographics, editorial charts</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/visual-assets/SKILL.md">
+                <span class="skill__num mono">13</span>
+                <span class="skill__name">visual-assets<em>Images, textures, icons and licensing</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/motion-design/SKILL.md">
+                <span class="skill__num mono">14</span>
+                <span class="skill__name">motion-design<em>Transition grammar, reveal rhythm, fallback</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/interaction-design/SKILL.md">
+                <span class="skill__num mono">15</span>
+                <span class="skill__name">interaction-design<em>Filtering, sliders, node exploration and recovery</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/presentation-navigation/SKILL.md">
+                <span class="skill__num mono">16</span>
+                <span class="skill__name">presentation-navigation<em>Talk navigation, presenter view, timing</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/frontend-engineering/SKILL.md">
+                <span class="skill__num mono">17</span>
+                <span class="skill__name">frontend-engineering<em>Fixed canvas, lifecycle, offline build</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/accessibility/SKILL.md">
+                <span class="skill__num mono">18</span>
+                <span class="skill__name">accessibility<em>Keyboard, contrast, reduced motion</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/visual-qa/SKILL.md">
+                <span class="skill__num mono">19</span>
+                <span class="skill__name">visual-qa<em>Screenshots, overflow, interaction and evidence verdicts</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/deployment-delivery/SKILL.md">
+                <span class="skill__num mono">20</span>
+                <span class="skill__name">deployment-delivery<em>Static hosting, offline package, PDF export</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ol>
+
+          <aside class="skills__aside">
+            <p class="skills__aside-label mono">PROGRESSIVE DISCLOSURE</p>
+            <p>
+              The main skill keeps only routing and hard rules. When a task hits a domain, the
+              matching <code>SKILL.md</code> and reference entries are read — so 200 pages of
+              catalogue never occupy the context.
+            </p>
+            <pre class="code-block"><code>skills/
+  presentation-director/
+  content-analysis/
+  art-direction/
+  …
+references/
+  layout-patterns/
+  color-palettes/
+  visual-styles/</code></pre>
+            <p class="skills__aside-note">
+              Compatible with Claude Agent Skills: root <code>SKILL.md</code> +
+              <code>skills/&lt;name&gt;/SKILL.md</code>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="evidence" id="evidence">
+        <div class="evidence__in">
+          <header class="section-head section-head--light">
+            <span class="section-head__num mono">05 / EVIDENCE</span>
+            <h2 class="section-head__title"><span class="keep">Looking good is not a verdict,</span><em class="keep">being visible is</em></h2>
+            <p class="section-head__desc">
+              Every case is captured page by page in a real browser, with console and network
+              checks, overflow and occlusion detection, and scripted interaction assertions. This
+              is the latest record.
+            </p>
+          </header>
+
+          <div class="evidence__grid">
+            <div class="metric">
+              <strong>62</strong>
+              <span>slide screenshots</span>
+            </div>
+            <div class="metric">
+              <strong>6</strong>
+              <span>decks fully audited</span>
+            </div>
+            <div class="metric">
+              <strong>0</strong>
+              <span>blocking console errors</span>
+            </div>
+            <div class="metric">
+              <strong>15</strong>
+              <span>interaction readouts passed</span>
+            </div>
+          </div>
+
+          <div class="evidence__table">
+            <div class="evidence__row evidence__row--head mono">
+              <span>Check</span><span>Method</span><span>Result</span>
+            </div>
+            <div class="evidence__row">
+              <span>Visual overflow / occlusion</span>
+              <span>1600×900 canvas boundary check + page-by-page review</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>Console / assets</span>
+              <span>Playwright console and requestfailed listeners</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>Interaction availability</span>
+              <span>Graph filter, sliders, sampling, pricing: 15 readouts · 0 errors</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>Reduced motion</span>
+              <span>Final state under prefers-reduced-motion: reduce</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>Offline build</span>
+              <span>Local fonts and assets bundled, static server direct</span>
+              <span class="verdict verdict--pass">PASS</span>
+            </div>
+            <div class="evidence__row">
+              <span>Real data</span>
+              <span>Research and product cases use synthetic/demo data, clearly labelled</span>
+              <span class="verdict verdict--conditional">LABELED</span>
+            </div>
+          </div>
+
+          <p class="evidence__foot mono">
+            RECORDED 2026-12-09 · qa/report.json · evidence ships with the repo and can be re-run
+          </p>
+        </div>
+      </section>
+
+      <section class="start" id="start">
+        <div class="start__in">
+          <header class="section-head">
+            <span class="section-head__num mono">06 / START</span>
+            <h2 class="section-head__title">Make it <em>your</em> presentation</h2>
+            <p class="section-head__desc">
+              Clone, install, run. No accounts, no cloud dependency; the build can be copied onto a
+              USB stick.
+            </p>
+          </header>
+
+          <div class="start__columns">
+            <div class="start__steps">
+              <ol>
+                <li>
+                  <span class="mono">01</span>
+                  <div>
+                    <h3>Install dependencies</h3>
+                    <pre class="code-block"><code>npm install</code></pre>
+                  </div>
+                </li>
+                <li>
+                  <span class="mono">02</span>
+                  <div>
+                    <h3>Start the dev server</h3>
+                    <pre class="code-block"><code>npm run dev</code></pre>
+                    <p>Open <code>http://127.0.0.1:5173</code>; the landing page is the case index.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="mono">03</span>
+                  <div>
+                    <h3>Check and verify</h3>
+                    <pre class="code-block"><code>npm run check   # types
+npm run qa      # screenshots
+npm run build   # dist/</code></pre>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <aside class="start__aside">
+              <div class="start__card">
+                <p class="mono">INSTALL AS SKILL</p>
+                <p>Install the skill into your local Claude skills directory:</p>
+                <div class="copy-row">
+                  <code id="install-cmd">npm run install:skills</code>
+                  <button class="copy-btn" type="button" data-copy="#install-cmd">Copy</button>
+                </div>
+                <p class="start__card-note">
+                  Or copy <code>SKILL.md</code> and <code>skills/</code> into any Agent
+                  Skills-compatible environment.
+                </p>
+              </div>
+
+              <div class="start__card start__card--alt">
+                <p class="mono">DOCUMENTATION</p>
+                <ul class="doc-links">
+                  <li><a href="../docs/install.md">Install and deploy</a><span class="mono">01</span></li>
+                  <li><a href="../docs/usage.md">Usage guide</a><span class="mono">02</span></li>
+                  <li><a href="../docs/skills-index.md">Skills index</a><span class="mono">03</span></li>
+                  <li><a href="../docs/architecture.md">Architecture</a><span class="mono">04</span></li>
+                  <li><a href="../docs/qa-results.md">QA results</a><span class="mono">05</span></li>
+                  <li><a href="../docs/attributions.md">Licenses and credits</a><span class="mono">06</span></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+
+          <nav class="start__dev" aria-label="Developer entry">
+            <p class="mono start__dev-label">DEVELOPER ENTRY</p>
+            <div class="start__dev-links">
+              <a href="#start"><span class="mono">01</span>Quick start</a>
+              <a href="#skills"><span class="mono">02</span>Browse skills</a>
+              <a href="../docs/install.md"><span class="mono">03</span>Install &amp; deploy</a>
+              <a href="../docs/zh-CN/install.md" hreflang="zh-CN" lang="zh-CN"><span class="mono">04</span>中文文档</a>
+              <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener"
+                ><span class="mono">05</span>GitHub repository ↗</a
+              >
+              <a
+                href="https://github.com/Neiyako/opensci-presentation/blob/main/CONTRIBUTING.md"
+                rel="noopener"
+                ><span class="mono">06</span>Contributing ↗</a
+              >
+            </div>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__in">
+        <div class="footer__brand">
+          <span class="footer__mark" aria-hidden="true">◎</span>
+          <p class="footer__statement">
+            For open science, engineering and honest product narratives —<br />
+            a presentation system that does not speak in templates.
+          </p>
+        </div>
+        <div class="footer__cols">
+          <div>
+            <p class="mono">CASES</p>
+            <a href="../examples/scientific/">A · Research</a>
+            <a href="../examples/robotics/">B · Engineering</a>
+            <a href="../examples/product/">C · Product</a>
+            <a href="#gallery">All 7 entries</a>
+          </div>
+          <div>
+            <p class="mono">ENGINE</p>
+            <a href="../gallery.html">Motion gallery</a>
+            <a href="../examples/journal/">Presentation runtime</a>
+            <a href="../examples/editorial/">Editorial report</a>
+            <a href="../examples/east-climate/">Data case</a>
+          </div>
+          <div>
+            <p class="mono">PROJECT</p>
+            <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
+            <a href="../README.md">README</a>
+            <a href="../CONTRIBUTING.md">Contributing</a>
+            <a href="../LICENSE">MIT License</a>
+          </div>
+          <div>
+            <p class="mono">DOCS</p>
+            <a href="../docs/install.md">Install &amp; deploy</a>
+            <a href="../docs/usage.md">Usage</a>
+            <a href="../docs/skills-index.md">Skills index</a>
+            <a href="../docs/qa-results.md">QA record</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__base">
+        <span class="mono">© 2026 OPENSCI PRESENTATION · MIT</span>
+        <span class="mono footer__base-links">
+          <a href="https://opensci.icu/">LIVE DEMO</a> ·
+          <a href="../" hreflang="zh-CN" lang="zh-CN">中文</a> ·
+          <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GITHUB</a>
+        </span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/landing/main.ts"></script>
+  </body>
+</html>

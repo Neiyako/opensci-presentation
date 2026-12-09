@@ -173,3 +173,7 @@ QA: PASS | CONDITIONAL_PASS | FAIL | INSUFFICIENT_EVIDENCE | NOT_RUN
 NOT VERIFIED: ...
 NEXT: ...
 ```
+
+## ACQAS compliance
+
+This skill owns the requirement manifest and the release decision. No work is done until `node scripts/acqas.mjs gate --work <id>` returns `PASSED` or `PASSED WITH LIMITATIONS`. `IMPLEMENTED` is not `VERIFIED`; a MUST that is only implemented, blocked, or self-exempted blocks release. The director's note must quote the gate verdict, not replace it.

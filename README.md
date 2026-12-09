@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://opensci.icu/">Live Demo</a> ·
+  <a href="https://neiyako.github.io/opensci-presentation/">Pages mirror</a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="#install-as-an-agent-skill">Install</a> ·

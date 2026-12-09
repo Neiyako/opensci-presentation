@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://opensci.icu/">在线演示</a> ·
+  <a href="https://neiyako.github.io/opensci-presentation/">Pages 镜像</a> ·
   <a href="README.md">English</a> ·
   <a href="docs/zh-CN/install.md">文档</a> ·
   <a href="#安装为-agent-skill">安装</a> ·

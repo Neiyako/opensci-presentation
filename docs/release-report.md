@@ -1,7 +1,7 @@
 # Release Report — 2026-12-09
 
 Release commit: `56503a6` (`feat: ship release-ready bilingual site`)
-Deployment release: `/var/www/opensci-presentation/releases/20261209125443`
+Deployment release: `/var/www/opensci-presentation/releases/20261209132259` (redeployed 2026-12-09; live checks re-run)
 Live site: <https://opensci.icu/> · English: <https://opensci.icu/en/> · Gallery: <https://opensci.icu/gallery.html>
 
 ## Shipped

@@ -73,6 +73,7 @@ const required = [
   'references/visualization/catalog.md',
   'references/diagram-engineering/catalog.md',
   'references/3d/catalog.md',
+  'references/pptx-export/README.md',
   'references/visual-engine/README.md',
   'references/visual-engine/art-direction.md',
   'references/visual-engine/background-systems.md',
@@ -85,6 +86,7 @@ const required = [
   'design-system/cards/cards.css',
   'scripts/check-assets.mjs',
   'scripts/audit-visual.mjs',
+  'scripts/export-pptx.mjs',
   'scripts/acqas.mjs',
   'scripts/acqas-motion.mjs',
   'scripts/acqas-probes.mjs',
@@ -143,10 +145,10 @@ try {
   fail('skills/', 'directory missing');
 }
 
-if (skillDirs.length !== 21) {
-  fail('skills/', `expected 21 sub-skills, found ${skillDirs.length}`);
+if (skillDirs.length !== 22) {
+  fail('skills/', `expected 22 sub-skills, found ${skillDirs.length}`);
 } else {
-  ok('skills count', '21 sub-skills');
+  ok('skills count', '22 sub-skills');
 }
 
 for (const dir of skillDirs) {

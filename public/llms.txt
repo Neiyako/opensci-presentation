@@ -1,0 +1,79 @@
+# OpenSci Presentation
+
+> OpenSci Presentation is an open-source (MIT) presentation design system for research, engineering and product narratives. It ships as an Agent Skill (1 director plus 22 specialist skills) and as a runnable Vite project with seven complete deck entries. Every slide is real DOM; charts, Three.js scenes, motion and interactions are code. Each release is verified in a real browser, and the verification evidence is kept in the repository.
+
+Canonical site: https://opensci.icu/
+Repository: https://github.com/Neiyako/opensci-presentation
+License: MIT (https://opensci.icu/LICENSE)
+
+## Key facts
+
+- Built for scientific talks, engineering defenses, product pitches, course lectures, visual essays and data stories.
+- Two artifact modes: fixed 1600×900 presentation decks with speaker-driven fragments and presenter view; responsive editorial reports with scroll-driven reading.
+- 23 Agent Skills: one director skill sequences the work; 22 specialists cover content analysis, storytelling, art direction, style selection, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA, editable PowerPoint export and delivery. Skills are loaded on demand.
+- Editable PowerPoint: the bundled `pptx-export` skill rebuilds designed slides as native PowerPoint text, shapes, images and charts, never whole-slide screenshots; motion, 3D and interactions become a static state.
+- Reference library: 15 deep visual styles plus 30 style recipes, 30 layout patterns, 20 palettes, 15 type pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures and 10 3D patterns.
+- V5 Motion Design Engine: one orchestrator clock, three quality tiers, six particle modes, SVG/network/radar line engines, nine ambient backgrounds, CJK-aware kinetic type and 15 runnable demos.
+- Six Three.js scenes and nine keyboard-operable interaction components (tabs, disclosure, reveal, range, compare, hotspots, lightbox, stepper, timeline).
+- Stack: TypeScript, Vite, Three.js, ECharts, KaTeX. Static build; no runtime API calls, CDN fonts or remote images.
+- Install as an Agent Skill: `npm run install:skills` → `${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}/opensci-presentation`
+- Run locally: `npm install && npm run dev` → http://127.0.0.1:5173
+- Offline build: `npm run build && npm run serve` → http://127.0.0.1:4173
+- Print / PDF: append `?print=1` to any deck URL and print from the browser.
+- Verification: Playwright smoke suite, per-slide screenshots, overflow and console/network checks, interaction assertions, motion pixel proofs, performance budgets and deck audits. The release gate rejects `NOT_RUN` as `PASS`.
+- Recorded evidence (2026-12-09): 62 slides across 6 decks, 0 blocking console errors, 0 failed local asset/font requests, 15 interaction readouts with 0 errors, 0 mobile overflow.
+
+## Pages
+
+- [Landing (zh-CN)](https://opensci.icu/): Chinese landing page covering cases, system, engine, skills, evidence and FAQ.
+- [Landing (English)](https://opensci.icu/en/): English landing page with the same content.
+- [Motion Gallery](https://opensci.icu/gallery.html): 15 runnable Canvas/SVG/WebGL motion demos, each with start, pause, reset and parameter controls.
+- [Scientific research deck](https://opensci.icu/examples/scientific/): microplastics at the tidal margin. Journal plates, error bars, linked panels, residual diagnostics and labelled synthetic data.
+- [Engineering / robotics deck](https://opensci.icu/examples/robotics/): ORCA-1 inspection robot. Procedural Three.js rover, exploded view, sensor FOV, SLAM grid, PID control and a timing budget.
+- [Product narrative deck](https://opensci.icu/examples/product/): Aperture spatial knowledge desk. Interactive knowledge graph, READ / MAP / COMPOSE demo, pricing toggle and stated assumptions.
+- [Signals & systems deck](https://opensci.icu/examples/signals/): one world, six notations. Time, convolution, spectrum, complex plane, sampling and systems as six visual languages.
+- [Editorial report](https://opensci.icu/examples/editorial/): The Testimony of Images. A scrollable visual essay with first-class desktop and phone layouts; public-domain plates recorded in a manifest.
+- [System demo](https://opensci.icu/examples/journal/): A deck is not a template. A print-proof system demo with fragments, speaker notes and a runtime walkthrough.
+- [Climate field note](https://opensci.icu/examples/east-climate/): East China 2024. Real ERA5 and GISTEMP data shown through maps, anomalies, extreme days and global context.
+
+## Documentation
+
+- [Documentation index](https://opensci.icu/docs/README.md)
+- [Install and deploy](https://opensci.icu/docs/install.md)
+- [Usage guide](https://opensci.icu/docs/usage.md)
+- [Skills index](https://opensci.icu/docs/skills-index.md)
+- [Architecture](https://opensci.icu/docs/architecture.md)
+- [QA results](https://opensci.icu/docs/qa-results.md)
+- [Licenses and attributions](https://opensci.icu/docs/attributions.md)
+- [README](https://opensci.icu/README.md)
+- [SKILL.md](https://opensci.icu/SKILL.md)
+
+## FAQ
+
+### What is OpenSci Presentation?
+An open-source (MIT) AI-native presentation design system. It treats a deck as a small frontend project: settle the argument and art direction first, build real HTML/CSS/TS pages, then verify them in a browser. It ships as an Agent Skill (one director plus 22 specialists) and as a runnable Vite project with seven entries.
+
+### How is it different from one-click AI slide generators?
+Those tools usually pick a template and fill it. OpenSci works on the content and argument first, gives every deck its own visual language, and produces a frontend project you can version, run offline and audit page by page. When the deliverable must be an editable .pptx, the bundled pptx-export skill rebuilds the design as native PowerPoint text, shapes, images and charts, not slide screenshots.
+
+### How do I use it with Claude Code or another agent?
+Clone the repository, run `npm run install:skills` to install the skill into your local skills directory, restart the agent session, then ask the agent for a deck. Any Agent Skills-compatible host can use the same `SKILL.md` and `skills/`.
+
+### Can I export PDF or PowerPoint?
+Add `?print=1` to any deck URL and print to a 16:9 PDF from the browser. The project does not fill .pptx templates; when the deliverable must be editable PowerPoint, the bundled `pptx-export` skill rebuilds the designed slides as native text, shapes, images and charts, not slide screenshots. Motion, 3D and interactions become a static state.
+
+### Is the data real?
+The climate entry uses real ERA5 and GISTEMP data. Synthetic or demo values in the research and product entries are labelled in every deck and `data.ts`. Every asset records its source, license, sha256 and score in the work's manifest.
+
+### Can I use it commercially?
+Yes. The project is MIT licensed. Third-party fonts, images and data keep their own licenses, listed in the attributions document.
+
+## 中文摘要
+
+OpenSci Presentation（https://opensci.icu/）是一套开源（MIT）的 AI 原生演示设计系统，面向科研汇报、工程答辩、产品叙事与数据故事。它以两种形态发布：Agent Skill（1 个导演技能 + 22 个专家技能，可用 `npm run install:skills` 安装到 Claude Code 等兼容环境），以及带七个可运行入口的 Vite 项目。每页幻灯片都是真实 DOM，图表、Three.js 场景、动效与交互均为代码；构建产物可离线运行，没有 API 调用、CDN 字体或远程图片。
+
+核心数字：23 个技能；15 种视觉风格 + 30 张风格配方、30 种版式、20 套配色、15 组字体配对、20 个图表案例、25 种动效、25 种交互、12 种图示结构、10 种 3D 场景；V5 动效引擎含 15 个可调参 demo；六个 Three.js 场景与九个可键盘操作的交互组件。必须交付可编辑 `.pptx` 时，内置 `pptx-export` 技能把设计好的页面重建为原生 PowerPoint 文本、形状、图片与图表，不用整页截图；动效、3D 与交互转为静态状态。
+
+验收：Playwright 冒烟测试、逐页截图、溢出与控制台/网络检查、交互断言、动效像素证据、性能预算与结构审计；发布门禁拒绝把 `NOT_RUN` 当作 `PASS`。2026-12-09 记录：62 张幻灯片、6 套 deck、0 阻塞性 console error、15 组交互读数 0 errors、0 移动端水平溢出。合成或演示数据均已标注。
+
+中文案例入口：科研（https://opensci.icu/examples/scientific/）、工程机器人（https://opensci.icu/examples/robotics/）、产品叙事（https://opensci.icu/examples/product/）、信号与系统（https://opensci.icu/examples/signals/）、编辑报告（https://opensci.icu/examples/editorial/）、系统演示（https://opensci.icu/examples/journal/）、气候数据（https://opensci.icu/examples/east-climate/）。

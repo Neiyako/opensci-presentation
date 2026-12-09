@@ -1,6 +1,6 @@
 ---
 name: opensci-presentation
-description: Builds art-directed, interactive, offline-capable presentation decks and editorial reports as real frontend artifacts (HTML/CSS/TS), not slide templates. Drives every work through the Editorial Visual Engine (artifact mode, background systems, type roles, card grammar, strict asset curation) and the V3 Presentation Engine (speaker-driven fragments, presenter sync, Three.js scene library, keyboard-operable interaction components, performance audits). Use for scientific talks, engineering defenses, product pitches, research reports, and editorial pages that must look designed rather than generated. Triggers: "做一套演示", "幻灯片", "答辩 PPT", "product pitch", "conference talk", "presentation design", "make a deck", "视觉叙事", "交互式演示". Not for editing an existing .pptx (use the pptx skill) or for a single static chart (use scientific-visualization).
+description: Builds art-directed, interactive, offline-capable presentation decks and editorial reports as real frontend artifacts (HTML/CSS/TS), not slide templates. Drives every work through the Editorial Visual Engine (artifact mode, background systems, type roles, card grammar, strict asset curation) and the V3 Presentation Engine (speaker-driven fragments, presenter sync, Three.js scene library, keyboard-operable interaction components, performance audits). Use for scientific talks, engineering defenses, product pitches, research reports, and editorial pages that must look designed rather than generated. Triggers: "做一套演示", "幻灯片", "答辩 PPT", "product pitch", "conference talk", "presentation design", "make a deck", "视觉叙事", "交互式演示". Not for editing an existing .pptx (use the pptx skill) or for a single static chart (use scientific-visualization); when the deliverable must be an editable .pptx, route through `pptx-export` after the deck is designed.
 license: MIT
 metadata:
   version: "3.0.0"
@@ -108,6 +108,7 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 | 3D scenes, spatial diagrams, WebGL | `three-dimensional`; `references/presentation-engine/scenes.md` |
 | Runtime architecture, offline, performance | `frontend-engineering`; `references/presentation-engine/performance.md` |
 | Navigation, presenter mode, print/PDF | `presentation-navigation`; `references/presentation-engine/presentation.md` |
+| Editable PowerPoint handoff (.pptx) | `pptx-export`; `scripts/export-pptx.mjs` |
 | Browser visual QA and the 100-point rubric | `visual-qa`; `references/presentation-engine/performance.md` |
 | Asset sourcing, licensing, attribution | `visual-assets` |
 | Accessibility and inclusive delivery | `accessibility` |
@@ -132,6 +133,7 @@ Generation follows STEP 1–9 in `references/visual-engine/generation-workflow.m
 15. **Notes never enter the audience canvas.** Speaker notes live in `SlideMeta.notes`; they render only in the presenter window or the on-deck notes overlay. No speaker-only text, timing or answer key inside a slide factory's visible markup.
 16. **WebGL decks need a performance audit.** A deck with any WebGL scene must record `scripts/perf-audit.mjs` evidence (or a documented manual trace: FPS, navigation latency, heap/memory after two passes, fallback behavior). `NOT_RUN` is not a pass.
 17. **ACQAS is the release gate.** Every work carries `qa/acqas/<work>/` with `request.md`, `requirements.json`, `loading.json`, `plan.md`, `critic.json`, `gate.json` and `delivery-report.md`. `gate.json` must be `PASSED` or `PASSED WITH LIMITATIONS`; a MUST that is only `IMPLEMENTED`, a stale audit, a missing module quote, a self-approved exemption, or a critical forbidden-shortcut finding blocks release. Prose cannot override the gate.
+18. **PPTX is a native rebuild, not a screenshot.** When a `.pptx` is a hard deliverable, design for export before layout: real text, shapes, images and charts, with an explicit static state. Use `pptx-export` and `scripts/export-pptx.mjs`; a full-slide picture, a printed HTML page pasted as an image, or a slide-sized PDF page fails verification. Read the fidelity report and record every approximation as `CONDITIONAL_PASS`; `NOT_RUN` is not a pass.
 
 ## Working contract
 

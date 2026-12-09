@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="OpenSci Presentation 是一套面向科研、工程与产品叙事的开源 AI 原生演示设计系统：22 个 Agent Skills、7 个可运行案例、Three.js、动效引擎与浏览器验收。"
+      content="OpenSci Presentation 是一套开源（MIT）的 AI 原生演示设计系统：23 个 Agent Skills、7 个可运行案例、Three.js 与动效引擎，支持 Claude Code 等 Agent 安装，从内容分析一路做到浏览器验收。"
     />
     <meta name="theme-color" content="#f1ead9" />
     <link rel="canonical" href="https://opensci.icu/" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
     <meta
       property="og:description"
-      content="22 个 Agent Skills、7 个可运行案例、Three.js 与动效引擎。一套从内容分析到浏览器验收的 AI 原生演示设计系统。"
+      content="23 个 Agent Skills、7 个可运行案例、Three.js 与动效引擎。一套从内容分析到浏览器验收的开源 AI 原生演示设计系统。"
     />
     <meta property="og:url" content="https://opensci.icu/" />
     <meta property="og:image" content="https://opensci.icu/og/opensci-og.png" />
@@ -31,7 +31,7 @@
     <meta name="twitter:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
     <meta
       name="twitter:description"
-      content="An AI-native presentation design system for research, engineering and product narratives."
+      content="An open-source, AI-native presentation design system for research, engineering and product narratives."
     />
     <meta name="twitter:image" content="https://opensci.icu/og/opensci-og.png" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -67,10 +67,10 @@
             "url": "https://opensci.icu/",
             "codeRepository": "https://github.com/Neiyako/opensci-presentation",
             "license": "https://opensci.icu/LICENSE",
-            "description": "An AI-native presentation design system for research, engineering and product narratives: 22 agent skills, a V3 deck runtime, a V5 motion engine, Three.js scenes, interaction components and browser-verified QA.",
+            "description": "An AI-native presentation design system for research, engineering and product narratives: 23 agent skills, a V3 deck runtime, a V5 motion engine, Three.js scenes, interaction components and browser-verified QA.",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
             "featureList": [
-              "22 composable Agent Skills loaded on demand",
+              "23 composable Agent Skills loaded on demand",
               "Fixed 1600×900 deck runtime with fragments and presenter view",
               "Responsive editorial report mode",
               "Three.js scenes and interactive components",
@@ -78,6 +78,71 @@
               "Playwright visual QA and offline static build"
             ],
             "publisher": { "@id": "https://opensci.icu/#organization" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensci.icu/#source",
+            "name": "opensci-presentation",
+            "codeRepository": "https://github.com/Neiyako/opensci-presentation",
+            "programmingLanguage": ["TypeScript", "JavaScript", "CSS", "HTML"],
+            "license": "https://opensci.icu/LICENSE",
+            "author": { "@id": "https://opensci.icu/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://opensci.icu/#faq",
+            "url": "https://opensci.icu/",
+            "inLanguage": "zh-CN",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "OpenSci Presentation 是什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "一套开源（MIT）的 AI 原生演示设计系统。它把演示当成小型前端项目：先确定论证与艺术指导，再用 HTML / CSS / TS 构建真实页面，最后在浏览器里验收。它既是 Agent Skill（1 个导演技能 + 22 个专家技能），也是带七个入口、可直接运行的 Vite 项目。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "和「一键生成 PPT」的 AI 工具有什么区别？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "一键工具通常选个模板再填内容。OpenSci 先处理内容与论证，让每套演示长出自己的视觉语言，产出是可版本管理、可离线运行、可逐页验收的前端项目；需要可编辑的 .pptx 时，用内置的 pptx-export 技能把同一套设计重建为原生 PowerPoint 文本、形状、图片与图表，而不是整页截图。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "怎么在 Claude Code 或其他 Agent 里使用？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "克隆仓库后运行 npm run install:skills，把技能装进本机技能目录，重启会话，然后直接让 Agent 做一套演示。任何兼容 Agent Skills 的环境都能使用同一套 SKILL.md 与 skills/。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "能导出 PDF 或 PowerPoint 吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在任意 deck 地址后加 ?print=1，再用浏览器打印成 16:9 的 PDF。项目本身不填 .pptx 模板；必须交付可编辑的 PowerPoint 时，用内置的 <code>pptx-export</code> 技能：它把设计好的页面重建为原生文本、形状、图片与图表，而不是整页截图；动效、3D 与交互会转为静态状态。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "案例里的数据是真的吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "气候案例使用真实 ERA5 与 GISTEMP 数据；科研与产品案例中的合成或演示数据，在每套 deck 和 data.ts 里都有标注。每份素材的来源、许可、sha256 与评分都记录在 manifest 中。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "可以商用吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。项目本身是 MIT 许可，可自由使用、修改和分发。第三方字体、图片与数据遵循各自许可，明细见 docs/attributions.md。"
+                }
+              }
+            ]
           }
         ]
       }
@@ -175,14 +240,14 @@
             <p class="hero__links mono">
               <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
               <span aria-hidden="true">/</span>
-              <a href="#skills">22 个技能</a>
+              <a href="#skills">23 个技能</a>
               <span aria-hidden="true">/</span>
               <a href="gallery.html">动效库 ↗</a>
             </p>
 
             <dl class="hero__facts">
               <div><dt>案例</dt><dd>7 个可运行入口</dd></div>
-              <div><dt>技能</dt><dd>22 个，按需加载</dd></div>
+              <div><dt>技能</dt><dd>23 个，按需加载</dd></div>
               <div><dt>运行时</dt><dd>离线 · 1600×900</dd></div>
               <div><dt>许可</dt><dd>MIT</dd></div>
             </dl>
@@ -754,7 +819,7 @@
                 <span class="engine-card__num mono">06</span>
                 <h3>Agent Skills</h3>
                 <p>一个主技能加二十一个子技能，按任务触发读取，不一次性塞进上下文。</p>
-                <span class="engine-card__meta mono">22 SKILLS · ON DEMAND ↗</span>
+                <span class="engine-card__meta mono">23 SKILLS · ON DEMAND ↗</span>
               </a>
             </div>
           </div>
@@ -925,6 +990,13 @@
               <a href="./skills/deployment-delivery/SKILL.md">
                 <span class="skill__num mono">20</span>
                 <span class="skill__name">deployment-delivery<em>静态发布、离线包、PDF 导出</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="./skills/pptx-export/SKILL.md">
+                <span class="skill__num mono">22</span>
+                <span class="skill__name">pptx-export<em>可编辑 PowerPoint 原生重建</em></span>
                 <span class="skill__arrow" aria-hidden="true">↗</span>
               </a>
             </li>
@@ -1113,6 +1185,108 @@ npm run build   # 静态构建到 dist/</code></pre>
           </nav>
         </div>
       </section>
+
+      <!-- ============================================================== FAQ -->
+      <section class="faq" id="faq">
+        <div class="faq__in">
+          <header class="section-head">
+            <span class="section-head__num mono">07 / FAQ</span>
+            <h2 class="section-head__title">先把问题<em>回答掉</em></h2>
+            <p class="section-head__desc">
+              定位、安装、导出、数据与许可，六个最常被问到的问题。
+            </p>
+          </header>
+
+          <div class="faq__list">
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">01</span>
+                <h3>OpenSci Presentation 是什么？</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  一套开源（MIT）的 AI 原生演示设计系统。它把演示当成小型前端项目：先确定论证与艺术指导，
+                  再用 HTML / CSS / TS 构建真实页面，最后在浏览器里验收。它既是 Agent Skill
+                  （1 个导演技能 + 22 个专家技能），也是带七个入口、可直接运行的 Vite 项目。
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">02</span>
+                <h3>和「一键生成 PPT」的 AI 工具有什么区别？</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  一键工具通常选个模板再填内容。OpenSci 先处理内容与论证，让每套演示长出自己的视觉语言，
+                  产出是可版本管理、可离线运行、可逐页验收的前端项目；需要可编辑的 .pptx 时，用内置的 pptx-export 技能把同一套设计重建为原生 PowerPoint 文本、形状、图片与图表，而不是整页截图。
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">03</span>
+                <h3>怎么在 Claude Code 或其他 Agent 里使用？</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  克隆仓库后运行 <code>npm run install:skills</code>，把技能装进本机技能目录，重启会话，
+                  然后直接让 Agent 做一套演示。任何兼容 Agent Skills 的环境都能使用同一套
+                  <code>SKILL.md</code> 与 <code>skills/</code>。
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">04</span>
+                <h3>能导出 PDF 或 PowerPoint 吗？</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  在任意 deck 地址后加 <code>?print=1</code>，再用浏览器打印成 16:9 的 PDF。
+                  项目本身不填 .pptx 模板；必须交付可编辑的 PowerPoint 时，用内置的 <code>pptx-export</code> 技能：它把设计好的页面重建为原生文本、形状、图片与图表，而不是整页截图；动效、3D 与交互会转为静态状态。
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">05</span>
+                <h3>案例里的数据是真的吗？</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  气候案例使用真实 ERA5 与 GISTEMP 数据；科研与产品案例中的合成或演示数据，
+                  在每套 deck 和 <code>data.ts</code> 里都有标注。每份素材的来源、许可、sha256
+                  与评分都记录在 manifest 中。
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">06</span>
+                <h3>可以商用吗？</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  可以。项目本身是 MIT 许可，可自由使用、修改和分发。第三方字体、图片与数据遵循各自许可，
+                  明细见 <a href="./docs/zh-CN/attributions.md">docs/attributions.md</a>。
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -1143,6 +1317,7 @@ npm run build   # 静态构建到 dist/</code></pre>
             <p class="mono">PROJECT</p>
             <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
             <a href="./README.md">README</a>
+            <a href="#faq">问答 FAQ</a>
             <a href="./CONTRIBUTING.md">贡献指南</a>
             <a href="./LICENSE">MIT License</a>
           </div>

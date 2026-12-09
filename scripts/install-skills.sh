@@ -57,6 +57,8 @@ cp "$ROOT/SKILL.md" "$STAGE/SKILL.md"
 cp "$ROOT/LICENSE" "$STAGE/LICENSE"
 cp -R "$ROOT/skills" "$STAGE/skills"
 cp -R "$ROOT/references" "$STAGE/references"
+mkdir -p "$STAGE/scripts"
+cp "$ROOT/scripts/export-pptx.mjs" "$STAGE/scripts/export-pptx.mjs"
 
 if [[ -e "$DEST" ]]; then
   rm -rf "$DEST"

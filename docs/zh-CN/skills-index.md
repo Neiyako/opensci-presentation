@@ -1,6 +1,6 @@
 # 技能索引
 
-OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责路由；子技能各自回答一个具体问题。全部为带 YAML frontmatter 的 Markdown，兼容 Claude Agent Skills。
+OpenSci Presentation 包含 1 个主技能与 22 个子技能。主技能负责路由；子技能各自回答一个具体问题。全部为带 YAML frontmatter 的 Markdown，兼容 Claude Agent Skills。
 
 ## 主技能
 
@@ -53,6 +53,7 @@ OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责�
 | 18 | `accessibility` | 交付前，或新增交互后 | 键盘、焦点、语义、对比度、减少动态 |
 | 19 | `visual-qa` | 宣布完成前 | 截图、溢出/遮挡、控制台/网络、判定 |
 | 20 | `deployment-delivery` | 在开发机之外运行 | 静态构建、离线服务、单文件回退、PDF、现场清单 |
+| 22 | `pptx-export` | 必须交付 `.pptx` | 设计先行、原生文本/形状/图片/图表、保真报告、视觉验收 |
 
 ## 参考库
 
@@ -76,6 +77,7 @@ OpenSci Presentation 包含 1 个主技能与 21 个子技能。主技能负责�
 | `references/visual-assets/` | 来源、许可、署名 |
 | `references/visual-engine/` | 编辑视觉引擎契约：产物模式、背景/字体系统、卡片语法、素材策展、审计挂载点 |
 | `references/presentation-engine/` | V3 运行时契约：分步、演讲者、交互组件、Three.js 场景、V3 背景/容器、性能预算与审计判定 |
+| `references/pptx-export/` | 标注/图表 spec 格式、CSS→PPTX 映射、报告 schema、字体策略、视觉验收与排障 |
 
 有八个技能直接落实视觉引擎：`presentation-director`（模式选择与发布门禁）、`art-direction`（视觉风格档案）、`design-language`（背景与字体系统）、`typography`（5–15 种角色与字色系统）、`style-atlas`（风格族与轮换）、`layout-engine`（卡片语法与差异）、`visual-assets`（清单、评分、唯一性）与 `visual-qa`（审计与浏览器证据）。
 
@@ -106,5 +108,6 @@ V3 演示运行时映射到以下技能：
 | 「交互能不能只用键盘」 | accessibility（`presentation-engine/interactions.md`）→ visual-qa |
 | 「WebGL 会不会卡」 | frontend-engineering（`presentation-engine/performance.md`）→ visual-qa |
 | 「答辩现场没网」 | deployment-delivery → frontend-engineering（离线）→ visual-qa |
+| 「客户只收可编辑 PPT」 | pptx-export（设计先行、原生重建）→ visual-qa |
 | 「这套 deck 一股 AI 味」 | art-direction（反模板）→ typography/color → design-language |
 | 「每一章换一种风格，但整体要统一」 | style-atlas（脊柱+幕次+转场）→ design-language（token）→ art-direction（反模板） |

@@ -1,6 +1,6 @@
 # Skills Index
 
-OpenSci Presentation ships one main skill and 21 sub-skills. The main skill routes; sub-skills answer one question each. All are plain Markdown with YAML frontmatter, compatible with Claude Agent Skills and similar hosts.
+OpenSci Presentation ships one main skill and 22 sub-skills. The main skill routes; sub-skills answer one question each. All are plain Markdown with YAML frontmatter, compatible with Claude Agent Skills and similar hosts.
 
 ## Main
 
@@ -53,6 +53,7 @@ OpenSci Presentation ships one main skill and 21 sub-skills. The main skill rout
 | 18 | `accessibility` | Before delivery, or after adding interaction | Keyboard, focus, semantics, contrast, reduced motion |
 | 19 | `visual-qa` | Before claiming done | Screenshots, overflow/occlusion, console/network, verdict |
 | 20 | `deployment-delivery` | Running outside the dev machine | Static build, offline serving, single-file fallback, PDF, day-of checklist |
+| 22 | `pptx-export` | A `.pptx` is a hard deliverable | Design-first handoff, native text/shapes/images/charts, fidelity report, visual QA |
 
 ## Reference library
 
@@ -76,6 +77,7 @@ Skills load these on demand; they are not all read at once.
 | `references/visual-assets/` | Sources, licenses, attribution |
 | `references/visual-engine/` | Editorial visual engine contract: artifact modes, background/type systems, card grammar, asset curation, audit hooks |
 | `references/presentation-engine/` | V3 runtime contract: fragments/steps, presenter, interactions, Three.js scenes, V3 backgrounds/containers, performance budgets and audit verdicts |
+| `references/pptx-export/` | Annotation/chart-spec formats, CSS-to-PPTX mapping, report schema, font policy, visual QA and troubleshooting |
 
 Eight skills encode the visual engine: `presentation-director` (mode choice and release gate), `art-direction` (Visual Style Profile), `design-language` (background and type systems), `typography` (5–15 roles and font-color systems), `style-atlas` (style families and rotation), `layout-engine` (card grammar and variance), `visual-assets` (manifest, scoring, uniqueness) and `visual-qa` (audits and browser evidence).
 
@@ -106,5 +108,6 @@ The V3 presentation runtime maps onto these skills:
 | “交互能不能只用键盘” | accessibility (`presentation-engine/interactions.md`) → visual-qa |
 | “WebGL 会不会卡” | frontend-engineering (`presentation-engine/performance.md`) → visual-qa |
 | “答辩现场没网” | deployment-delivery → frontend-engineering (offline) → visual-qa |
+| “客户只收可编辑 PPT” | pptx-export (design-first, native rebuild) → visual-qa |
 | “这套 deck 一股 AI 味” | art-direction (anti-template) → typography/color → design-language |
 | “每一章换一种风格，但整体要统一” | style-atlas (spine + act + hinge) → design-language (tokens) → art-direction (anti-template) |

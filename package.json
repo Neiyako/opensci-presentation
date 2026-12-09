@@ -31,6 +31,7 @@
     "check": "tsc --noEmit && node scripts/check-project.mjs && node scripts/check-seo.mjs && node scripts/check-assets.mjs --all && node scripts/build-style-atlas.mjs --check && node scripts/fetch-style-atlas-assets.mjs --check && node scripts/acqas.mjs selftest",
     "verify": "npm run check && npm run test && npm run qa && npm run build",
     "install:skills": "bash scripts/install-skills.sh",
+    "export:pptx": "node scripts/export-pptx.mjs",
     "motion:audit": "node scripts/motion-audit.mjs",
     "motion:shots": "node scripts/motion-baseline.mjs --tag after",
     "motion:compare": "node scripts/motion-compare.mjs"
@@ -54,6 +55,8 @@
     "@types/katex": "^0.16.7",
     "@types/node": "^24.10.0",
     "@types/three": "^0.187.0",
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^4.0.1",
     "typescript": "^5.9.0",
     "vite": "^8.4.1"
   }

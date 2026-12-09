@@ -1,5 +1,40 @@
+# OpenSci Presentation — crawler policy
+
+# Search engines
 User-agent: *
 Allow: /
 Disallow: /presenter.html
 
+# AI assistants and AI search crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /presenter.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /presenter.html
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /presenter.html
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /presenter.html
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://opensci.icu/sitemap.xml
+
+# LLM-friendly site index
+# https://opensci.icu/llms.txt

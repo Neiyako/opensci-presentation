@@ -7,7 +7,7 @@ OpenSci Presentation is an MPA: a landing page, three benchmark deck entries, tw
 ```
 opensci/
 ├─ SKILL.md                  main Agent Skill (routing + hard rules)
-├─ skills/                   21 sub-skills, one SKILL.md each
+├─ skills/                   22 sub-skills, one SKILL.md each
 ├─ references/               on-demand knowledge: styles, layouts, palettes, QA rubric, visual-engine and presentation-engine contracts…
 ├─ design-system/            tokens, fonts, type, color themes, materials, grids, backgrounds, cards
 ├─ engine/src/               deck runtime, steps, transitions, presenter, scenes, interactions, charts, 3D

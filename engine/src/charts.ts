@@ -142,16 +142,26 @@ export function tooltipStyle(tokens: ChartTokens): Record<string, unknown> {
   };
 }
 
+type ChartExportHost = HTMLElement & {
+  __opensciChartOption?: echarts.EChartsCoreOption;
+  __opensciChart?: ChartInstance;
+};
+
 export function createChart(
   ctx: DeckSlideContext,
   el: HTMLElement,
   option: echarts.EChartsCoreOption,
   options: { label?: string; aria?: boolean } = {},
 ): ChartInstance {
+  // ?export=1 is used by scripts/export-pptx.mjs: keep the chart at 2x so the
+  // rasterised figure fallback and native chart mapping both have full detail.
+  const exportMode = new URLSearchParams(location.search).has('export');
   const chart = echarts.init(el, undefined, {
     renderer: 'canvas',
-    devicePixelRatio:
-      Math.min(window.devicePixelRatio || 1, ctx.quality === 'lite' ? 1 : 2),
+    devicePixelRatio: Math.min(
+      window.devicePixelRatio || 1,
+      exportMode ? 2 : ctx.quality === 'lite' ? 1 : 2,
+    ),
     width: el.clientWidth || undefined,
     height: el.clientHeight || undefined,
   });
@@ -161,17 +171,17 @@ export function createChart(
     el.setAttribute('aria-label', options.label);
   }
 
-  chart.setOption(
-    {
-      backgroundColor: 'transparent',
-      animation: !ctx.reducedMotion,
-      animationDuration: 900,
-      animationEasing: 'cubicOut',
-      aria: { enabled: options.aria ?? false },
-      ...option,
-    },
-    { notMerge: true },
-  );
+  const resolvedOption: echarts.EChartsCoreOption = {
+    backgroundColor: 'transparent',
+    animation: !ctx.reducedMotion,
+    animationDuration: 900,
+    animationEasing: 'cubicOut',
+    aria: { enabled: options.aria ?? false },
+    ...option,
+  };
+  chart.setOption(resolvedOption, { notMerge: true });
+  (el as ChartExportHost).__opensciChartOption = resolvedOption;
+  (el as ChartExportHost).__opensciChart = chart;
 
   let frame = 0;
   const observer = new ResizeObserver(() => {

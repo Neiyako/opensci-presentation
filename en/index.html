@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="OpenSci Presentation is an open-source, AI-native presentation design system for research, engineering and product narratives: 22 agent skills, 7 live demos, Three.js, a motion engine and browser-verified QA."
+      content="OpenSci Presentation is an open-source (MIT) AI-native presentation design system for research, engineering and product decks: 23 agent skills, 7 runnable demos, Three.js scenes, a motion engine and browser-verified QA."
     />
     <meta name="theme-color" content="#f1ead9" />
     <link rel="canonical" href="https://opensci.icu/en/" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
     <meta
       property="og:description"
-      content="22 agent skills, 7 live demos, Three.js and a motion engine. An AI-native presentation design system from content analysis to browser-verified delivery."
+      content="23 agent skills, 7 runnable demos, Three.js scenes and a motion engine. An open-source AI-native presentation design system from content analysis to browser-verified delivery."
     />
     <meta property="og:url" content="https://opensci.icu/en/" />
     <meta property="og:image" content="https://opensci.icu/og/opensci-og.png" />
@@ -31,7 +31,7 @@
     <meta name="twitter:title" content="OpenSci Presentation — Beyond Slides. Beyond Static Pages." />
     <meta
       name="twitter:description"
-      content="An AI-native presentation design system for research, engineering and product narratives."
+      content="An open-source, AI-native presentation design system for research, engineering and product narratives."
     />
     <meta name="twitter:image" content="https://opensci.icu/og/opensci-og.png" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -67,10 +67,10 @@
             "url": "https://opensci.icu/",
             "codeRepository": "https://github.com/Neiyako/opensci-presentation",
             "license": "https://opensci.icu/LICENSE",
-            "description": "An AI-native presentation design system for research, engineering and product narratives: 22 agent skills, a V3 deck runtime, a V5 motion engine, Three.js scenes, interaction components and browser-verified QA.",
+            "description": "An AI-native presentation design system for research, engineering and product narratives: 23 agent skills, a V3 deck runtime, a V5 motion engine, Three.js scenes, interaction components and browser-verified QA.",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
             "featureList": [
-              "22 composable Agent Skills loaded on demand",
+              "23 composable Agent Skills loaded on demand",
               "Fixed 1600×900 deck runtime with fragments and presenter view",
               "Responsive editorial report mode",
               "Three.js scenes and interactive components",
@@ -78,6 +78,71 @@
               "Playwright visual QA and offline static build"
             ],
             "publisher": { "@id": "https://opensci.icu/#organization" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensci.icu/#source",
+            "name": "opensci-presentation",
+            "codeRepository": "https://github.com/Neiyako/opensci-presentation",
+            "programmingLanguage": ["TypeScript", "JavaScript", "CSS", "HTML"],
+            "license": "https://opensci.icu/LICENSE",
+            "author": { "@id": "https://opensci.icu/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://opensci.icu/en/#faq",
+            "url": "https://opensci.icu/en/",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is OpenSci Presentation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An open-source (MIT) AI-native presentation design system. It treats a deck as a small frontend project: settle the argument and art direction first, build real HTML/CSS/TS pages, then verify them in a browser. It ships as an Agent Skill (one director plus 22 specialists) and as a runnable Vite project with seven entries."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is it different from one-click AI slide generators?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Those tools usually pick a template and fill it. OpenSci works on the content and argument first, gives every deck its own visual language, and produces a frontend project you can version, run offline and audit page by page. When the deliverable must be an editable .pptx, the bundled pptx-export skill rebuilds the design as native PowerPoint text, shapes, images and charts, not slide screenshots."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I use it with Claude Code or another agent?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clone the repo, run npm run install:skills to install the skill into your local skills directory, restart the session, then ask the agent for a deck. Any Agent Skills-compatible host can use the same SKILL.md and skills/."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export PDF or PowerPoint?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add ?print=1 to any deck URL and print to a 16:9 PDF from the browser. The project does not fill .pptx templates; when the deliverable must be editable PowerPoint, the bundled pptx-export skill rebuilds the designed slides as native text, shapes, images and charts, not slide screenshots. Motion, 3D and interactions become a static state."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the data real?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The climate entry uses real ERA5 and GISTEMP data. Synthetic or demo values in the research and product entries are labelled in every deck and data.ts. Every asset records its source, license, sha256 and score in its manifest."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use it commercially?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The project is MIT licensed, so you can use, modify and redistribute it. Third-party fonts, images and data keep their own licenses, listed in docs/attributions.md."
+                }
+              }
+            ]
           }
         ]
       }
@@ -175,14 +240,14 @@
             <p class="hero__links mono">
               <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
               <span aria-hidden="true">/</span>
-              <a href="#skills">22 skills</a>
+              <a href="#skills">23 skills</a>
               <span aria-hidden="true">/</span>
               <a href="../gallery.html">Motion gallery ↗</a>
             </p>
 
             <dl class="hero__facts">
               <div><dt>Cases</dt><dd>7 runnable entries</dd></div>
-              <div><dt>Skills</dt><dd>22, loaded on demand</dd></div>
+              <div><dt>Skills</dt><dd>23, loaded on demand</dd></div>
               <div><dt>Runtime</dt><dd>Offline · 1600×900</dd></div>
               <div><dt>License</dt><dd>MIT</dd></div>
             </dl>
@@ -756,7 +821,7 @@
                 <span class="engine-card__num mono">06</span>
                 <h3>Agent Skills</h3>
                 <p>One main skill plus twenty-one specialists, read on demand instead of pasted into context.</p>
-                <span class="engine-card__meta mono">22 SKILLS · ON DEMAND ↗</span>
+                <span class="engine-card__meta mono">23 SKILLS · ON DEMAND ↗</span>
               </a>
             </div>
           </div>
@@ -927,6 +992,13 @@
               <a href="../skills/deployment-delivery/SKILL.md">
                 <span class="skill__num mono">20</span>
                 <span class="skill__name">deployment-delivery<em>Static hosting, offline package, PDF export</em></span>
+                <span class="skill__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="skill">
+              <a href="../skills/pptx-export/SKILL.md">
+                <span class="skill__num mono">22</span>
+                <span class="skill__name">pptx-export<em>Editable PowerPoint rebuilt as native objects</em></span>
                 <span class="skill__arrow" aria-hidden="true">↗</span>
               </a>
             </li>
@@ -1117,6 +1189,116 @@ npm run build   # dist/</code></pre>
           </nav>
         </div>
       </section>
+
+      <!-- ============================================================== FAQ -->
+      <section class="faq" id="faq">
+        <div class="faq__in">
+          <header class="section-head">
+            <span class="section-head__num mono">07 / FAQ</span>
+            <h2 class="section-head__title">Questions, <em>answered</em></h2>
+            <p class="section-head__desc">
+              Positioning, install, export, data and licensing: the six questions that come up most.
+            </p>
+          </header>
+
+          <div class="faq__list">
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">01</span>
+                <h3>What is OpenSci Presentation?</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  An open-source (MIT) AI-native presentation design system. It treats a deck as a small
+                  frontend project: settle the argument and art direction first, build real HTML/CSS/TS
+                  pages, then verify them in a browser. It ships as an Agent Skill (one director plus 22
+                  specialists) and as a runnable Vite project with seven entries.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">02</span>
+                <h3>How is it different from one-click AI slide generators?</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  Those tools usually pick a template and fill it. OpenSci works on the content and
+                  argument first, gives every deck its own visual language, and produces a frontend
+                  project you can version, run offline and audit page by page. When the deliverable
+                  must be an editable .pptx, the bundled pptx-export skill rebuilds the design as
+                  native PowerPoint text, shapes, images and charts, not slide screenshots.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">03</span>
+                <h3>How do I use it with Claude Code or another agent?</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  Clone the repo, run <code>npm run install:skills</code> to install the skill into your
+                  local skills directory, restart the session, then ask the agent for a deck. Any Agent
+                  Skills-compatible host can use the same <code>SKILL.md</code> and <code>skills/</code>.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">04</span>
+                <h3>Can I export PDF or PowerPoint?</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  Add <code>?print=1</code> to any deck URL and print to a 16:9 PDF from the browser.
+                  The project does not fill .pptx templates; when the deliverable must be editable
+                  PowerPoint, the bundled pptx-export skill rebuilds the designed slides as native
+                  text, shapes, images and charts, not slide screenshots. Motion, 3D and interactions
+                  become a static state.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">05</span>
+                <h3>Is the data real?</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  The climate entry uses real ERA5 and GISTEMP data. Synthetic or demo values in the
+                  research and product entries are labelled in every deck and <code>data.ts</code>.
+                  Every asset records its source, license, sha256 and score in its manifest.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary>
+                <span class="faq__num mono">06</span>
+                <h3>Can I use it commercially?</h3>
+                <span class="faq__mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  Yes. The project is MIT licensed, so you can use, modify and redistribute it.
+                  Third-party fonts, images and data keep their own licenses, listed in
+                  <a href="../docs/attributions.md">docs/attributions.md</a>.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -1147,6 +1329,7 @@ npm run build   # dist/</code></pre>
             <p class="mono">PROJECT</p>
             <a href="https://github.com/Neiyako/opensci-presentation" rel="noopener">GitHub ↗</a>
             <a href="../README.md">README</a>
+            <a href="#faq">FAQ</a>
             <a href="../CONTRIBUTING.md">Contributing</a>
             <a href="../LICENSE">MIT License</a>
           </div>

@@ -32,28 +32,28 @@
   </a>
 </p>
 
-Most AI deck tools stop at "generate slides". The difficult parts are before and after that: deciding what the deck argues, finding a visual language that belongs to the material, and proving the result actually renders.
+Most AI deck tools stop once the slides exist. The hard parts come before and after that. You still have to decide what the deck argues, find a visual language that belongs to the material, and prove the result renders the way you meant it to.
 
-OpenSci Presentation treats a presentation as a small frontend project with an editorial argument — a claim, evidence, a visual world, motion, interaction and a browser check. It ships as an Agent Skill (one director plus 21 specialists) and as a runnable Vite project with seven entries. Every slide is real DOM; every chart, 3D scene and interaction is code. The repository also contains the evidence and the commands used to produce it.
+OpenSci Presentation treats a presentation as a small frontend project with an editorial argument: a claim, the evidence behind it, a visual world, motion, interaction, and a browser check at the end. It ships two ways, as an Agent Skill (one director plus 22 specialists) and as a runnable Vite project with seven entries. Every slide is real DOM, and every chart, 3D scene and interaction is code. The repo also keeps the evidence and the commands that produced it, so you can rerun the checks yourself.
 
 ## Why this exists
 
-A deck is usually judged after it is finished. By then the argument is fixed, the visual language is borrowed, and the only remaining question is whether the template looks expensive. I wanted the opposite order: decide what the deck is for, find the material's own visual language, then build the thing and check it in a browser.
+Decks usually get judged after they're finished. By then the argument is locked, the visual language is borrowed, and the only open question is whether the template looks expensive. I wanted the order reversed: decide what the deck is for, let the material suggest its own visual language, then build the thing and look at it in a browser.
 
-That order is what the skills encode. It is also why the repository contains seven complete entries instead of one showcase: a research talk, an engineering defense, a product walkthrough, a course lecture, a visual essay, a system demo and a climate field note. They share an engine, not a skin.
+That order is what the skills encode. It's also why the repo contains seven complete entries instead of one showcase: a research talk, an engineering defense, a product walkthrough, a course lecture, a visual essay, a system demo and a climate field note. They share an engine, not a skin.
 
 ## What is in the box
 
-- **Art direction starts with the content.** The research deck uses journal plates and error bars; the robotics deck uses a control-room blueprint; the product deck uses a pricing page. They do not share a palette, a type system or a layout.
-- **22 skills, read on demand.** A director skill sequences the work; specialists cover content analysis, storytelling, art direction, style selection, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA and delivery. A skill is loaded when a task needs it, not pasted into context at the start.
-- **A reference library with numbers.** 15 deep visual styles plus 30 style recipes, 30 layout patterns, 20 palettes, 15 type pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures and 10 3D patterns.
+- **Art direction comes from the content.** The research deck uses journal plates and error bars. The robotics deck borrows from control-room blueprints. The product deck reads like a pricing page. No shared palette, type system or layout between them.
+- **23 skills, read on demand.** A director skill sequences the work; specialists cover content analysis, storytelling, art direction, style selection, design language, typography, color, layout, scientific visualization, diagrams, 3D, infographics, assets, motion, interaction, navigation, frontend engineering, accessibility, visual QA, editable PowerPoint export and delivery. A skill is loaded when a task hits its domain, not pasted into context at the start.
+- **A reference library with numbers behind it.** 15 deep visual styles plus 30 style recipes, 30 layout patterns, 20 palettes, 15 type pairings, 20 chart cases, 25 motion patterns, 25 interaction patterns, 12 diagram structures and 10 3D patterns.
 - **A deck runtime that behaves like software.** Fixed 1600×900 canvas, fit-to-window scaling, speaker-driven fragments, layer transitions, slide lifecycle and resource disposal, overview thumbnails, speaker notes, timer, presenter sync, hash routing, black screen, fullscreen HUD and print/PDF mode.
-- **Motion that is actually running.** The V5 engine uses one orchestrator clock, three quality tiers, six particle modes, SVG/network/radar line engines, nine ambient backgrounds, CJK-aware kinetic type, scroll motion and 15 demos. The GIF below is a capture; the demo is live.
+- **Motion that is actually running.** The V5 engine runs on one orchestrator clock with three quality tiers, six particle modes, SVG/network/radar line engines, nine ambient backgrounds, CJK-aware kinetic type, scroll motion and 15 demos. The GIF below is a capture; the demo is live.
 - **Real scenes and interactions.** Six Three.js scenes with quality caps, reduced-motion frames, CSS fallback and disposal. Nine keyboard-operable components: tabs, disclosure, reveal, range, compare, hotspots, lightbox, stepper and timeline.
-- **Two output modes.** Fixed-canvas decks and a responsive editorial report, built from the same visual-engine contract.
-- **Verification you can re-run.** Playwright smoke tests, per-slide screenshots, overflow and console checks, interaction assertions, motion pixel proofs, performance budgets and deck audits. The release gate refuses `NOT_RUN` as `PASS`.
+- **Two output modes.** Fixed-canvas decks and a responsive editorial report, both built from the same visual-engine contract.
+- **Verification you can rerun.** Playwright smoke tests, per-slide screenshots, overflow and console checks, interaction assertions, motion pixel proofs, performance budgets and deck audits. The release gate refuses to count `NOT_RUN` as `PASS`.
 
-The pipeline behind all of this is one line:
+The pipeline behind all of this fits on one line:
 
 ```
 Content Analysis → Storytelling → Art Direction → Design System → Motion
@@ -62,7 +62,7 @@ Content Analysis → Storytelling → Art Direction → Design System → Motion
 
 ## Gallery
 
-Five disciplines and two more entries. Every image below is a real build. None is a mockup.
+Five disciplines, plus two more entries. Every image below comes from a real build. None of it is a mockup.
 
 | Scientific research | Engineering / Robotics | Product narrative |
 | --- | --- | --- |
@@ -74,9 +74,9 @@ Five disciplines and two more entries. Every image below is a real build. None i
 | <a href="https://opensci.icu/examples/signals/"><img src="assets/previews/signals-frequency.webp" alt="Signals frequency domain slide" width="380" /></a> | <a href="https://opensci.icu/examples/editorial/"><img src="assets/previews/editorial-cover.webp" alt="The Testimony of Images editorial report" width="380" /></a> | <a href="https://opensci.icu/examples/east-climate/"><img src="assets/previews/east-climate-cover.webp" alt="East China 2024 climate field note" width="380" /></a> |
 | **One world, six notations**<br>Six visual languages are the argument: time, convolution, spectrum, complex plane, sampling and systems. | **The Testimony of Images**<br>A scrollable visual essay. Desktop and phone layouts are both first-class; public-domain plates are recorded in a manifest. | **East China's 2024**<br>Real ERA5 and GISTEMP data shown through maps, anomalies, extreme days and global context. |
 
-There is also **A deck is not a template** — a print-proof system demo with fragments, speaker notes and a runtime walkthrough. Open it at [examples/journal](https://opensci.icu/examples/journal/).
+There is also **A deck is not a template**, a print-proof system demo with fragments, speaker notes and a runtime walkthrough. Open it at [examples/journal](https://opensci.icu/examples/journal/).
 
-The art direction changes between entries on purpose: paper, teal, ochre and vermillion for research; navy, cyan and amber for engineering; warm black, cream and vermillion for product; a deep green archival field for the editorial report.
+The art direction changes between entries on purpose. Research gets paper, teal, ochre and vermillion. Engineering gets navy, cyan and amber. Product gets warm black, cream and vermillion. The editorial report sits in a deep green archival field.
 
 ## Motion Design Engine (V5)
 
@@ -84,7 +84,7 @@ The art direction changes between entries on purpose: paper, teal, ochre and ver
   <img src="assets/motion/opensci-motion.gif" alt="Real-time ambient particle field from the OpenSci motion engine" width="640" />
 </p>
 
-The GIF is a capture of the real component. The component itself runs at [opensci.icu/gallery.html](https://opensci.icu/gallery.html): 15 demos, each with its own start, pause, reset and parameter controls. There is no video and no pre-rendered animation.
+The GIF is a capture of the real component. The component itself runs at [opensci.icu/gallery.html](https://opensci.icu/gallery.html): 15 demos, each with its own start, pause, reset and parameter controls. No video, no pre-rendered animation.
 
 - One orchestrator clock with named pause reasons, visibility handling and a shared FPS budget.
 - Three quality tiers (`high`, `balanced`, `lite`) that rescale particle counts, DPR, links, glow and WebGL availability.
@@ -115,12 +115,12 @@ npm run motion:shots    # baseline screenshots
 | ? | shortcut help |
 | Esc | exit black / close overlay |
 
-Append `?print=1` to any deck URL for a printable 16:9 sequence; fragments print in their final state. Use the browser's “Save as PDF”. The export is the browser's print output, not a fabricated vector document.
+Append `?print=1` to any deck URL and it prints as a 16:9 sequence; fragments print in their final state. Use the browser's "Save as PDF". What you get is the browser's print output, not a fabricated vector document.
 
 Both artifact modes share one contract:
 
-- **Deck** — fixed 1600×900 canvas, fit-to-window scaling, slide lifecycle and resource disposal.
-- **Report** — no fixed canvas; responsive desktop and phone layouts, scroll-driven reading rhythm.
+- **Deck**: fixed 1600×900 canvas, fit-to-window scaling, slide lifecycle and resource disposal.
+- **Report**: no fixed canvas; responsive desktop and phone layouts, scroll-driven reading rhythm.
 
 ## Agent Skills architecture
 
@@ -128,7 +128,7 @@ The repository root is a valid Agent Skill: `SKILL.md` + `skills/<name>/SKILL.md
 
 ```
 SKILL.md                         main skill: routing + hard rules
-skills/                          21 sub-skills
+skills/                          22 sub-skills
   presentation-director/         workflow, evidence ledger, release gate
   content-analysis/              claims, evidence, tension, cuts
   storytelling/                  narrative arcs, beats, opening and close
@@ -144,7 +144,7 @@ references/                      loaded on demand: styles, layouts, palettes,
                                  charts, motion, interaction, diagrams, 3D, QA
 ```
 
-The main skill keeps only routing and hard rules. When a task hits a domain, the matching `SKILL.md` and reference entries are read. That is why a 200-page catalogue does not occupy the context at the start.
+The main skill keeps only routing and hard rules. When a task hits a domain, the matching `SKILL.md` and reference entries are read. That's how a 200-page catalogue stays out of the context until it's needed.
 
 ## QA & verification
 
@@ -220,11 +220,23 @@ npm run install:skills -- --dry-run
 
 Restart the agent session after installing. Other Agent Skills-compatible hosts can copy the same four paths into their own skills directory.
 
+## FAQ
+
+**Is this a PowerPoint replacement?** No. It produces web decks (HTML/CSS/TS) that run in a browser and export to PDF through print. When the deliverable must be an editable `.pptx`, use the bundled `pptx-export` skill: it rebuilds the designed slides as native PowerPoint text, shapes, images and charts — not slide screenshots. Motion, 3D and interactions become a static state.
+
+**What do I need to run it?** Node.js and npm. Run `npm install`, then `npm run dev`. The static build works offline; there are no API keys or cloud services.
+
+**How do I use it with Claude Code or another agent?** Run `npm run install:skills`, restart the session, then ask the agent for a deck. Any host that supports Agent Skills can use the same files.
+
+**Does it work with real data?** Yes. The climate entry ships with real ERA5 and GISTEMP data; synthetic or demo values are labelled in every deck and `data.ts`. Every asset records its source, license, sha256 and score in the work's manifest.
+
+**What license is it under?** MIT for the project. Third-party fonts, images and data keep their own licenses, listed in [docs/attributions.md](docs/attributions.md).
+
 ## Project structure
 
 ```
 SKILL.md                  main skill: routing + hard rules
-skills/                   21 sub-skills
+skills/                   22 sub-skills
 references/               visual styles, layouts, palettes, charts, QA,
                           visual-engine, presentation-engine, acqas
 design-system/            tokens, fonts, color themes, materials, grids,
@@ -239,7 +251,7 @@ scripts/                  QA capture, interaction tests, checks, audits,
                           SEO gate, OG renderer, installer, deploy
 tests/                    Playwright smoke suite
 docs/                     install, usage, skills, architecture, QA, credits
-public/                   robots.txt, sitemap.xml, manifest, 404, OG image
+public/                   robots.txt, sitemap.xml, llms.txt, manifest, 404, OG image
 ```
 
 ## Documentation

@@ -140,10 +140,22 @@ for (const [name, html] of [
 }
 ok('landing hreflang pair', 'zh-CN / en / x-default');
 
+for (const [name, html] of [
+  ['index.html', zh],
+  ['en/index.html', en],
+]) {
+  if (!html.includes('"@type": "FAQPage"')) fail(`${name} FAQPage`, 'missing FAQPage structured data');
+}
+ok('landing FAQPage', 'zh-CN + en');
+
 // Static infrastructure
 const robots = await readFile('public/robots.txt', 'utf8');
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt', 'missing sitemap reference');
 if (!robots.includes('Disallow: /presenter.html')) fail('robots.txt', 'presenter.html is not disallowed');
+for (const agent of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+  if (!robots.includes(`User-agent: ${agent}`)) fail('robots.txt', `missing AI crawler group: ${agent}`);
+}
+if (!robots.includes(`${ORIGIN}/llms.txt`)) fail('robots.txt', 'missing llms.txt reference');
 
 const sitemap = await readFile('public/sitemap.xml', 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -152,6 +164,12 @@ for (const page of pages) {
 }
 if (locs.some((loc) => loc.includes('presenter.html'))) fail('sitemap.xml', 'presenter.html must not be listed');
 if (locs.some((loc) => loc.includes('404'))) fail('sitemap.xml', '404 must not be listed');
+
+const llms = await readFile('public/llms.txt', 'utf8');
+if (!llms.includes(`${ORIGIN}/`)) fail('llms.txt', 'missing canonical origin');
+for (const page of pages) {
+  if (!llms.includes(page.url)) fail('llms.txt', `missing ${page.url}`);
+}
 
 const manifest = JSON.parse(await readFile('public/manifest.webmanifest', 'utf8'));
 if (!manifest.name || !manifest.icons?.length) fail('manifest.webmanifest', 'missing name or icons');
@@ -167,6 +185,8 @@ if (!existsSync('public/favicon.svg')) fail('favicon', 'public/favicon.svg missi
 if (!existsSync('public/apple-touch-icon.png')) fail('apple touch icon', 'public/apple-touch-icon.png missing');
 
 ok('robots.txt', 'sitemap reference + presenter disallow');
+ok('robots.txt AI crawlers', 'GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended');
+ok('llms.txt', `${locs.length} canonical URLs referenced`);
 ok('sitemap.xml', `${locs.length} canonical URLs`);
 ok('manifest.webmanifest', `${manifest.icons?.length ?? 0} icon(s)`);
 ok('404.html', 'noindex fallback');

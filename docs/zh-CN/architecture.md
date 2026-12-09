@@ -7,7 +7,7 @@ OpenSci Presentation 是一个 MPA：一个首页、三个标杆案例入口、�
 ```
 opensci/
 ├─ SKILL.md                  主 Agent Skill（路由 + 硬规则）
-├─ skills/                   21 个子技能，各一个 SKILL.md
+├─ skills/                   22 个子技能，各一个 SKILL.md
 ├─ references/               按需读取：风格、版式、配色、验收量表、visual-engine 与 presentation-engine 契约……
 ├─ design-system/            token、字体、版式、主题、材质、网格、背景、卡片
 ├─ engine/src/               演示运行时、分步、转场、演讲者窗口、场景、交互、图表、3D

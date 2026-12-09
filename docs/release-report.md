@@ -41,6 +41,12 @@ Notes: the five WebGL decks remain `CONDITIONAL_PASS` in `deck-audit` for non-cl
 
 Backups: `/etc/nginx/conf.d/zaku.conf.bak-20261209-404`, `zaku.conf.bak-20261209-redirect`.
 
+## GitHub
+
+- Repository description, homepage (`https://opensci.icu/`) and 10 topics updated.
+- Release: [v3.0.0 — Beyond Slides](https://github.com/Neiyako/opensci-presentation/releases/tag/v3.0.0).
+- CI (`.github/workflows/ci.yml`) runs checks, the 24-test Playwright suite, visual QA and the static build on every push to `main` and every pull request.
+
 ## Evidence
 
 - Local screenshots: `qa/release-audit/prod/` (desktop/mobile, full-page landing and gallery).

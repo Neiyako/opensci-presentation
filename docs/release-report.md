@@ -3,6 +3,7 @@
 Release commit: `56503a6` (`feat: ship release-ready bilingual site`)
 Deployment release: `/var/www/opensci-presentation/releases/20261209132259` (redeployed 2026-12-09; live checks re-run)
 Live site: <https://opensci.icu/> · English: <https://opensci.icu/en/> · Gallery: <https://opensci.icu/gallery.html>
+GitHub Pages mirror: <https://neiyako.github.io/opensci-presentation/>
 
 ## Shipped
 
@@ -44,6 +45,7 @@ Backups: `/etc/nginx/conf.d/zaku.conf.bak-20261209-404`, `zaku.conf.bak-20261209
 ## GitHub
 
 - Repository description, homepage (`https://opensci.icu/`) and 10 topics updated.
+- GitHub Pages enabled from the `Pages` workflow (`.github/workflows/pages.yml`); every push to `main` builds `dist/` and publishes the mirror at <https://neiyako.github.io/opensci-presentation/>.
 - Release: [v3.0.0 — Beyond Slides](https://github.com/Neiyako/opensci-presentation/releases/tag/v3.0.0).
 - CI (`.github/workflows/ci.yml`) runs checks, the 24-test Playwright suite, visual QA and the static build on every push to `main` and every pull request.
 
